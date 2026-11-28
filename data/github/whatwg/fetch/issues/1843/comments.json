@@ -579,8 +579,8 @@
       "site_admin": false
     },
     "created_at": "2026-10-28T11:33:08Z",
-    "updated_at": "2026-10-28T11:33:08Z",
-    "body": "Some things left to think about:\r\n\r\n- XHR forces CORS preflight when upload listeners are registered, I think this is perhaps where my old hasUploadListeners flag was heading so perhaps we do need to bring that back. Alternatively we could just use the existence of monitor but that would force CORS even for download listeners which I'm not sure is desired (like genuinely not sure either way).\r\n- We need to work out how upload tracking works across redirects, as currently drafted I think you can end up with a higher transfer than total which is potentially weird, but this might already be the case for XHR.",
+    "updated_at": "2026-11-28T15:34:39Z",
+    "body": "Some things left to think about:\r\n\r\n- ~~XHR forces CORS preflight when upload listeners are registered, I think this is perhaps where my old hasUploadListeners flag was heading so perhaps we do need to bring that back. Alternatively we could just use the existence of monitor but that would force CORS even for download listeners which I'm not sure is desired (like genuinely not sure either way).~~ Fixed by splitting the monitor callbacks and using requestMonitor existing as the trigger.\r\n- We need to work out how upload tracking works across redirects, as currently drafted I think you can end up with a higher transfer than total which is potentially weird, but this might already be the case for XHR.\r\n- We need to think about how compression effects response progress tracking.",
     "author_association": "MEMBER",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/6467898425/reactions",
