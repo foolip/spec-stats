@@ -274,5 +274,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7143062638",
+    "html_url": "https://github.com/whatwg/html/pull/11613#issuecomment-7143062638",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/11613",
+    "id": 7143062638,
+    "node_id": "IC_kwDOALaj488AAAABqcJ8bg",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-11-24T20:06:59Z",
+    "updated_at": "2026-11-24T20:06:59Z",
+    "body": "<details><summary>AI-assisted design review</summary>\n\nDefect D1 is open (no fix yet). Questions Q1, Q2, and Q3 are open.\n\nNew in this review:\n\nD1: Missing WPT test coverage for `run snapshot post-layout state steps` + `ResizeObserver` ordering and cycle termination. For example, a `ResizeObserver` callback mutating a `scroll-state` container or anchor target has no test verifying same-frame snapshot updates vs. deeper `ResizeObserver` callbacks.\nOpen, no fix yet.\n\nQ1: Removing `hadInitialVisibleContentVisibilityDetermination` leaves `content-visibility: auto` initial `proximity to the viewport` determination uncalled, because `css-contain-2` does not currently hook into `run snapshot post-layout state steps` (e.g., inserting `<div style=\"content-visibility: auto\">Hello</div>` in the viewport leaves its proximity `not determined`). Even if `css-contain-2` were hooked in, the 1-shot `didRunSnapshotPostLayoutStateSteps` guard would prevent nested `content-visibility: auto` elements from being determined in the same frame, and non-initial proximity changes would trigger same-frame relayouts. Should HTML keep the `content-visibility` steps until `css-contain-2` hooks in?\n- Option A: Restore `hadInitialVisibleContentVisibilityDetermination` in `update the rendering` after resetting `didRunSnapshotPostLayoutStateSteps` to false. Keeps `content-visibility: auto` working immediately with no cross-spec dependency, and ensures newly revealed `content-visibility: auto` subtrees also get post-layout snapshots on the next iteration; leaves more HTML spec text until `css-contain-2` migrates.\n- Option B: Keep `content-visibility` steps removed in HTML and land a companion `w3c/csswg-drafts` (`css-contain-2`) PR hooking `update content relevancy for a document` into `run snapshot post-layout state steps` (accounting for nested `content-visibility: auto` and non-initial proximity). Cleaner HTML spec, but blocks on `css-contain-2`.\n\nQ3: The PR description mentions `scroll-animations`, but `update animations and send events` and `requestAnimationFrame` run before the `ResizeObserver` loop, `scroll-animations-1` does not hook into `run snapshot post-layout state steps`, and lilles noted in https://github.com/whatwg/html/pull/11613#discussion_r3161041257 that Chrome 148 does an additional pre-loop snapshot for scroll-driven animations. Should HTML add a pre-loop snapshot or leave that to `scroll-animations-1`?\n- Option A: Keep `update the rendering` as proposed and leave pre-loop `scroll-animations` snapshotting to `scroll-animations-1` (updating the PR description if needed).\n- Option B: Add an explicit pre-`ResizeObserver` snapshot (or `scroll-animations` hook) before `update animations and send events` / `requestAnimationFrame` so `requestAnimationFrame` and animation events see current-frame timelines.\n\n<details><summary>Already raised on the thread (1 item)</summary>\n\nQ2: Snapshot timing in the `ResizeObserver` loop and 1-frame lag on chained post-layout features (raised by emilio, flackr, and lilles in https://github.com/whatwg/html/pull/11613#discussion_r2322642675 through https://github.com/whatwg/html/pull/11613#discussion_r3161041257). Additionally, in the current `didRunSnapshotPostLayoutStateSteps` 1-shot guard, if an outer `@container scroll-state(...)` rule reveals a second post-layout-dependent element (e.g., a sticky header or nested `scroll-state` container) and no `ResizeObserver` is active, iteration 2 skips `run snapshot post-layout state steps` and `break`s, leaving the inner feature stale for 1 frame. Which timing should we use?\n- Option A (current PR): Run at most once per `ResizeObserver` iteration (`didRunSnapshotPostLayoutStateSteps` guard). Matches Chrome 148 (aside from `scroll-animations`); `ResizeObserver`s see snapshotted state and snapshots react to `ResizeObserver`s, with guaranteed termination, at the cost of a 1-frame lag for chained post-layout features without `ResizeObserver`.\n- Option B: Run once when no more active `ResizeObserver` observations remain (`continue`-ing once if state changed). Avoids running snapshots on intermediate depths, but `ResizeObserver` callbacks never see initial `scroll-state()` / anchor-position effects in the same frame.\n- Option C: Run once on the first iteration of the loop only (before any `ResizeObserver`s). Simplest loop, but `ResizeObserver`-induced layout/scroll changes do not update snapshots until the next frame.\n\n</details>\n\n</details>\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at 105065d on 222bb9c, with none, using spec-pr-review.\n</details>\n",
+    "author_association": "CONTRIBUTOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7143062638/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

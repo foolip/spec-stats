@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13347",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13347/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13347/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13347/events",
+  "html_url": "https://github.com/whatwg/html/issues/13347",
+  "id": 6690791217,
+  "node_id": "I_kwDOALaj488AAAABjs1fMQ",
+  "number": 13347,
+  "title": "Conflict between `new ImageData(data, sw, sh, settings)` checks and 2d.imageData.object.ctor.pixelFormat.html",
+  "user": {
+    "login": "squelart",
+    "id": 8499548,
+    "node_id": "MDQ6VXNlcjg0OTk1NDg=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/8499548?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/squelart",
+    "html_url": "https://github.com/squelart",
+    "followers_url": "https://api.github.com/users/squelart/followers",
+    "following_url": "https://api.github.com/users/squelart/following{/other_user}",
+    "gists_url": "https://api.github.com/users/squelart/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/squelart/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/squelart/subscriptions",
+    "organizations_url": "https://api.github.com/users/squelart/orgs",
+    "repos_url": "https://api.github.com/users/squelart/repos",
+    "events_url": "https://api.github.com/users/squelart/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/squelart/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 319620682,
+      "node_id": "MDU6TGFiZWwzMTk2MjA2ODI=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20canvas",
+      "name": "topic: canvas",
+      "color": "009800",
+      "default": false,
+      "description": "Canvas, OffscreenCanvas, the 2D and bitmaprenderer contexts, and ImageBitmap",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-11-30T07:01:37Z",
+  "updated_at": "2026-11-30T07:24:01Z",
+  "closed_at": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 8,
+    "name": "In review",
+    "category": "started"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What is the issue with the HTML Standard?\n\nGiven this call: `new ImageData(new Float16Array(200), 10, 5, {pixelFormat:\"rgba-unorm8\"})`:\n\n* Based on https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#dom-imagedata-with-data (after https://github.com/whatwg/html/pull/11143) , the steps&checks should go:\n1. `bytesPerPixel` = 4 because `settings[\"pixelFormat\"]` is \"rgba-unorm8\".\n2. `length` = 400 bytes for the `Float16Array(200)`.\n3. `length` 400 is a multiple of `bytesPerPixel` 4, good.\n4. `length = length / bytesPerPixel` = 400/4 = 100.\n5. `length` 100 is a multiple of `sw` 10, good.\n6. `height = length / sw` = 100/10 = 10.\n7. `sh` is given as 5, not equal to `height` 10 -> throw \"IndexSizeError\"!\n8. (Not reached) here we would have tried to initialize `this` with a source pixelFormat that doesn't match the settings pixelFormat, it would have thrown \"InvalidStateError\".\n\n* Now, https://github.com/web-platform-tests/wpt/blob/master/html/canvas/element/pixel-manipulation/2d.imageData.object.ctor.pixelFormat.html#L68 expects the \"InvalidStateError\"!\n\nIt would seem the test is incorrect with respect to the specs.\nHowever in this case, I think it would make more sense to first check that the source pixelFormat matches the settings pixelFormat, before we go on using that pixelFormat in further computations.\nOne downside is that this would duplicate the pixelFormat check that's already in the initialization steps.\n\ncc: @ccameron-chromium ",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13347/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13347/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

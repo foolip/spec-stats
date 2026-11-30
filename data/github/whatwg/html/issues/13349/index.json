@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13349",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13349/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13349/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13349/events",
+  "html_url": "https://github.com/whatwg/html/issues/13349",
+  "id": 6696051354,
+  "node_id": "I_kwDOALaj488AAAABjx2img",
+  "number": 13349,
+  "title": "A mechanism that enables developers know that certain `document.open` capabilities will be allowed before triggering them",
+  "user": {
+    "login": "yoavweiss",
+    "id": 786187,
+    "node_id": "MDQ6VXNlcjc4NjE4Nw==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/786187?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/yoavweiss",
+    "html_url": "https://github.com/yoavweiss",
+    "followers_url": "https://api.github.com/users/yoavweiss/followers",
+    "following_url": "https://api.github.com/users/yoavweiss/following{/other_user}",
+    "gists_url": "https://api.github.com/users/yoavweiss/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/yoavweiss/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/yoavweiss/subscriptions",
+    "organizations_url": "https://api.github.com/users/yoavweiss/orgs",
+    "repos_url": "https://api.github.com/users/yoavweiss/repos",
+    "events_url": "https://api.github.com/users/yoavweiss/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/yoavweiss/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 255178143,
+      "node_id": "MDU6TGFiZWwyNTUxNzgxNDM=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/addition/proposal",
+      "name": "addition/proposal",
+      "color": "006b75",
+      "default": false,
+      "description": "New features or enhancements",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 257427609,
+      "node_id": "MDU6TGFiZWwyNTc0Mjc2MDk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/needs%20implementer%20interest",
+      "name": "needs implementer interest",
+      "color": "5319e7",
+      "default": false,
+      "description": "Moving the issue forward requires implementers to express interest",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-11-30T12:15:26Z",
+  "updated_at": "2026-11-30T12:15:37Z",
+  "closed_at": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What problem are you trying to solve?\n\nhttps://github.com/whatwg/html/issues/13153 seems like an extremely useful feature that would enable great UX on the web for various flows.\n\nBut, given that the feature's fallback is another window, developers can't simply attempt to execute `window.open` with the right parameters. Any flow that will rely on that feature (Auth, payments, chat) would prefer different UI patterns when the feature is not available.\n\nSo, I think we need a way for developers to know ahead of time if opening a split tab would be permissible. Otherwise, we're running a risk of developers baking-in browser heuristics into the logic that decides which UI pattern to pick.\n\nThinking about this, this capability may be interesting beyond that particular feature, as e.g. many auth providers gate their popups on mobile heuristics to avoid sending the users to a different tab.\n\n\n\n### What solutions exist today?\n\nCurrently, a developer that would like to implement split tab without risking sending their users to an entirely different tab would need to do something like:\n```\nfunction shouldTrySplit(event) {\n  const ua = navigator.userAgentData;\n  if (!(\"windowFeatures\" in HTMLAnchorElement.prototype)) return false;      // flag/OT off\n  if (!ua || ua.mobile || /Android|iOS/.test(ua.platform)) return false;     // no split on Android\n  if (!ua.brands.some(b => /Google Chrome|Chromium/.test(b.brand))) return false;\n  if (!matchMedia(\"(display-mode: browser)\").matches) return false;          // PWA / PiP window\n  if (!window.locationbar.visible) return false;                              // we're in a popup\n  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return false;\n  if (!navigator.userActivation.isActive) return false;                        // no gesture\n  if (innerWidth < 1024) return false;                                         // our UX floor, not Chrome's\n  if (innerWidth / outerWidth < 0.8) return false;                             // probably already split (heuristic)\n  if (sessionStorage.getItem(\"sfa:split-fell-back\")) return false;             // learned this session\n  return true;\n}\n```\n\nThat logic would need to be forked when other engines start supporting the feature.\n\nThis has a huge risk of going stale..\n\n### How would you solve it?\n\nA `window.canOpen()` feature that accepts parameters that correspond to the various features we want to expose here could be the way to go.\n\n\n\n### Anything else?\n\nWe probably need to avoid exposing:\n* The existence of specific `_target`s\n* Different treatments per URL\n* Popup blocking",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13349/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13349/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
