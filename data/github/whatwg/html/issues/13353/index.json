@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13353",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13353/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13353/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13353/events",
+  "html_url": "https://github.com/whatwg/html/issues/13353",
+  "id": 6700495623,
+  "node_id": "I_kwDOALaj488AAAABj2FzBw",
+  "number": 13353,
+  "title": "Make a trailing `plaintext` element round-trip in the HTML serializer",
+  "user": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 377109529,
+      "node_id": "MDU6TGFiZWwzNzcxMDk1Mjk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20parser",
+      "name": "topic: parser",
+      "color": "009800",
+      "default": false,
+      "description": "The HTML parser and serializer, including fragment parsing and character references",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-11-30T16:00:36Z",
+  "updated_at": "2026-11-30T16:00:36Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "https://html.spec.whatwg.org/multipage/parsing.html#serialising-html-fragments says, for an element:\n\n> Append the value of running the HTML fragment serialization algorithm with *current node*, *serializableShadowRoots*, and *shadowRoots* (thus recursing into this algorithm for that node), followed by \"`</`\", *tagname*, and U+003E (>).\n\nNothing ends a `plaintext` element once the parser has seen its start tag: the rest of the input is text. So a tree with a `plaintext` element never round-trips. `<plaintext>a` parses to a `plaintext` element with the text \"a\", serializes as `<plaintext>a</plaintext>`, and reparses to a `plaintext` element with the text \"a</plaintext>\". Each round adds another `</plaintext>`.\n\nI [emailed](https://lists.whatwg.org/pipermail/whatwg-whatwg.org/2007-June/054181.html) about this in 2007, pointing out that IE stops serializing after the children of a `plaintext` element, but got no reply. It was brought up on IRC a few times since ([2009](https://krijnhoetmer.github.io/irc-logs/whatwg/20091101#l-87), [2011](https://krijnhoetmer.github.io/irc-logs/whatwg/20110318#l-782), [2013](https://krijnhoetmer.github.io/irc-logs/whatwg/20130626#l-1015)).\n\nI think it's worth changing now, so that more trees built by the HTML parser round-trip. Copying IE would lose data for trees built by script: an empty `plaintext` element inserted into `head` or early in `body` would mean nothing after it is serialized. Instead, maybe the serializer could omit end tags only when the `plaintext` element is the last thing in the serialization, i.e., it and each of its ancestors (up to the node being serialized) have no following sibling, and serialize end tags as today otherwise. That would make `<plaintext>a` round-trip. Trees where something follows the `plaintext` element would serialize as now, e.g., script-built ones, or `<table><plaintext>a`, where the `plaintext` element is foster-parented before the `table`.\n\nSome cases to figure out:\n\n* `<p><b></p><plaintext>a` gives a `plaintext` element with a `b` element in it (the `b` is reconstructed for the text, see #8009). The `b` element's end tag would still be serialized, so this doesn't round-trip, since `<b>` becomes text on reparse. Not reconstructing elements in `plaintext` would be a separate change.\n\n* Template contents: `<template><plaintext>a` serializes as `<template><plaintext>a</plaintext></template>`. It would round-trip if \"ancestors\" goes from the template contents to the `template` element.\n\n* Shadow roots: `<div><template shadowrootmode=open shadowrootserializable><plaintext>a` serializes (with `getHTML({serializableShadowRoots: true})`) as `<div><template shadowrootmode=\"open\" shadowrootserializable=\"\"><plaintext>a</plaintext></template></div>`, and would similarly round-trip if \"ancestors\" goes from the shadow root to the host. But the host's children are serialized after the shadow root's `</template>`, so a `plaintext` element at the end of a shadow root is only the last thing if the host has no children.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13353/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13353/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
