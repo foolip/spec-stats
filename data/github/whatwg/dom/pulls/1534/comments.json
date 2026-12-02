@@ -1,0 +1,292 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4770600462",
+    "pull_request_review_id": 6152129978,
+    "id": 4770600462,
+    "node_id": "PRRC_kwDOAFUqXs8AAAABHFmWDg",
+    "diff_hunk": "@@ -5045,9 +5045,11 @@ and <{template}>. SVG ought to do the same for its <{script}> elements, but does\n and an optional <a for=/>document</a> <dfn export for=\"clone a node\"><var>document</var></dfn>\n (default <var>node</var>'s <a for=Node>node document</a>), boolean\n <dfn export for=\"clone a node\"><var>subtree</var></dfn> (default false), <a for=/>node</a>-or-null\n-<dfn export for=\"clone a node\"><var>parent</var></dfn> (default null), and null or a\n+<dfn export for=\"clone a node\"><var>parent</var></dfn> (default null), null or a\n {{CustomElementRegistry}} object <dfn export for=\"clone a node\"><var>fallbackRegistry</var></dfn>\n-(default null):\n+(default null), and null or an algorithm\n+<dfn export for=\"clone a node\"><var>excludeDescendant</var></dfn> that takes a <a for=/>node</a> and\n+returns a boolean (default null):",
+    "path": "dom.bs",
+    "commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "original_commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "I find this a bit difficult to read. Maybe something like \"and `excludeDescendants`, which is null or an algorithm that takes...\"",
+    "created_at": "2026-12-02T13:52:57Z",
+    "updated_at": "2026-12-02T13:54:39Z",
+    "html_url": "https://github.com/whatwg/dom/pull/1534#discussion_r4770600462",
+    "pull_request_url": "https://api.github.com/repos/whatwg/dom/pulls/1534",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/comments/4770600462"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/dom/pull/1534#discussion_r4770600462"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/1534"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4770600462/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 5051,
+    "original_start_line": 5051,
+    "start_side": "RIGHT",
+    "line": 5052,
+    "original_line": 5052,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 10,
+    "position": 10,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4770617233",
+    "pull_request_review_id": 6152129978,
+    "id": 4770617233,
+    "node_id": "PRRC_kwDOAFUqXs8AAAABHFnXkQ",
+    "diff_hunk": "@@ -5113,20 +5113,47 @@ and an optional <a for=/>document</a> <dfn export for=\"clone a node\"><var>docume\n    <a for=Element>shadow root</a>'s <a for=ShadowRoot>keep custom element registry null</a>.\n \n    <li>\n-    <p>For each <var>child</var> of <var>node</var>'s <a for=Element>shadow root</a>'s\n-    <a for=tree>children</a>, in <a>tree order</a>: <a>clone a node</a> given <var>child</var> with\n-    <a for=\"clone a node\"><i>document</i></a> set to <var>document</var>,\n-    <a for=\"clone a node\"><i>subtree</i></a> set to true, and\n-    <a for=\"clone a node\"><i>parent</i></a> set to <var>copy</var>'s <a for=Element>shadow root</a>.\n+    <p><a>Clone the children</a> of <var>node</var>'s <a for=Element>shadow root</a> into\n+    <var>copy</var>'s <a for=Element>shadow root</a> with\n+    <a for=\"clone the children\"><i>document</i></a> set to <var>document</var> and\n+    <a for=\"clone the children\"><i>excludeDescendant</i></a> set to <var>excludeDescendant</var>.\n \n     <p class=\"note\">This intentionally does not pass the\n-    <a for=\"clone a node\"><i>fallbackRegistry</i></a> argument.\n+    <a for=\"clone the children\"><i>fallbackRegistry</i></a> argument.\n   </ol>\n \n  <li><p>Return <var>copy</var>.\n </ol>\n </div>\n \n+<div algorithm=\"clone the children\">\n+<p>To <dfn>clone the children</dfn> of a <a for=/>node</a> <var>node</var> into a\n+<a for=/>node</a> <var>parent</var>, given an optional <a for=/>document</a>\n+<dfn for=\"clone the children\"><var>document</var></dfn> (default <var>node</var>'s\n+<a for=Node>node document</a>), null or a {{CustomElementRegistry}} object\n+<dfn for=\"clone the children\"><var>fallbackRegistry</var></dfn> (default null), and null or",
+    "path": "dom.bs",
+    "commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "original_commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Ditto",
+    "created_at": "2026-12-02T13:54:07Z",
+    "updated_at": "2026-12-02T13:54:39Z",
+    "html_url": "https://github.com/whatwg/dom/pull/1534#discussion_r4770617233",
+    "pull_request_url": "https://api.github.com/repos/whatwg/dom/pulls/1534",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/comments/4770617233"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/dom/pull/1534#discussion_r4770617233"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/1534"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4770617233/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 5134,
+    "original_line": 5134,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 61,
+    "position": 61,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4772585474",
+    "pull_request_review_id": 6154649418,
+    "id": 4772585474,
+    "node_id": "PRRC_kwDOAFUqXs8AAAABHHfgAg",
+    "diff_hunk": "@@ -5045,9 +5045,11 @@ and <{template}>. SVG ought to do the same for its <{script}> elements, but does\n and an optional <a for=/>document</a> <dfn export for=\"clone a node\"><var>document</var></dfn>\n (default <var>node</var>'s <a for=Node>node document</a>), boolean\n <dfn export for=\"clone a node\"><var>subtree</var></dfn> (default false), <a for=/>node</a>-or-null\n-<dfn export for=\"clone a node\"><var>parent</var></dfn> (default null), and null or a\n+<dfn export for=\"clone a node\"><var>parent</var></dfn> (default null), null or a\n {{CustomElementRegistry}} object <dfn export for=\"clone a node\"><var>fallbackRegistry</var></dfn>\n-(default null):\n+(default null), and null or an algorithm\n+<dfn export for=\"clone a node\"><var>excludeDescendant</var></dfn> that takes a <a for=/>node</a> and\n+returns a boolean (default null):",
+    "path": "dom.bs",
+    "commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "original_commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "But then it wouldn't follow Infra anymore which I think wants the types before the parameter name. Maybe we need to define algorithm as a type so we can define some kind of lambda syntax to define its signature.",
+    "created_at": "2026-12-02T16:12:59Z",
+    "updated_at": "2026-12-02T16:13:00Z",
+    "html_url": "https://github.com/whatwg/dom/pull/1534#discussion_r4772585474",
+    "pull_request_url": "https://api.github.com/repos/whatwg/dom/pulls/1534",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/comments/4772585474"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/dom/pull/1534#discussion_r4772585474"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/1534"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4772585474/reactions",
+      "total_count": 1,
+      "+1": 1,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 5051,
+    "original_start_line": 5051,
+    "start_side": "RIGHT",
+    "line": 5052,
+    "original_line": 5052,
+    "side": "RIGHT",
+    "in_reply_to_id": 4770600462,
+    "author_association": "MEMBER",
+    "original_position": 10,
+    "position": 10,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4774817329",
+    "pull_request_review_id": 6157463520,
+    "id": 4774817329,
+    "node_id": "PRRC_kwDOAFUqXs8AAAABHJnuMQ",
+    "diff_hunk": "@@ -5045,9 +5045,11 @@ and <{template}>. SVG ought to do the same for its <{script}> elements, but does\n and an optional <a for=/>document</a> <dfn export for=\"clone a node\"><var>document</var></dfn>\n (default <var>node</var>'s <a for=Node>node document</a>), boolean\n <dfn export for=\"clone a node\"><var>subtree</var></dfn> (default false), <a for=/>node</a>-or-null\n-<dfn export for=\"clone a node\"><var>parent</var></dfn> (default null), and null or a\n+<dfn export for=\"clone a node\"><var>parent</var></dfn> (default null), null or a\n {{CustomElementRegistry}} object <dfn export for=\"clone a node\"><var>fallbackRegistry</var></dfn>\n-(default null):\n+(default null), and null or an algorithm\n+<dfn export for=\"clone a node\"><var>excludeDescendant</var></dfn> that takes a <a for=/>node</a> and\n+returns a boolean (default null):",
+    "path": "dom.bs",
+    "commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "original_commit_id": "916b57b816822c3ff9bd639d93c52ef313fbcd27",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "The \"which is a\" idiom is used 155 times in the html spec... Perhaps we can update infra?\nAnyway, this is not a blocker. Fix or resolve as you see fit.",
+    "created_at": "2026-12-02T19:29:35Z",
+    "updated_at": "2026-12-02T19:29:35Z",
+    "html_url": "https://github.com/whatwg/dom/pull/1534#discussion_r4774817329",
+    "pull_request_url": "https://api.github.com/repos/whatwg/dom/pulls/1534",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/comments/4774817329"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/dom/pull/1534#discussion_r4774817329"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/dom/pulls/1534"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/dom/pulls/comments/4774817329/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 5051,
+    "original_start_line": 5051,
+    "start_side": "RIGHT",
+    "line": 5052,
+    "original_line": 5052,
+    "side": "RIGHT",
+    "in_reply_to_id": 4770600462,
+    "author_association": "CONTRIBUTOR",
+    "original_position": 10,
+    "position": 10,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

@@ -30,20 +30,32 @@
     "user_view_type": "public",
     "site_admin": false
   },
-  "labels": [],
+  "labels": [
+    {
+      "id": 7719196142,
+      "node_id": "LA_kwDOALaj488AAAABzBmV7g",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20select",
+      "name": "topic: select",
+      "color": "009800",
+      "default": false,
+      "description": "The select element, its options, and customizable select",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
   "state": "open",
   "locked": false,
   "assignees": [],
   "milestone": null,
-  "comments": 0,
+  "comments": 3,
   "created_at": "2026-11-23T14:08:23Z",
-  "updated_at": "2026-11-23T14:11:31Z",
+  "updated_at": "2026-12-02T14:34:48Z",
   "closed_at": null,
   "author_association": "MEMBER",
   "issue_field_values": [],
   "type": null,
   "active_lock_reason": null,
-  "draft": true,
+  "draft": false,
   "pull_request": {
     "url": "https://api.github.com/repos/whatwg/html/pulls/13320",
     "html_url": "https://github.com/whatwg/html/pull/13320",
@@ -51,7 +63,7 @@
     "patch_url": "https://github.com/whatwg/html/pull/13320.patch",
     "merged_at": null
   },
-  "body": "When cloning an option into a selectedcontent element, leave script, SVG script, frame, iframe, embed, and object elements out of the copy using the new excludeDescendant argument of clone a node, instead of removing them afterwards. Cloning and then removing them still cloned their contents, so a custom element in an object element's fallback content was upgraded for nothing.\n\nDepends on https://github.com/whatwg/dom/pull/1534.\n\nTests: `html/semantics/forms/the-select-element/customizable-select/selectedcontent-does-not-clone-omitted-subtrees.html` in https://github.com/WebKit/WebKit/pull/81772, to be exported to web-platform-tests.\n\n- [ ] At least two implementers are interested (and none opposed):\n   * WebKit\n   * …\n- [ ] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * https://github.com/WebKit/WebKit/pull/81772 (to be exported)\n- [ ] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: …\n   * Gecko: …\n   * WebKit: https://bugs.webkit.org/show_bug.cgi?id=332569\n- [x] Corresponding [HTML AAM](https://w3c.github.io/html-aam/) & [ARIA in HTML](https://w3c.github.io/html-aria/) issues & PRs: not needed\n- [x] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: N/A\n- [x] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use. <!-- If you created this PR from a single commit, Github copied its message. Otherwise, you need to add a commit message yourself. -->\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/html/13320/form-elements.html\" title=\"Last updated on Nov 23, 2026, 2:11 PM UTC (999076c)\">/form-elements.html</a>  ( <a href=\"https://whatpr.org/html/13320/6eac2b5...999076c/form-elements.html\" title=\"Last updated on Nov 23, 2026, 2:11 PM UTC (999076c)\">diff</a> )\n<a href=\"https://whatpr.org/html/13320/infrastructure.html\" title=\"Last updated on Nov 23, 2026, 2:11 PM UTC (999076c)\">/infrastructure.html</a>  ( <a href=\"https://whatpr.org/html/13320/6eac2b5...999076c/infrastructure.html\" title=\"Last updated on Nov 23, 2026, 2:11 PM UTC (999076c)\">diff</a> )",
+  "body": "When cloning an option's children for a selectedcontent element, leave script, SVG script, frame, iframe, embed, and object elements out of the copy using the new excludeDescendant argument of clone a node, instead of removing them afterwards. This applies to the selected option of a select element and to every option of a select element with the multiple attribute. Cloning and then removing them still cloned their contents, so a custom element in an object element's fallback content was upgraded for nothing.\n\nDepends on https://github.com/whatwg/dom/pull/1534.\n\nTests: https://github.com/web-platform-tests/wpt/pull/66001. Select elements with the multiple attribute are covered by WebKit's `fast/forms/select/selectedcontent-multiple/clones-omit-contents-of-omitted-elements.html`, which is not a web-platform-tests test yet.\n\n- [ ] At least two implementers are interested (and none opposed):\n   * WebKit\n   * …\n- [x] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * https://github.com/web-platform-tests/wpt/pull/66001\n- [ ] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: …\n   * Gecko: …\n   * WebKit: https://bugs.webkit.org/show_bug.cgi?id=332569\n- [x] Corresponding [HTML AAM](https://w3c.github.io/html-aam/) & [ARIA in HTML](https://w3c.github.io/html-aria/) issues & PRs: not needed\n- [x] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: N/A\n- [x] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use. <!-- If you created this PR from a single commit, Github copied its message. Otherwise, you need to add a commit message yourself. -->\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/html/13320/form-elements.html\" title=\"Last updated on Dec 2, 2026, 8:08 AM UTC (10abcda)\">/form-elements.html</a>  ( <a href=\"https://whatpr.org/html/13320/f95ac1c...10abcda/form-elements.html\" title=\"Last updated on Dec 2, 2026, 8:08 AM UTC (10abcda)\">diff</a> )\n<a href=\"https://whatpr.org/html/13320/infrastructure.html\" title=\"Last updated on Dec 2, 2026, 8:08 AM UTC (10abcda)\">/infrastructure.html</a>  ( <a href=\"https://whatpr.org/html/13320/f95ac1c...10abcda/infrastructure.html\" title=\"Last updated on Dec 2, 2026, 8:08 AM UTC (10abcda)\">diff</a> )",
   "closed_by": null,
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/html/issues/13320/reactions",

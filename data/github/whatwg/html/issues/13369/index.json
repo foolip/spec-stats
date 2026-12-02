@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13369",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13369/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13369/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13369/events",
+  "html_url": "https://github.com/whatwg/html/issues/13369",
+  "id": 6741016274,
+  "node_id": "I_kwDOALaj488AAAABkcu-0g",
+  "number": 13369,
+  "title": "Aborting an img fetch delays the load event forever",
+  "user": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 404941749,
+      "node_id": "MDU6TGFiZWw0MDQ5NDE3NDk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20img",
+      "name": "topic: img",
+      "color": "009800",
+      "default": false,
+      "description": "Images: img, picture, srcset and sizes, image loading and decoding, and image maps",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-02T09:04:44Z",
+  "updated_at": "2026-12-02T09:15:17Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "https://html.spec.whatwg.org/multipage/images.html#update-the-image-data says:\n\n> When _delay load event_ is true, fetching the image must delay the load event of _element_'s node document until the task that is queued by the networking task source once the resource has been fetched (defined below) has been run.\n\nWhen the fetch is aborted ([abort the image request](https://html.spec.whatwg.org/multipage/images.html#abort-the-image-request) discards its pending tasks), that task never runs, so the document's load event is delayed forever. For example, `img.removeAttribute('src')` while the image is still loading aborts the current request.\n\nIn that case, Firefox Nightly and Chrome Canary fire the document's `load` event right after `src` is removed. Safari TP fires it once the response would have arrived. None of them fire `load` or `error` at the `img`.\n\nMaybe fetching the image should stop delaying the load event when its image request is aborted, as Firefox and Chrome do. (Found in #13368, which adds another path that aborts the current request.)\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13369/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13369/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

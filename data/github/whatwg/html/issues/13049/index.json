@@ -43,18 +43,22 @@
       "archived_by": null
     }
   ],
-  "state": "open",
+  "state": "closed",
   "locked": false,
   "assignees": [],
   "milestone": null,
   "comments": 0,
   "created_at": "2026-10-08T09:03:26Z",
-  "updated_at": "2026-11-27T11:06:05Z",
-  "closed_at": null,
+  "updated_at": "2026-12-02T14:11:27Z",
+  "closed_at": "2026-12-02T14:11:27Z",
   "author_association": "MEMBER",
   "issue_field_values": [],
   "type": null,
-  "status": null,
+  "status": {
+    "id": 5,
+    "name": "Done",
+    "category": "completed"
+  },
   "active_lock_reason": null,
   "sub_issues_summary": {
     "total": 0,
@@ -68,7 +72,27 @@
     "total_blocking": 0
   },
   "body": "[Update the image data](https://html.spec.whatwg.org/multipage/images.html#updating-the-image-data) has:\n\n> If *urlString* is the same as the current request's current URL and current request's state is partially available, then abort the image request for the pending request, queue an element task on the DOM manipulation task source given the `img` element to restart the animation if *restart animation* is set, and return.\n\nIf the same URL is selected again with a different pixel density, e.g. because `sizes` changed while the image was loading, this returns without updating the current request's current pixel density, so the image keeps the old density.\n\nIn the test below, a 256×256 image is selected with `512w` and `sizes=\"256px\"` (density 2) and trickled so it stays partially available; while it's partially available, `sizes` changes to `128px` (density 4). Per spec (with the #3835 fix in #13046), `naturalWidth` stays 128 after load. Firefox Nightly and Chrome Canary give 64.\n\n```\n<!doctype html>\n<pre id=out></pre>\n<script>\nconst log = s => out.textContent += s + '\\n';\nconst img = new Image();\nimg.sizes = '256px';\nimg.srcset = `/images/green-256x256.png?pipe=trickle(60:d1)&uid=${Math.random()} 512w`;\ndocument.body.append(img);\nlet changed = false;\nconst poll = setInterval(() => {\n  if (!changed && img.naturalWidth > 0 && !img.complete) {\n    changed = true;\n    log(`partial: naturalWidth=${img.naturalWidth} complete=${img.complete}`);\n    img.sizes = '128px';\n  }\n}, 20);\nimg.onload = () => {\n  log(`load: naturalWidth=${img.naturalWidth} changed=${changed}`);\n  if (changed) { clearInterval(poll); document.title = 'done'; }\n};\nsetTimeout(() => { document.title = 'done'; log('timeout'); }, 15000);\n</script>\n```\n\nMaybe this step should also require the selected pixel density to match the current request's current pixel density (and, with #13046, its current source size). Related: #10808.",
-  "closed_by": null,
+  "closed_by": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/html/issues/13049/reactions",
     "total_count": 0,
@@ -83,6 +107,6 @@
   },
   "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13049/timeline",
   "performed_via_github_app": null,
-  "state_reason": null,
+  "state_reason": "completed",
   "pinned_comment": null
 }
