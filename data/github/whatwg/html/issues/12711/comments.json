@@ -44,5 +44,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7310019602",
+    "html_url": "https://github.com/whatwg/html/pull/12711#issuecomment-7310019602",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/12711",
+    "id": 7310019602,
+    "node_id": "IC_kwDOALaj488AAAABs7YMEg",
+    "user": {
+      "login": "zcorpan",
+      "id": 244772,
+      "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zcorpan",
+      "html_url": "https://github.com/zcorpan",
+      "followers_url": "https://api.github.com/users/zcorpan/followers",
+      "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+      "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+      "repos_url": "https://api.github.com/users/zcorpan/repos",
+      "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-01T11:42:30Z",
+    "updated_at": "2026-12-01T11:42:30Z",
+    "body": "I rebased this on main and resolved a conflict in \"create a policy container from a fetch response\" (main had added a `data-x` to the blob URL entry's \"policy container\" link).\n\nProposed fixes for defects D1 and D2 aren't applied yet. Defect D3 is open, no fix yet. Questions Q1, Q2, and Q3 are open.\n\nD1: \"create navigation params by fetching\" still calls \"determine navigation params policy container\" without the navigable, so `about:blank`, `data:`, and `blob:` navigations and history traversals clone the initiator's or history entry's CSP list even when CSP is bypassed (`about:srcdoc` drops it). Not applied: [proposed fix](https://github.com/zcorpan/html/commit/3667017bc2c41ed57731d571300eb10060526437)\n\nD2: Early hints create their policy container without the navigable, so with bypass on, a 103 response with `Content-Security-Policy: default-src 'none'` still blocks its preloads. Not applied: [proposed fix](https://github.com/zcorpan/html/commit/7f48b398126696365bd3945d019ad0e6ff3afa1d)\n\nD3: There are no tests. I guess these would be wdspec tests in `webdriver/tests/bidi`? Open, no fix yet.\n\nQ1: The `<meta>` CSP check uses the element's node navigable, which is null while the document is being parsed before it's active. So with bypass on, `<meta http-equiv=content-security-policy content=\"script-src 'none'\">` early in `<head>` is still enforced. When should the bypass be decided for a document?\n- a. Once, when its policy container is created: record a \"CSP bypassed\" flag on the policy container (inherited on clone), and have the `meta` pragma check it. One decision per document, small change. [option a](https://github.com/zcorpan/html/commit/1d5aa36988f7cbf486c948a19e1c559e98db9734)\n- b. Keep checking when the `meta` is processed, but use the navigation's navigable. The `Document` has no reference to it before activation, so this needs new plumbing, and header and `meta` policies can still get different answers if the config changes mid-load.\n- c. Consult the hook whenever the CSP list is read (as suggested in w3c/webappsec-csp#799). Also covers documents that already exist when bypass is enabled, and maybe workers, but needs a navigable for every environment and changes in CSP.\n\nQ2: With bypass, the CSP list is empty, so a frame response with `frame-ancestors` and `X-Frame-Options: DENY` that loads without bypass (the `frame-ancestors` makes XFO be ignored) is blocked with it. Should bypass affect XFO?\n- a. Keep as is: XFO isn't CSP, and the frame is blocked.\n- b. Check XFO against the response's own CSP list, so bypass doesn't change the XFO outcome. Same result as today without bypass. [option b](https://github.com/zcorpan/html/commit/90021eeae11efd08534a4f6cb28a2f66f04057a3)\n- c. Skip XFO too when CSP is bypassed, treating it as legacy `frame-ancestors`.\n\nQ3: Workers, the known gap in the description.\n- a. Defer to a follow-up issue.\n- b. Dedicated and shared workers use their owner's navigable (shared workers need a rule for multiple owners), and service workers use a new BiDi hook that checks user-context or global configuration without a navigable.\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at 85f4908ce337eb0d971485ff00cdbc818ebe01e5 on 2b98ab8bfad1565d14a20f1837a43486b3e5181d, using spec-pr-review.\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7310019602/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

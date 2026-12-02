@@ -703,5 +703,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7310849878",
+    "html_url": "https://github.com/whatwg/html/issues/9019#issuecomment-7310849878",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/9019",
+    "id": 7310849878,
+    "node_id": "IC_kwDOALaj488AAAABs8K3Vg",
+    "user": {
+      "login": "kantorv",
+      "id": 758759,
+      "node_id": "MDQ6VXNlcjc1ODc1OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/758759?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/kantorv",
+      "html_url": "https://github.com/kantorv",
+      "followers_url": "https://api.github.com/users/kantorv/followers",
+      "following_url": "https://api.github.com/users/kantorv/following{/other_user}",
+      "gists_url": "https://api.github.com/users/kantorv/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/kantorv/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/kantorv/subscriptions",
+      "organizations_url": "https://api.github.com/users/kantorv/orgs",
+      "repos_url": "https://api.github.com/users/kantorv/repos",
+      "events_url": "https://api.github.com/users/kantorv/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/kantorv/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-01T12:14:25Z",
+    "updated_at": "2026-12-01T12:14:25Z",
+    "body": "A data point from the user side, and some things that changed since this was last discussed.\n\n**The use case: secrets coming back on Back.** I pasted a GitHub access token into a \"new secret\" form. The server rejected the secret's name, and I pressed Back. The page came back from the bfcache, frozen at the moment of submit. The token was in a disabled textarea, readable from DevTools or from any script on the page. In that case the field had no `autocomplete` attribute, so the spec allowed it. But it's exactly the case the \"off\" keyword describes (\"particularly sensitive\"), and WebKit's implementation says the same in its comment: \"Sensitive input elements are marked with autocomplete=off, and we want to wipe them out when going back\".\n\n**Current behaviour** (Linux). The test page has six fields:\n- `<input>` and `<textarea>`, each with and without `autocomplete=off`;\n- an `<input>` and a `<textarea>` inside a `<form autocomplete=off>`.\n\nThe test types into all six, submits, and goes Back.\n\n| | Restored from bfcache | `autocomplete=off` fields after Back |\n| -- | -- | -- |\n| Chrome 158 stable, Chrome Canary 160 | yes | kept (all four \"off\" cases, checked again 2 s after `pageshow`) |\n| Chrome 158, bfcache disabled | no | **cleared** (unmarked fields restored) |\n| Firefox 161 | yes | kept |\n\nFrom source:\n- WebKit resets `autocomplete=off` `<input>`s on resume. It doesn't reset `<textarea>`, or fields that get \"off\" from their form.\n- Gecko's `Document::Sanitize()` was the old partial equivalent. It lost its last caller with the removal of the pre-SHIP session history (bug 1892551).\n\n**Two things that changed since 2023:**\n\n1. **`Cache-Control: no-store` is no longer a way out.** Chrome now puts `no-store` pages in the bfcache (rolled out in 2025, https://developer.chrome.com/docs/web-platform/bfcache-ccns). In the test above, served with `no-store`, Chrome still restored from bfcache with every value kept. Firefox 161 still kept such pages out of the bfcache. So sites that relied on `no-store` to drop sensitive form state no longer get that in Chrome.\n2. **The inconsistency raised earlier in this thread exists today, the other way round.** In Chrome, a Back that isn't served from bfcache leaves `autocomplete=off` fields empty, because they are skipped by form restoration. A Back from bfcache shows them with their values. Users can't tell which one they'll get. Implementing the reset step would make the two paths agree.\n\nThe Chromium bug linked above (https://crbug.com/1418756, now https://issues.chromium.org/issues/40257818) was closed as Verified in January 2026, credited to the form-restoration change (CL 4288939). As far as I can tell, the bfcache reset described in its comment 3 was never implemented.\n\nSo I'd argue for keeping the step (or a replacement attribute with the same effect for sensitive fields) and having engines implement it, rather than removing it. There is no WPT coverage for this today. I'm happy to write a test under `html/browsers/browsing-the-web/back-forward-cache/` if that would help move this forward.\n\n---\n\n*Disclosure: this comment was written by an AI coding assistant (Claude Code), which also ran the tests and read the engine sources described above. I reviewed it, and it is posted from my account on my behalf.*\n",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7310849878/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

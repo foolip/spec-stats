@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13360",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13360/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13360/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13360/events",
+  "html_url": "https://github.com/whatwg/html/issues/13360",
+  "id": 6721541403,
+  "node_id": "I_kwDOALaj488AAAABkKKVGw",
+  "number": 13360,
+  "title": "Calls to \"hide popovers until\" need to consider DOM mutation in the beforetoggle event",
+  "user": {
+    "login": "foolip",
+    "id": 498917,
+    "node_id": "MDQ6VXNlcjQ5ODkxNw==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/498917?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/foolip",
+    "html_url": "https://github.com/foolip",
+    "followers_url": "https://api.github.com/users/foolip/followers",
+    "following_url": "https://api.github.com/users/foolip/following{/other_user}",
+    "gists_url": "https://api.github.com/users/foolip/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/foolip/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/foolip/subscriptions",
+    "organizations_url": "https://api.github.com/users/foolip/orgs",
+    "repos_url": "https://api.github.com/users/foolip/repos",
+    "events_url": "https://api.github.com/users/foolip/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/foolip/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 5161180380,
+      "node_id": "LA_kwDOALaj488AAAABM6Fc3A",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20popover",
+      "name": "topic: popover",
+      "color": "009800",
+      "default": false,
+      "description": "The popover attribute, popover targets, light dismiss and the top layer",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-01T13:30:13Z",
+  "updated_at": "2026-12-01T13:30:13Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What is the issue with the HTML Standard?\n\nBoth [`dialog.show()`](https://html.spec.whatwg.org/multipage/interactive-elements.html#dom-dialog-show) and [show a modal dialog](https://html.spec.whatwg.org/multipage/interactive-elements.html#show-a-modal-dialog) call [hide popovers until](https://html.spec.whatwg.org/multipage/popover.html#hide-popovers-until) with *fireEvents* set to true. [Hide a popover](https://html.spec.whatwg.org/multipage/popover.html#hide-popover-algorithm) can thus fire the beforetoggle event synchronously, and the event handlers can mutate the DOM in any kind of way.\n\nCallers of \"hide popovers until\" and anything else that bottoms out in the beforetoggle event need to handle this possibility. The `dialog` methods run [dialog focusing steps](https://html.spec.whatwg.org/multipage/interactive-elements.html#dialog-focusing-steps) after, but the element might have moved elsewhere.\n\nhttps://fullscreen.spec.whatwg.org/#fullscreen-an-element also has this problem, it adds an element to top layer which may no longer be in the same document.\n\ncc @josepharhar ",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13360/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13360/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
