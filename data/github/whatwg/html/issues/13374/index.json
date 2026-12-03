@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13374",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13374/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13374/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13374/events",
+  "html_url": "https://github.com/whatwg/html/issues/13374",
+  "id": 6758532704,
+  "node_id": "I_kwDOALaj488AAAABktcGYA",
+  "number": 13374,
+  "title": "The tabindex value's parsing sets no range, but the `tabIndex` getter applies the long range",
+  "user": {
+    "login": "karlgroves",
+    "id": 873419,
+    "node_id": "MDQ6VXNlcjg3MzQxOQ==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/873419?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/karlgroves",
+    "html_url": "https://github.com/karlgroves",
+    "followers_url": "https://api.github.com/users/karlgroves/followers",
+    "following_url": "https://api.github.com/users/karlgroves/following{/other_user}",
+    "gists_url": "https://api.github.com/users/karlgroves/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/karlgroves/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/karlgroves/subscriptions",
+    "organizations_url": "https://api.github.com/users/karlgroves/orgs",
+    "repos_url": "https://api.github.com/users/karlgroves/repos",
+    "events_url": "https://api.github.com/users/karlgroves/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/karlgroves/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 582132402,
+      "node_id": "MDU6TGFiZWw1ODIxMzI0MDI=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20focus",
+      "name": "topic: focus",
+      "color": "009800",
+      "default": false,
+      "description": "Focus, sequential focus navigation, tabindex, autofocus and inert",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-03T01:38:51Z",
+  "updated_at": "2026-12-03T14:10:20Z",
+  "closed_at": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "The rules that decide focusability and sequential focus order use the tabindex value: §6.6.3,\nthrough the rules for parsing integers in §2.3.4.1. Those rules set no range. The `tabIndex` getter\napplies the long range: \"If parsedValue is not an error and is within the long range, then return\nparsedValue\".\n\nSo HTML is internally inconsistent: the same attribute is range-limited when reflected and\nunlimited when it decides focusability. Every engine resolves it the same way, by applying the long\nrange in both places:\n\n- `tabindex=\"2147483648\"` leaves a `<div>` unfocusable;\n- `tabindex=\"-2147483649\"` leaves a `<button>` in the Tab order at its default.\n\nMeasured with `focus()` and with a real Tab press, in Chromium, Firefox and WebKit\n(`test/playwright/tabindex-range.engines.spec.js`).\n\n**Proposal:** state that a tabindex value outside the long range is treated as if the attribute were\nabsent, matching the getter and every engine.\n\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13374/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13374/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

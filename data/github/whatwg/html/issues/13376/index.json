@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13376",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13376/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13376/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13376/events",
+  "html_url": "https://github.com/whatwg/html/issues/13376",
+  "id": 6765744823,
+  "node_id": "I_kwDOALaj488AAAABk0UStw",
+  "number": 13376,
+  "title": "Clarify: can script run by navigate's \"abort a document\" task stop or supersede that navigation?",
+  "user": {
+    "login": "theIDinside",
+    "id": 25328813,
+    "node_id": "MDQ6VXNlcjI1MzI4ODEz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/25328813?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/theIDinside",
+    "html_url": "https://github.com/theIDinside",
+    "followers_url": "https://api.github.com/users/theIDinside/followers",
+    "following_url": "https://api.github.com/users/theIDinside/following{/other_user}",
+    "gists_url": "https://api.github.com/users/theIDinside/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/theIDinside/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/theIDinside/subscriptions",
+    "organizations_url": "https://api.github.com/users/theIDinside/orgs",
+    "repos_url": "https://api.github.com/users/theIDinside/repos",
+    "events_url": "https://api.github.com/users/theIDinside/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/theIDinside/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 370052564,
+      "node_id": "MDU6TGFiZWwzNzAwNTI1NjQ=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20navigation",
+      "name": "topic: navigation",
+      "color": "009800",
+      "default": false,
+      "description": "Navigating documents, the Location interface, window.open() and fragment navigation",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-03T09:57:28Z",
+  "updated_at": "2026-12-03T09:58:30Z",
+  "closed_at": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What is the issue with the HTML Standard?\n\nWhile prototyping in Gecko the idea from [this comment](https://github.com/whatwg/html/issues/4489#issuecomment-7214514873) on https://github.com/whatwg/html/issues/4489 (navigate step 24.3 only aborts the parser, and the document's fetches are cancelled when it is unloaded), I found a case where browsers don't do what the spec says.\n\n[navigate](https://html.spec.whatwg.org/#navigate) step 20 sets the ongoing navigation to *navigationId*, and step 24.3 then queues a task to [abort a document and its descendants](https://html.spec.whatwg.org/#abort-a-document-and-its-descendants). If the document is still loading, [abort a parser](https://html.spec.whatwg.org/#abort-a-parser) updates the readiness and fires `readystatechange`, so script runs while the navigation is the ongoing navigation. As written:\n\n- `window.stop()` from that handler nulls the ongoing navigation ([stop loading](https://html.spec.whatwg.org/#nav-stop) step 2), so the navigation is abandoned.\n- Starting a new navigation from that handler supersedes it.\n\nThe listener runs from a task, so its microtask checkpoint happens in the same task. Calling `window.stop()` directly or from `queueMicrotask` should therefore be equivalent.\n\nNeither Chromium nor Gecko does this for direct calls: the original navigation proceeds. Both do it when the call is wrapped in `queueMicrotask`. This looks like an artifact of aborting synchronously at navigation start rather than a deliberate choice.\n\nIs the current spec behavior intended? If so, we'll treat the engines as buggy. If not, should the abort happen before the ongoing navigation is set, or should something else rule out cancelling a navigation from inside its own abort?\n\nIt seems to me we should consider the browsers buggy, and that a document whose load gets aborted by a navigation, triggering `readystatechange` handler to run, should be able to both stop that new navigation and supersede it from within that `readystatechange`.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13376/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13376/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

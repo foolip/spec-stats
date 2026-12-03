@@ -38,12 +38,12 @@
       "name": "topic: parser",
       "color": "009800",
       "default": false,
-      "description": null,
+      "description": "The HTML parser and serializer, including fragment parsing and character references",
       "archived_at": null,
       "archived_by": null
     }
   ],
-  "state": "open",
+  "state": "closed",
   "locked": false,
   "assignees": [
     {
@@ -92,11 +92,16 @@
   "milestone": null,
   "comments": 0,
   "created_at": "2026-11-23T09:57:24Z",
-  "updated_at": "2026-11-23T11:32:55Z",
-  "closed_at": null,
+  "updated_at": "2026-12-03T14:39:18Z",
+  "closed_at": "2026-12-03T14:39:18Z",
   "author_association": "MEMBER",
   "issue_field_values": [],
   "type": null,
+  "status": {
+    "id": 5,
+    "name": "Done",
+    "category": "completed"
+  },
   "active_lock_reason": null,
   "sub_issues_summary": {
     "total": 0,
@@ -110,7 +115,27 @@
     "total_blocking": 0
   },
   "body": "### What is the issue with the HTML Standard?\n\nItem 3 of #13036 suggests that [prepare content patching](https://html.spec.whatwg.org/multipage/scripting.html#prepare-content-patching) increment *scope*'s node document's [throw-on-dynamic-markup-insertion counter](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#throw-on-dynamic-markup-insertion-counter) around its removal loop. WebKit's implementation (https://github.com/WebKit/WebKit/pull/76083) now does that, and so does Chromium (`NodeRemovalScope` in `patch.cc`).\n\nHowever, *scope* doesn't have to be in the document whose parser is running. Script can move a patch's insertion target into another document mid-patch; `template-for-move-cross-document.html` tests exactly that. The scope of a `<template for>` nested in that patch is then in the other document:\n\n```js\n// iframe is a same-origin <iframe> in document.\nconst doc = iframe.contentDocument;\ndoc.open();\ndoc.write(`<div id=\"target\"><?start name=\"outer\">old<?end></div>`);\ndoc.write(`<template for=\"outer\"><?start name=\"inner\"><iframe></iframe><?end>`);\ndocument.body.append(doc.getElementById(\"target\"));\ndocument.querySelector(\"#target iframe\").contentWindow.onpagehide = () => doc.write(\"<p>Hi\");\ndoc.write(`<template for=\"inner\">New</template></template>`);\n```\n\nRemoving the inner range fires `pagehide`. The counter has been incremented on the outer `document`, not on `doc`, so `doc.write()` goes ahead. It re-enters `doc`'s tokenizer while tree construction is still processing the inner template's start tag. With the WebKit PR applied, a Debug build hits the tree builder's re-entrancy assertion here.\n\n[Create an element for a token](https://html.spec.whatwg.org/multipage/parsing.html#create-an-element-for-the-token) has the same shape. It increments the counter of *targetParent*'s node document. For a patch, *targetParent* is the insertion target, and script can move that to another document too. WebKit increments the counter of the document being parsed in that case.\n\nThe counter on *scope*'s node document is still needed. For a streaming fragment parser, that is the document `template-for-pagehide-dynamic-markup-insertion.html` expects to throw. So I suggest also incrementing the counter of the parser's `Document`, in both algorithms, whenever it differs from the node document used today.\n",
-  "closed_by": null,
+  "closed_by": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/html/issues/13317/reactions",
     "total_count": 0,
@@ -125,6 +150,6 @@
   },
   "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13317/timeline",
   "performed_via_github_app": null,
-  "state_reason": null,
+  "state_reason": "completed",
   "pinned_comment": null
 }

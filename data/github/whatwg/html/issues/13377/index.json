@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13377",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13377/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13377/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13377/events",
+  "html_url": "https://github.com/whatwg/html/issues/13377",
+  "id": 6775972835,
+  "node_id": "I_kwDOALaj488AAAABk-Ej4w",
+  "number": 13377,
+  "title": "\"The end\" runs in full for DOMParser documents",
+  "user": {
+    "login": "annevk",
+    "id": 1544111,
+    "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/annevk",
+    "html_url": "https://github.com/annevk",
+    "followers_url": "https://api.github.com/users/annevk/followers",
+    "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+    "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+    "organizations_url": "https://api.github.com/users/annevk/orgs",
+    "repos_url": "https://api.github.com/users/annevk/repos",
+    "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/annevk/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 377109529,
+      "node_id": "MDU6TGFiZWwzNzcxMDk1Mjk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20parser",
+      "name": "topic: parser",
+      "color": "009800",
+      "default": false,
+      "description": "The HTML parser and serializer, including fragment parsing and character references",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-03T18:49:50Z",
+  "updated_at": "2026-12-03T18:55:14Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "When the parser for [`parseFromString()`](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-domparser-parsefromstring) stops parsing, HTML or XML, [the end](https://html.spec.whatwg.org/multipage/parsing.html#the-end) runs in full, although the document has no browsing context. So\n\n```js\nnew DOMParser().parseFromString(\"<html></html>\", \"text/xml\").readyState\n```\n\nis \"interactive\", becoming \"complete\" only in a later task, and `DOMContentLoaded` is fired at the document from a task. Tests expect \"complete\" right away ([domparsing/xmldomparser.html](https://github.com/web-platform-tests/wpt/blob/master/domparsing/xmldomparser.html) and [html/dom/documents/resource-metadata-management/document-readyState.html](https://github.com/web-platform-tests/wpt/blob/master/html/dom/documents/resource-metadata-management/document-readyState.html)), which is what WebKit returns.\n\nThe event loop spins in the same steps are https://github.com/whatwg/html/issues/8646, and `document.close()` has similar problems in https://github.com/whatwg/html/issues/4291.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13377/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13377/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

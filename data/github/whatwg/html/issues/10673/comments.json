@@ -5638,5 +5638,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7387267686",
+    "html_url": "https://github.com/whatwg/html/issues/10673#issuecomment-7387267686",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/10673",
+    "id": 7387267686,
+    "node_id": "IC_kwDOALaj488AAAABuFDCZg",
+    "user": {
+      "login": "LeaVerou",
+      "id": 175836,
+      "node_id": "MDQ6VXNlcjE3NTgzNg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/175836?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/LeaVerou",
+      "html_url": "https://github.com/LeaVerou",
+      "followers_url": "https://api.github.com/users/LeaVerou/followers",
+      "following_url": "https://api.github.com/users/LeaVerou/following{/other_user}",
+      "gists_url": "https://api.github.com/users/LeaVerou/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/LeaVerou/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/LeaVerou/subscriptions",
+      "organizations_url": "https://api.github.com/users/LeaVerou/orgs",
+      "repos_url": "https://api.github.com/users/LeaVerou/repos",
+      "events_url": "https://api.github.com/users/LeaVerou/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/LeaVerou/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-03T17:54:36Z",
+    "updated_at": "2026-12-03T17:55:10Z",
+    "body": "As I mentioned in the WHATNOT call today, I’m _very_ worried about webcompat painting us into a corner if this ships without affecting `@import`, given that CSS modules currently just skip `@import` instead of failing the entire stylesheet like they used to. \nI think the use cases for this feature are _much_ broader than JS-based CSS modules which expands the exposure surface for future compat problems, and as @zcorpan said, declarative features tend to be adopted faster, so this will increase the risk fairly substantially that we _cannot_ just make `@import` work later. There is plenty of precedent where we couldn't make things work because there was too much content that included them even though they were no-ops (the CSS `content` property being one example, offhand).\n\nAn explainer alone won't fix this. I think if we can just fix `@import` (and possibly `url()`?) we should just do it. @tabatkins said the original reason these weren't allowed had to do with the loading context in JS being somewhat more complicated, perhaps this is simpler to resolve here? I wonder if we can solve it for `<link>` while maintaining the existing restrictions for JS-based CSS modules, if that would be simpler.\n\nBesides the low-level loading mechanics, there are some API questions here:\n- How do we handle CSS URLs in a module context? Do we go with specifiers-first (like JS), with relative URLs requiring a leading `.` or do we treat all as URLs and require special syntax for specifiers? Does that differ between `@import` and other `url()` references? Broader question: Is it a goal for the same stylesheet to work in both a module and non-module context?\n- JS has an escape hatch for fetching subresources without making them part of the module graph. If all `url()`s switch, what would be CSS's escape hatch?\n",
+    "author_association": "MEMBER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7387267686/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
