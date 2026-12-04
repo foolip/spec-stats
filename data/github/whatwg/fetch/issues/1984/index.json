@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/fetch/issues/1984",
+  "repository_url": "https://api.github.com/repos/whatwg/fetch",
+  "labels_url": "https://api.github.com/repos/whatwg/fetch/issues/1984/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/fetch/issues/1984/comments",
+  "events_url": "https://api.github.com/repos/whatwg/fetch/issues/1984/events",
+  "html_url": "https://github.com/whatwg/fetch/issues/1984",
+  "id": 6795838657,
+  "node_id": "I_kwDOAFgnJc8AAAABlRBEwQ",
+  "number": 1984,
+  "title": "A service worker that passes a navigation through should not change its request headers",
+  "user": {
+    "login": "fbuecklers",
+    "id": 563511,
+    "node_id": "MDQ6VXNlcjU2MzUxMQ==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/563511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/fbuecklers",
+    "html_url": "https://github.com/fbuecklers",
+    "followers_url": "https://api.github.com/users/fbuecklers/followers",
+    "following_url": "https://api.github.com/users/fbuecklers/following{/other_user}",
+    "gists_url": "https://api.github.com/users/fbuecklers/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/fbuecklers/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/fbuecklers/subscriptions",
+    "organizations_url": "https://api.github.com/users/fbuecklers/orgs",
+    "repos_url": "https://api.github.com/users/fbuecklers/repos",
+    "events_url": "https://api.github.com/users/fbuecklers/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/fbuecklers/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 308176090,
+      "node_id": "MDU6TGFiZWwzMDgxNzYwOTA=",
+      "url": "https://api.github.com/repos/whatwg/fetch/labels/addition/proposal",
+      "name": "addition/proposal",
+      "color": "006b75",
+      "default": false,
+      "description": "New features or enhancements",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 370849838,
+      "node_id": "MDU6TGFiZWwzNzA4NDk4Mzg=",
+      "url": "https://api.github.com/repos/whatwg/fetch/labels/needs%20implementer%20interest",
+      "name": "needs implementer interest",
+      "color": "5319e7",
+      "default": false,
+      "description": "Moving the issue forward requires implementers to express interest",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-04T15:51:27Z",
+  "updated_at": "2026-12-04T15:51:27Z",
+  "closed_at": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What problem are you trying to solve?\n\nWeb features that act on a navigation add headers and leave the existing ones alone:\n\n- navigation preload adds `Service-Worker-Navigation-Preload`,\n- speculation rules add `Sec-Purpose` and `Sec-Speculation-Tags` and keep `Sec-Fetch-Dest: document` and `Sec-Fetch-Mode: navigate`,\n- the worker script fetch adds `Service-Worker: script`,\n- storage access adds `Sec-Fetch-Storage-Access`.\n\nA pass-through worker, `event.respondWith(fetch(event.request))`, changes existing headers instead. Compared with the same navigation without a worker, the latest browsers send ([measurements](https://github.com/w3c/ServiceWorker/issues/1803#issuecomment-6944803505)):\n\n| | `Sec-Fetch-Dest` | `Sec-Fetch-User` | `Sec-Fetch-Site` | Other |\n|---|---|---|---|---|\n| Chrome | `empty` | missing | `cross-site` for a typed URL | header order |\n| Firefox | `empty` | missing | `same-origin` for cross-site | `Sec-Fetch-Mode: same-origin`, `Priority` |\n| Safari | `empty` | (not sent) | `same-origin` for cross-site | `Referer` = worker URL, `Priority`, header order |\n\nThis is also unpredictable. In these cases the browser sends the unchanged navigation request and gives its response to the worker:\n\n- when the worker isn't running yet: Chrome AutoPreload (top-level only) and Safari,\n- with a `race-network-and-fetch-handler` route (Chrome 123+, Safari 27+),\n- with navigation preload, through `event.preloadResponse` (plus `Service-Worker-Navigation-Preload`),\n- depending on the browser version: Chrome's AutoPreload was off in 143–146 and has been on by default since 148.\n\nWeb features should behave in a way developers and servers can rely on. Here, neither can control which case applies, so neither can rely on the headers. In practice this breaks bot detection (Akamai Bot Manager), Shopify Markets and Fetch Metadata policies (w3c/ServiceWorker#1803).\n\n\n### What solutions exist today?\n\nNone that keep the worker in charge. Navigation preload sends an extra request on every navigation, even when the worker answers from cache. A race route lets a fast network response replace the worker's answer. A `network` route bypasses the worker.\n\nThe changed headers don't protect anything either. The concern in #48 and w3c/ServiceWorker#1803 is that the worker could replay a navigation response elsewhere, but all the cases above already give it that response.\n\nThe current model also doesn't scale. As long as the worker's request isn't the navigation's own request, every new header for navigations needs its own rule for service workers, and each engine fills that gap differently:\n\n- Fetch Metadata: the wrong `Sec-Fetch-Site` lets cross-site navigations through isolation policies in Firefox and Safari,\n- `Priority`, `Referer` and the header order already differ,\n- newer headers such as `Sec-Fetch-Storage-Access` will hit the same question.\n\nIf the worker's request is the navigation's request, new headers work through service workers by design.\n\n### How would you solve it?\n\nWhen a worker calls `fetch()` with the navigation's `event.request` unchanged and without `init`, once and while the fetch event is pending, the browser sends the navigation's own request: same headers, values and order. A new `Request`, any `init` or a later `fetch()` of the same object keeps today's behaviour.\n\nThis can't be used to forge navigations. The Request constructor rejects `mode: \"navigate\"` in `init`, and any `init` turns `navigate` into `same-origin`. So an unchanged `event.request` only exists while a real navigation is in progress.\n\nIf servers should be able to tell that a worker handled the navigation, use an additional header, like navigation preload and speculation rules do, not a change to the existing ones.\n\nThe change could go into the Request constructor (keep the destination and the navigation's initiator data when `init` is empty and the input is a navigation request) or into Handle Fetch.\n\nThe same principle applies to pass-through subresource requests. We start with navigations because that's where browsers already send the unchanged request, and where `mode: \"navigate\"` can't be forged.\n\n### Anything else?\n\n**Test**\n- Tentative WPT: web-platform-tests/wpt#65569\n\n**Related discussions**\n- #1323: proxying concept for service workers\n- #48: why the destination isn't developer-controlled\n- w3c/ServiceWorker#1803: preserve `Sec-Fetch-Dest` for passed navigations, with field measurements\n- w3c/ServiceWorker#1756: ServiceWorkerAutoPreload\n\n**Bugs under the current spec, tracked separately**\n- [Mozilla 2035038](https://bugzilla.mozilla.org/show_bug.cgi?id=2035038): Firefox computes `Origin`, `Sec-Fetch-Site` and `Sec-Fetch-Mode` from the worker\n- [WebKit 334340](https://bugs.webkit.org/show_bug.cgi?id=334340): Safari sends the worker's `Sec-Fetch-Site`\n- [Mozilla 1626616](https://bugzilla.mozilla.org/show_bug.cgi?id=1626616): Firefox leaves `document.referrer` empty\n- [WebKit 332815](https://bugs.webkit.org/show_bug.cgi?id=332815): Safari sends the worker URL as `Referer`\n\n**Questions**\n- @annevk: would the Request constructor be the right place for this, or Handle Fetch in the Service Worker spec?\n- @mikewest: does keeping the navigation's `Sec-Fetch-*` for an unchanged pass-through fit Fetch Metadata?\n- @asutherland @yoshisatoyanagisawa @youennf: is there implementer interest from Gecko, Chromium and WebKit?",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/fetch/issues/1984/reactions",
+    "total_count": 12,
+    "+1": 12,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/fetch/issues/1984/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
