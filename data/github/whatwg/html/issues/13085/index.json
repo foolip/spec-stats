@@ -38,7 +38,7 @@
       "name": "topic: frames/navigables/browsing contexts",
       "color": "009800",
       "default": false,
-      "description": "",
+      "description": "iframe, navigables, browsing contexts and browsing context groups",
       "archived_at": null,
       "archived_by": null
     }
@@ -49,11 +49,12 @@
   "milestone": null,
   "comments": 3,
   "created_at": "2026-10-16T10:10:53Z",
-  "updated_at": "2026-10-19T07:21:01Z",
+  "updated_at": "2026-12-03T22:26:51Z",
   "closed_at": null,
   "author_association": "MEMBER",
   "issue_field_values": [],
   "type": null,
+  "status": null,
   "active_lock_reason": null,
   "sub_issues_summary": {
     "total": 0,
@@ -66,7 +67,7 @@
     "blocking": 0,
     "total_blocking": 0
   },
-  "body": "Comment by Claude:\n\n> The [`iframe` HTML element post-connection steps](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element:html-element-post-connection-steps) only bail out when the node document has no browsing context:\n>\n>> 1. If _insertedNode_'s node document's browsing context is null, then return.\n>> 2. ...\n>> 3. Create a new child navigable for _insertedNode_.\n>\n> A non-fully active document that hasn't been destroyed still has a browsing context. For example, an iframe's previous document after a same-origin navigation isn't destroyed if the user agent intends to keep it in bfcache. Appending an `iframe` to it then creates a child navigable. (Firefox Nightly, Chrome Canary, and Safari TP don't keep it, so in them the appended iframe's `contentWindow` is null.)\n>\n> (Found in #13067, which removed an assert this path would hit. Crashtest: web-platform-tests/wpt#63761.)\n>\n> Maybe these steps could return early if the node document is not fully active. The `frame` post-connection steps have the same check.\n\n",
+  "body": "The [`iframe` HTML element post-connection steps](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element:html-element-post-connection-steps) only bail out when the node document has no browsing context:\n\n> 1. If _insertedNode_'s node document's browsing context is null, then return.\n> 2. ...\n> 3. Create a new child navigable for _insertedNode_.\n\nA non-fully active document that hasn't been destroyed still has a browsing context. For example, an iframe's previous document after a same-origin navigation isn't destroyed if the user agent intends to keep it in bfcache. Appending an `iframe` to it then creates a child navigable. (Firefox Nightly, Chrome Canary, and Safari TP don't keep it, so in them the appended iframe's `contentWindow` is null.)\n\n(Found in #13067, which removed an assert this path would hit. Crashtest: web-platform-tests/wpt#63761.)\n\nMaybe these steps could return early if the node document is not fully active. The `frame` post-connection steps have the same check.\n\n",
   "closed_by": null,
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/html/issues/13085/reactions",
