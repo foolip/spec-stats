@@ -92,5 +92,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7440243404",
+    "html_url": "https://github.com/whatwg/html/issues/4483#issuecomment-7440243404",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/4483",
+    "id": 7440243404,
+    "node_id": "IC_kwDOALaj488AAAABu3kazA",
+    "user": {
+      "login": "bcardarella",
+      "id": 18524,
+      "node_id": "MDQ6VXNlcjE4NTI0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18524?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bcardarella",
+      "html_url": "https://github.com/bcardarella",
+      "followers_url": "https://api.github.com/users/bcardarella/followers",
+      "following_url": "https://api.github.com/users/bcardarella/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bcardarella/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bcardarella/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bcardarella/subscriptions",
+      "organizations_url": "https://api.github.com/users/bcardarella/orgs",
+      "repos_url": "https://api.github.com/users/bcardarella/repos",
+      "events_url": "https://api.github.com/users/bcardarella/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bcardarella/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-05T15:14:18Z",
+    "updated_at": "2026-12-05T15:14:18Z",
+    "body": "Data point from a December 2026 probe (Chrome 157, Firefox 161, Safari 27; each case run 3 times with identical results):\n\n- A `fetch(url, {keepalive: true})` started in `beforeunload` survives the navigation's \"abort a document\" in all three. The request is sent and answered, whether the navigation came from the browser UI or from script. `sendBeacon` and a keepalive fetch from `pagehide` behave the same.\n- When the navigation instead leaves the page in place (a 204 response), the keepalive promise resolves with the response in Chrome and Firefox, and stays pending in Safari.\n- After `window.stop()` the keepalive request is still completed on the network in all three. The promise differs: it rejects in Chrome, resolves in Firefox, and stays pending in Safari.\n\n\"Abort a document\" step 2 cancels every fetch in the document's context with no keepalive exemption, while Fetch's fetch-group termination exempts records whose request's keepalive is true. HTML never invokes fetch-group termination, so the spec's own exemption is never reached. Matching the engines would mean having \"abort a document\" skip keepalive records, as fetch-group termination does.\n",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7440243404/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
