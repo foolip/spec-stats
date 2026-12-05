@@ -1559,5 +1559,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7427518284",
+    "html_url": "https://github.com/whatwg/html/issues/10687#issuecomment-7427518284",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/10687",
+    "id": 7427518284,
+    "node_id": "IC_kwDOALaj488AAAABurbvTA",
+    "user": {
+      "login": "zcorpan",
+      "id": 244772,
+      "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zcorpan",
+      "html_url": "https://github.com/zcorpan",
+      "followers_url": "https://api.github.com/users/zcorpan/followers",
+      "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+      "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+      "repos_url": "https://api.github.com/users/zcorpan/repos",
+      "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-04T23:49:20Z",
+    "updated_at": "2026-12-05T00:03:42Z",
+    "body": "I expanded the earlier research from the 294 root pages in one crawl to 1,085 pages that hit Chrome's counter for a shadowed `document` property. The new set covers root and secondary pages in three HTTP Archive crawls, desktop and mobile. Detection now runs in child frames too. That found more of each pattern: the `when` case went from 3 pages to 30 on 4 sites. It also explained most of the earlier pages where no access was seen. I tested in Chrome as well as Firefox, because the breakage depends on what's on the prototype chain, and only Chrome has `when` there. The first run could only infer that breakage from the code.\n\nFirefox's implementation still looks web compatible. In Chrome there's one problem: an old calendar script reads `<form name=when>` through `document.when`. Without shadowing, that's Chrome's `EventTarget.prototype.when`, and the date picker breaks on 4 sites, mostly Mexico's official gazette. That's about 0.00005% of pages, and it's tracked as WICG/observable#218. Similar cases may come back whenever a member is added to the prototype chain.\n\n<details>\n<summary>AI summary of the research (<a href=\"https://github.com/zcorpan/document-shadowing-compat-10687\">zcorpan/document-shadowing-compat-10687</a>)</summary>\n\nThe sample was every page hitting counter 4872 (`DOMClobberedShadowedDocumentPropertyAccessed`) in the 2026-09-01, 10-01 and 11-01 crawls: 1,085 pages, root and secondary, desktop and mobile. Chrome Canary loaded each page with a preload script in every frame that logs reads of shadowed names, and 986 pages read one. Those pages were then loaded twice unchanged (A, A2) and once without shadowing (B):\n- in Chrome, via the preload, checked against Firefox's pref;\n- on desktop, in Firefox Nightly with `dom.document.name_getter_prevent_shadowing.enabled` off and on.\n\npartcommunity.com (one template, 272 pages) was capped at 6 pairs, which showed no change.\n\n| Browser (pages) | Worse | Improved |\n|---|---|---|\n| Chrome (720) | 28 functional and 2 lost content (`when`), 1 cosmetic: 11–16 pages per crawl and client, ~0.00005% of all pages, 2–4% of counter pages | 4 |\n| Firefox (479 desktop) | 1 cosmetic | 4 |\n\nChrome breaks these because it has `when`; Firefox and Safari don't. A left, B right:\n- dof.gob.mx and two mirrors: the date lookup calendar isn't built ([image](https://github.com/zcorpan/document-shadowing-compat-10687/blob/main/out-chrome/review/053.png))\n- madhubanmurli.net: the date picker shows 1 January, so Play plays the wrong day ([image](https://github.com/zcorpan/document-shadowing-compat-10687/blob/main/out-chrome/review/032.png))\n- elwierda.co.za: the sidebar calendar and clock are empty ([image](https://github.com/zcorpan/document-shadowing-compat-10687/blob/main/out-chrome/review/127.png))\n- szemelyisegek.hu: the sidebar calendar is missing ([image](https://github.com/zcorpan/document-shadowing-compat-10687/blob/main/out-chrome/review/481.png))\n- rajhlinky.wz.cz, in both Chrome and Firefox (cosmetic): `<iframe name=body>` currently breaks the free host's ad script, so no ad shows. Without shadowing, the script works as intended and its floating ad covers part of the page text. That's what the page tries to do, but it's worse for users ([image](https://github.com/zcorpan/document-shadowing-compat-10687/blob/main/out-firefox/review/153.png))\n\nImproved:\n- zipperenzo.nl, suadmondaily.blogspot.com (Chrome and Firefox): Google Translate starts working.\n- raridurgapura.org (Firefox only): same.\n\nDetails: [README](https://github.com/zcorpan/document-shadowing-compat-10687#readme)\n\n</details>\n",
+    "author_association": "MEMBER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7427518284/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

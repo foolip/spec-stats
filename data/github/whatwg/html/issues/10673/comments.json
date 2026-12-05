@@ -5685,5 +5685,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7426723050",
+    "html_url": "https://github.com/whatwg/html/issues/10673#issuecomment-7426723050",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/10673",
+    "id": 7426723050,
+    "node_id": "IC_kwDOALaj488AAAABuqrM6g",
+    "user": {
+      "login": "robglidden",
+      "id": 2780622,
+      "node_id": "MDQ6VXNlcjI3ODA2MjI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2780622?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/robglidden",
+      "html_url": "https://github.com/robglidden",
+      "followers_url": "https://api.github.com/users/robglidden/followers",
+      "following_url": "https://api.github.com/users/robglidden/following{/other_user}",
+      "gists_url": "https://api.github.com/users/robglidden/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/robglidden/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/robglidden/subscriptions",
+      "organizations_url": "https://api.github.com/users/robglidden/orgs",
+      "repos_url": "https://api.github.com/users/robglidden/repos",
+      "events_url": "https://api.github.com/users/robglidden/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/robglidden/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-04T23:07:25Z",
+    "updated_at": "2026-12-04T23:07:25Z",
+    "body": "> As I mentioned in the WHATNOT call today, I’m very worried about webcompat painting us into a corner if this ships without affecting `@import`, given that CSS modules currently just skip `@import` instead of failing the entire stylesheet like they used to.\n\nAgreed, and I think inline references would make it worse (more in a follow-up comment).\n\nFor authors, `<link rel=stylesheet href=x.css>` and `<link rel=stylesheet import=x.css>` silently rendering the _same file_ differently will likely be more jarring than today's non-baseline JS-only CSS module discrepancy.\n\nSo not deciding now is in effect deciding to keep the skip.\n\nAnd now is the opportune time to address:\n\n- CSS module scripts aren't Baseline. WebKit added them in [Safari Technology Preview 255](https://webkit.org/blog/18482/release-notes-for-safari-technology-preview-255/), behind a flag that's off by default.\n- Usage is low: ≈0.002% of Chrome page loads ([chromestatus](https://chromestatus.com/metrics/feature/timeline/popularity/3805)).\n- Chromium logs a console warning for every `@import` it drops in a CSS module script ([codepen](https://codepen.io/editor/RobGlidden/pen/01a242f0-47d5-7695-87c9-11e5f4a0ea04)):\n\n\"@import rules are not allowed here. See https://github.com/WICG/construct-stylesheets/issues/119#issuecomment-588352418.\"\n\n(Firefox drops them silently.)\n\nThe warning link says \"this might relax in future\" and includes @tabatkins saying the original reason is gone (\"No longer a good reason to disallow\").\n\nSo I'd expect few dropped `@import`s would come alive, and those sites have been seeing a warning that this could happen. A Chromium use counter for `@import` dropped in CSS module scripts would confirm that quickly.\n\nSo is there even a technical blocker left to fixing?\n\nThe HTML spec's own note backs this up: the ban is a placeholder [\"until a consensus is reached\"](https://html.spec.whatwg.org/multipage/webappapis.html#creating-a-css-module-script:~:text=until%20a%20consensus%20is%20reached). If the open question was semantic (module graph vs separate sheets), doesn't `<link>` already answer it: load `@import` as classic nested sheets.\n\nFalling back to `href` when an import link's sheet contains `@import` could help, but probably just pushes the problem down the road.\n\nSo between skipping silently, failing, and fixing, I'd prefer fixing.",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7426723050/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
