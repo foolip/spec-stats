@@ -182,5 +182,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7454325124",
+    "html_url": "https://github.com/whatwg/html/pull/7731#issuecomment-7454325124",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/7731",
+    "id": 7454325124,
+    "node_id": "IC_kwDOALaj488AAAABvE_5hA",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-06T08:21:56Z",
+    "updated_at": "2026-12-06T08:21:56Z",
+    "body": "<details>\n<summary>AI feedback</summary>\n\nReviewed at b85a7d3. Removing the date and time types is right: all three engines only count Text, Search, Telephone, URL, Email, Password, and Number. web-platform-tests/wpt#66179 covers this. Chrome passes 15/15. Firefox Nightly and Safari TP pass 13/15, presumably failing month and week, which desktop Firefox and macOS Safari don't support (so those inputs are in the Text state there).\n\nWith those types removed, the \"more than one field that blocks implicit submission\" check gives the wrong answer when Enter is pressed in a date or time input:\n\n- A form with only two date inputs and no submit button. Before this PR, it had two blocking fields and didn't submit, matching all engines. Now it has zero and submits. All engines require exactly one: [Gecko](https://github.com/mozilla-firefox/firefox/blob/3b9fb2f9da7aca14f092375a815b3194d58f7607/dom/html/HTMLFormElement.cpp#L1617-L1631), [Chromium](https://github.com/chromium/chromium/blob/538fb904e553672cb9e387590e8eec84da3dd828/third_party/blink/renderer/core/html/forms/html_form_element.cc#L626-L664), [WebKit](https://github.com/WebKit/WebKit/blob/61a42e4075d6e98346cd096c82cdba41861a1d32/Source/WebCore/html/HTMLFormElement.cpp#L191-L212).\n- A form with a text input and a date input, no submit button, and Enter pressed in the date input. Before this PR, it didn't submit. Now it does. That matches Gecko, but Chromium and WebKit also require the control the user pressed Enter in to be the text field.\n\nI pushed c141d7c8e, which [rewrites the section](https://github.com/whatwg/html/blob/c141d7c8ee9ea2616884a33610257fcc00ff4cc7/source#L65504-L65555) as an *implicitly submit* algorithm. It takes the form and the control that implicit submission was triggered from. A form is an *implicit submission form* if exactly one of its inputs is in one of the listed states, and that input is its *implicit submission field*. Without a submit button, the form is only submitted if it is an implicit submission form and the control is its implicit submission field. That follows Chromium and WebKit, and it's also where this behavior started, in RFC 1866: \"When there is only one single-line text input field in a form, the user agent should accept Enter in that field as a request to submit the form.\" The default button handling is unchanged. Feedback on this is welcome, including on the names.\n\n**Blockers**\n\n- Tests for both cases above, sending Enter to the date input. Neither form should submit. A checkbox variant of the second case would be good too, since Gecko submits from checkboxes and radio buttons as well.\n- A Gecko bug: it [also submits when Enter is pressed in a date, time, checkbox, or radio input](https://github.com/mozilla-firefox/firefox/blob/3b9fb2f9da7aca14f092375a815b3194d58f7607/dom/html/HTMLInputElement.cpp#L4008-L4021), as long as the form has exactly one text field.\n\n**Suggestions**\n\n- Gecko also [still counts month and week](https://github.com/mozilla-firefox/firefox/blob/3b9fb2f9da7aca14f092375a815b3194d58f7607/dom/html/nsIFormControl.h#L267-L270), and it [enables those types by default on Android](https://github.com/mozilla-firefox/firefox/blob/3b9fb2f9da7aca14f092375a815b3194d58f7607/modules/libpref/init/StaticPrefList.yaml#L3899-L3901), so Firefox for Android is affected. This can go in the same bug. The bugs linked from #7730 (crbug 1305986, Mozilla bug 1759480) asked engines to follow the old list and can be closed once this lands.\n\n**Nits**\n\n- PR description: use \"Fixes #7730\" instead of \"PR for #7730\" so the issue gets closed. The implementer interest item still needs a second implementer. Chromium and Gecko already count the same seven types, so that should be easy to get.\n- Commit message: the body refers to \"4.10.21.2\", which changes when sections are added (it's 4.10.22.2 now). Since the PR now also changes when a form without a submit button is submitted, the message should cover that too, and end with \"Fixes #7730.\"\n\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7454325124/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
