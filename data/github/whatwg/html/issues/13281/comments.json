@@ -29,7 +29,7 @@
     "created_at": "2026-11-18T15:06:37Z",
     "updated_at": "2026-11-18T15:12:05Z",
     "body": "<details><summary>AI feedback</summary>\r\nNot applied yet: D1 and D2. Open: Q1 and Q2.\r\n\r\nD1: web-platform-tests/wpt#65371 doesn't test the `inert` case of the focusing steps, or an explicit `focus({ preventScroll: false })` on the element that already has focus (the case #4512 asks about). Not applied: [proposed fix](https://github.com/mrego/wpt/pull/554), two reftests that pass in Chrome Canary, Firefox Nightly and Safari Technology Preview.\r\n\r\nD2: For a shadow host with `delegatesFocus` whose focused area is a scrollable region, \"get the focusable area\" returns the region's DOM anchor instead of the region. The new \"is the currently focused area\" check then never matches, so a second `host.focus()` still scrolls. Chrome and Firefox don't scroll; Safari doesn't make the scroller focusable. Not applied: proposed fix, which returns the focused area itself: [spec](https://github.com/mrego/html/pull/1), [test](https://github.com/mrego/wpt/pull/555).\r\n\r\nQ1: `focus({ focusVisible })` still runs \"indicate focus\" when the focus doesn't move. Chrome, Firefox, and Safari all leave `:focus-visible` unchanged when `focus({ focusVisible: true })` or `focus({ focusVisible: false })` is called on the element that already has focus. Should that step also depend on whether the focus moved?\r\n- a: depend on the same condition as scrolling: [spec](https://github.com/mrego/html/pull/2), [test](https://github.com/mrego/wpt/pull/556). This matches all three engines, but widens this PR beyond scrolling.\r\n- b: keep as is here, and file a follow-up issue.\r\n\r\nQ2: When the top-level traversable doesn't have system focus, the currently focused area is null. The check never matches, so `focus()` on the element that already has focus still runs the focus update steps, which scroll and fire `focus`. With a popup holding system focus, Firefox and Safari neither scroll nor fire `focus`. Chrome kept system focus under automation, so I couldn't test it there. Open, no fix yet.\r\n- a: compare against the focused area while ignoring system focus. This needs care so that an element that is only its own document's focused area still gets focus, e.g. inside an iframe while the parent has focus elsewhere.\r\n- b: keep as is, and handle it in a separate issue about focus without system focus.\r\n\r\n<details><summary>Reviewed commits</summary>\r\n\r\nReviewed at e6adc69 on 823898c, with web-platform-tests/wpt#65371 at b356dcd, using spec-pr-review.\r\n</details>\r\n</details>",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6982482511/reactions",
       "total_count": 0,
@@ -121,7 +121,7 @@
     "created_at": "2026-11-18T22:14:50Z",
     "updated_at": "2026-11-18T22:14:50Z",
     "body": "> > Not applied yet: D1 and D2. Open: Q1 and Q2.\n> \n> What do the D numbers mean?\n\nDefects. We should probably improve the AI reviews to be clearer about it (it's work in progress...) ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6993187674/reactions",
       "total_count": 0,
@@ -213,7 +213,7 @@
     "created_at": "2026-11-19T16:38:48Z",
     "updated_at": "2026-11-19T16:38:48Z",
     "body": "> Thanks for the quick review.\r\n> \r\n> Not sure what I should do with the proposed changes, is it ok to integrate things in this PR and the tests PR? That's what I'm doing but let me know if that's not the case.\r\n\r\nYes of course! That's what their for. It's suggestions that you can choose to accept or reject and do your own thing.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7015513089/reactions",
       "total_count": 0,
@@ -305,7 +305,7 @@
     "created_at": "2026-11-24T19:28:57Z",
     "updated_at": "2026-11-24T19:28:57Z",
     "body": "@mrego note that the AI feedback contains link to sub-PRs (PRs to your PR). Feel free to merge them, or to make the changes manually.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7142158631/reactions",
       "total_count": 0,
@@ -397,7 +397,7 @@
     "created_at": "2026-11-24T20:36:40Z",
     "updated_at": "2026-11-24T20:36:40Z",
     "body": "LGTM. Also verified that this works across Gecko/WebKit/Blink.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7143812560/reactions",
       "total_count": 0,
@@ -443,7 +443,7 @@
     "created_at": "2026-11-30T11:58:52Z",
     "updated_at": "2026-11-30T11:58:52Z",
     "body": "@zcorpan @annevk I think this can be merged?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7277781360/reactions",
       "total_count": 0,
