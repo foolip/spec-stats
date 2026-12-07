@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7481083411",
+    "html_url": "https://github.com/whatwg/html/issues/13375#issuecomment-7481083411",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13375",
+    "id": 7481083411,
+    "node_id": "IC_kwDOALaj488AAAABvehGEw",
+    "user": {
+      "login": "nicolo-ribaudo",
+      "id": 7000710,
+      "node_id": "MDQ6VXNlcjcwMDA3MTA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7000710?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nicolo-ribaudo",
+      "html_url": "https://github.com/nicolo-ribaudo",
+      "followers_url": "https://api.github.com/users/nicolo-ribaudo/followers",
+      "following_url": "https://api.github.com/users/nicolo-ribaudo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nicolo-ribaudo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nicolo-ribaudo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nicolo-ribaudo/subscriptions",
+      "organizations_url": "https://api.github.com/users/nicolo-ribaudo/orgs",
+      "repos_url": "https://api.github.com/users/nicolo-ribaudo/repos",
+      "events_url": "https://api.github.com/users/nicolo-ribaudo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nicolo-ribaudo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-07T11:49:23Z",
+    "updated_at": "2026-12-07T13:21:02Z",
+    "body": "The [import defer](https://github.com/tc39/proposal-defer-import-eval/) TC39 proposal already introduces some concept of \"is this module ready to be evaluated\": [ReadyForSyncExecution](https://tc39.es/proposal-defer-import-eval/#sec-ReadyForSyncExecution), which traverses the module's graph to check that (1) none of it dependencies is currently on the stack and (2) none of its dependencies has TLA and is not evaluated yet.\n\nOne option would be to add an argument to that AO, turning it into `ReadyForExecution(_module_, SYNC or ASYNC)`. When you pass ASYNC it would only do check (1) and not check (2). We could move that AO to ECMA-262 without waiting for the proposal, and also use it to rewrite the assertion at the beginning of `Evaluate()`. `document.close()` would then call `ReadyForExecution(_module_, ASYNC)`:\n- if it returns `true` it immediately calls `Evaluate()`\n- otherwise, it calls it asynchronously\n\nThe other option would be to always call it asynchronously from `document.close()`, probably by scheduling a microtask and not a whole task. This change would affect more users but would leave us in  a more uniform state.\n\nAbout `DOMContentLoaded`, we could dispatch it synchronously from `document.close()` even if evaluation _starts_ asynchronously? As you mentioned it can already be fired before the module graph _finishes_ evaluating (if there is top-level await), so it doesn't feel too bad to fire it even if module evaluation hasn't even started.\n\n\n> 1. **ECMA-262** makes `Link`/`Evaluate` re-entrancy-safe for in-progress modules (lift the early-returns that `InnerModuleEvaluation`/`InnerModuleLinking` already do up to the entry points; same shape as tc39/ecma262#3989\n\nI don't see this being resolvable entirely within ECMA-262, because when a module cannot be executed due to re-entrancy HTML will probably still want to fallback to scheduling its execution to a later point in time.",
+    "author_association": "MEMBER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7481083411/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

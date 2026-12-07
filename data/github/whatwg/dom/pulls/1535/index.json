@@ -10,7 +10,7 @@
   "review_comments_url": "https://api.github.com/repos/whatwg/dom/pulls/1535/comments",
   "review_comment_url": "https://api.github.com/repos/whatwg/dom/pulls/comments{/number}",
   "comments_url": "https://api.github.com/repos/whatwg/dom/issues/1535/comments",
-  "statuses_url": "https://api.github.com/repos/whatwg/dom/statuses/e751d118dccf2facd1b57e4782f26082481c03dd",
+  "statuses_url": "https://api.github.com/repos/whatwg/dom/statuses/e53ff0adc5c26610411a663ff833cfdc1662578c",
   "number": 1535,
   "state": "open",
   "locked": false,
@@ -36,12 +36,12 @@
     "user_view_type": "public",
     "site_admin": false
   },
-  "body": "This converts the DOM Standard's algorithm declarations to the parameter-declaration style proposed in whatwg/infra#728:\n\n* Each parameter's name comes before its type, which goes in parentheses.\n* Default values use \"with default\".\n* Parameters are introduced with \"given\", unless they're part of the algorithm's name.\n* Declarations end in a colon instead of \"run these steps\".\n\nFor example, clone a node now reads:\n\n> To clone a node given *node* (a node), *document* (a document) with default *node*'s node document, *subtree* (a boolean) with default false, *parent* (a node or null) with default null, *fallbackRegistry* (null or a CustomElementRegistry object) with default null, and *excludeDescendant* (null or an algorithm that takes a node and returns a boolean) with default null:\n\nCall sites and algorithm steps are unchanged.\n\nJudgment calls worth a look:\n\n* \"with\" became \"given\" where it only introduced parameters: initialize, dispatch, insert, remove, replace data, split, get and set text content, queue a mutation record, and so on. It stays where it's part of the name: replace *child* with *node* within *parent*, replace all with … within …, string replace all with … within …, and replace an attribute … with ….\n* \"using\" became \"given\" for create an event, create a dependent abort signal, locate a namespace, and locate a namespace prefix, although call sites still say \"using\".\n* fire an event only lost \", run these steps\". Its \"with a description of how IDL attributes are to be initialized\" needs a separate rethink.\n* Where a parameter had no type, only the bare article was dropped (e.g., validate and extract). No types were invented.\n* The activation behavior hook's parameter now has a name.\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/dom/1535.html\" title=\"Last updated on Dec 5, 2026, 12:52 PM UTC (e751d11)\">Preview</a> | <a href=\"https://whatpr.org/dom/1535/708a199...e751d11.html\" title=\"Last updated on Dec 5, 2026, 12:52 PM UTC (e751d11)\">Diff</a>",
+  "body": "This converts the DOM Standard's algorithm declarations to the parameter-declaration style proposed in whatwg/infra#728:\n\n* Each parameter's name comes before its type, which goes in parentheses.\n* Default values use \"with default\".\n* Parameters are introduced with \"given\", unless they're part of the algorithm's name.\n* Declarations end in a colon instead of \"run these steps\".\n\nFor example, clone a node now reads:\n\n> To clone a node given *node* (a node), *document* (a document) with default *node*'s node document, *subtree* (a boolean) with default false, *parent* (a node or null) with default null, *fallbackRegistry* (null or a CustomElementRegistry object) with default null, and *excludeDescendant* (null or an algorithm that takes a node and returns a boolean) with default null:\n\nCall sites and algorithm steps are unchanged.\n\nJudgment calls worth a look:\n\n* \"with\" became \"given\" where it only introduced parameters: initialize, dispatch, insert, remove, replace data, split, get and set text content, queue a mutation record, and so on. It stays where it's part of the name: replace *child* with *node* within *parent*, replace all with … within …, string replace all with … within …, and replace an attribute … with ….\n* \"using\" became \"given\" for create an event, create a dependent abort signal, locate a namespace, and locate a namespace prefix, although call sites still say \"using\".\n* fire an event only lost \", run these steps\". Its \"with a description of how IDL attributes are to be initialized\" needs a separate rethink.\n* Where a parameter had no type, only the bare article was dropped (e.g., validate and extract). No types were invented.\n* The activation behavior hook's parameter now has a name.\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/dom/1535.html\" title=\"Last updated on Dec 7, 2026, 9:24 AM UTC (e53ff0a)\">Preview</a> | <a href=\"https://whatpr.org/dom/1535/708a199...e53ff0a.html\" title=\"Last updated on Dec 7, 2026, 9:24 AM UTC (e53ff0a)\">Diff</a>",
   "labels": [],
   "milestone": null,
   "active_lock_reason": null,
   "created_at": "2026-12-05T12:51:45Z",
-  "updated_at": "2026-12-05T12:52:06Z",
+  "updated_at": "2026-12-07T09:24:47Z",
   "closed_at": null,
   "merged_at": null,
   "assignees": [],
@@ -95,9 +95,9 @@
       "stargazers_count": 1744,
       "watchers_count": 1744,
       "watchers": 1744,
-      "open_issues_count": 221,
-      "open_issues": 221,
-      "size": 45916,
+      "open_issues_count": 220,
+      "open_issues": 220,
+      "size": 46030,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -105,7 +105,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-05T12:51:43Z",
+      "pushed_at": "2026-12-07T09:24:28Z",
       "created_at": "2012-08-28T05:59:06Z",
       "updated_at": "2026-12-05T02:54:43Z",
       "allow_forking": true,
@@ -162,7 +162,7 @@
       "hooks_url": "https://api.github.com/repos/whatwg/dom/hooks",
       "svn_url": "https://github.com/whatwg/dom"
     },
-    "sha": "e751d118dccf2facd1b57e4782f26082481c03dd",
+    "sha": "e53ff0adc5c26610411a663ff833cfdc1662578c",
     "user": {
       "login": "whatwg",
       "id": 2226336,
@@ -233,9 +233,9 @@
       "stargazers_count": 1744,
       "watchers_count": 1744,
       "watchers": 1744,
-      "open_issues_count": 221,
-      "open_issues": 221,
-      "size": 45916,
+      "open_issues_count": 220,
+      "open_issues": 220,
+      "size": 46030,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -243,7 +243,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-05T12:51:43Z",
+      "pushed_at": "2026-12-07T09:24:28Z",
       "created_at": "2012-08-28T05:59:06Z",
       "updated_at": "2026-12-05T02:54:43Z",
       "allow_forking": true,
@@ -331,7 +331,7 @@
       "href": "https://api.github.com/repos/whatwg/dom/pulls/1535/commits"
     },
     "statuses": {
-      "href": "https://api.github.com/repos/whatwg/dom/statuses/e751d118dccf2facd1b57e4782f26082481c03dd"
+      "href": "https://api.github.com/repos/whatwg/dom/statuses/e53ff0adc5c26610411a663ff833cfdc1662578c"
     },
     "html": {
       "href": "https://github.com/whatwg/dom/pull/1535"
@@ -360,7 +360,7 @@
   "comments": 0,
   "review_comments": 0,
   "maintainer_can_modify": false,
-  "commits": 1,
+  "commits": 2,
   "additions": 254,
   "deletions": 255,
   "changed_files": 1

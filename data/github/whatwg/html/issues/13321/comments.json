@@ -90,5 +90,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7481959322",
+    "html_url": "https://github.com/whatwg/html/pull/13321#issuecomment-7481959322",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13321",
+    "id": 7481959322,
+    "node_id": "IC_kwDOALaj488AAAABvfWjmg",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-07T12:25:42Z",
+    "updated_at": "2026-12-07T12:25:42Z",
+    "body": "Thanks @shannonbooth for the thorough review and for filing the WebKit bug!\n\nApplied all three items (in `0f3ceab2b` / `91b5e03a5` and web-platform-tests/wpt#65594):\n- **D1**: Inform the navigation API about aborting navigation *before* checking whether `ongoing navigation` is a `navigation ID` in both `stop loading` and `document open steps`, so cross-document navigations started re-entrantly from `navigateerror` are also stopped.\n- **D2**: Captured `committedEntry = w.navigation.currentEntry` before `openAndWrite()` in `signal-abort-document-open.html`.\n- **Q1 (option b)**: Only set `event`'s `canceled flag` in `abort the ongoing navigation` when `event`'s `cancelable` attribute value is true, matching Chrome.\n\nFollowing up on option b also surfaced two edge cases for uncancelable same-document traversals (e.g. in iframes, where `canIntercept` is true and `cancelable` is false), which are fixed in `91b5e03a5` with WPT coverage in `signal-abort-uncancelable-traverse-intercept.html`:\n1. In `NavigateEvent.prototype.intercept()`, throw an `\"InvalidStateError\"` `DOMException` if `this`'s abort controller's signal is already aborted (since `canceled flag` is no longer set on uncancelable events).\n2. In the `inner navigate event firing algorithm`, if `event`'s abort controller's signal is aborted after dispatch, `inform the navigation API about aborting navigation` and return true early so the traversal proceeds without creating a `NavigationTransition` or letting `update the navigation API entries for a same-document navigation` act on a re-entrant navigation's `ongoing navigate event`.\n",
+    "author_association": "CONTRIBUTOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7481959322/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

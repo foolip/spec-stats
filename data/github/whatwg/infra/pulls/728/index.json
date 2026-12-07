@@ -10,7 +10,7 @@
   "review_comments_url": "https://api.github.com/repos/whatwg/infra/pulls/728/comments",
   "review_comment_url": "https://api.github.com/repos/whatwg/infra/pulls/comments{/number}",
   "comments_url": "https://api.github.com/repos/whatwg/infra/issues/728/comments",
-  "statuses_url": "https://api.github.com/repos/whatwg/infra/statuses/50df8dbb2fcf4e53009297155c7786dfd4daa119",
+  "statuses_url": "https://api.github.com/repos/whatwg/infra/statuses/04b4e792867f18e8a90cc798951d37d74fa5c3af",
   "number": 728,
   "state": "open",
   "locked": false,
@@ -36,12 +36,12 @@
     "user_view_type": "public",
     "site_admin": false
   },
-  "body": "Algorithm declarations now list each parameter's name before its type, which goes in parentheses: \"given *bytes* (a byte sequence)\" instead of \"given a byte sequence *bytes*\". This keeps parameter names easy to find and makes it clear where each type ends, even when a type has several alternatives or is an algorithm. DOM's clone a node is a good example of the problem:\n\n> To clone a node given a node *node* and an optional document *document* (default *node*'s node document), boolean *subtree* (default false), node-or-null *parent* (default null), null or a CustomElementRegistry object *fallbackRegistry* (default null), and null or an algorithm *excludeDescendant* that takes a node and returns a boolean (default null):\n\nbecomes\n\n> To clone a node given *node* (a node), *document* (a document) with default *node*'s node document, *subtree* (a boolean) with default false, *parent* (a node or null) with default null, *fallbackRegistry* (null or a CustomElementRegistry object) with default null, and *excludeDescendant* (null or an algorithm that takes a node and returns a boolean) with default null:\n\nSpecifically:\n\n* The parentheses hold only the type, which is now explicitly an implicit assertion. A parameter that accepts values of different types lists them separated by \"or\" (fixes #654).\n* A default value follows the type as \"with default *value*\", outside the parentheses, because it's essential. A default makes the parameter optional, so \"optional\" is only used for parameters without one.\n* Parameters are introduced using \"given\", unless they read naturally as part of the algorithm's name, as in \"To queue a global task on *source* (a task source), given …\".\n* Infra's own algorithm declarations are updated to match.\n\nExample conversions (drafts):\n\n* DOM: whatwg/dom#1535\n* HTML: whatwg/html#13386 (the \"Fetching scripts\" section; the rest of HTML would follow section by section to keep it reviewable)\n\nThings deliberately left for later:\n\n* Infra's primitive operations that don't name their parameters, such as \"To ASCII lowercase a string, …\" and \"To append to a list …\".\n* A better way to express algorithm types.\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/infra/728.html\" title=\"Last updated on Dec 5, 2026, 12:52 PM UTC (50df8db)\">Preview</a> | <a href=\"https://whatpr.org/infra/728/f0c9a81...50df8db.html\" title=\"Last updated on Dec 5, 2026, 12:52 PM UTC (50df8db)\">Diff</a>",
+  "body": "Algorithm declarations now list each parameter's name before its type, which goes in parentheses: \"given *bytes* (a byte sequence)\" instead of \"given a byte sequence *bytes*\". This keeps parameter names easy to find and makes it clear where each type ends, even when a type has several alternatives or is an algorithm. DOM's clone a node is a good example of the problem:\n\n> To clone a node given a node *node* and an optional document *document* (default *node*'s node document), boolean *subtree* (default false), node-or-null *parent* (default null), null or a CustomElementRegistry object *fallbackRegistry* (default null), and null or an algorithm *excludeDescendant* that takes a node and returns a boolean (default null):\n\nbecomes\n\n> To clone a node given *node* (a node), *document* (a document) with default *node*'s node document, *subtree* (a boolean) with default false, *parent* (a node or null) with default null, *fallbackRegistry* (null or a CustomElementRegistry object) with default null, and *excludeDescendant* (null or an algorithm that takes a node and returns a boolean) with default null:\n\nSpecifically:\n\n* The parentheses hold only the type, which is now explicitly an implicit assertion. A parameter that accepts values of different types lists them separated by \"or\" (fixes #654).\n* A default value follows the type as \"with default *value*\", outside the parentheses, because it's essential. A default makes the parameter optional, so \"optional\" is only used for parameters without one.\n* Parameters are introduced using \"given\", unless they read naturally as part of the algorithm's name, as in \"To queue a global task on *source* (a task source), given …\".\n* Infra's own algorithm declarations are updated to match. This includes primitive operations that didn't name their parameters, such as \"To ASCII lowercase a string, …\" and \"To append to a list …\", which now read \"To ASCII lowercase *input* (a string), …\" and \"To append *item* to *list* (a list that is not an ordered set) …\". Parameters whose description is a role rather than a type, such as a list item, a map key, or a condition, are left untyped.\n\nExample conversions (drafts):\n\n* DOM: whatwg/dom#1535\n* HTML: whatwg/html#13386 (the \"Fetching scripts\" section; the rest of HTML would follow section by section to keep it reviewable)\n\nThings deliberately left for later:\n\n* Definitions phrased as predicates, such as \"A string *a* is code unit less than a string *b* if …\", keep their current form.\n* A better way to express algorithm types.\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/infra/728.html\" title=\"Last updated on Dec 7, 2026, 9:24 AM UTC (04b4e79)\">Preview</a> | <a href=\"https://whatpr.org/infra/728/f0c9a81...04b4e79.html\" title=\"Last updated on Dec 7, 2026, 9:24 AM UTC (04b4e79)\">Diff</a>",
   "labels": [],
   "milestone": null,
   "active_lock_reason": null,
   "created_at": "2026-12-05T12:49:41Z",
-  "updated_at": "2026-12-05T16:53:24Z",
+  "updated_at": "2026-12-07T13:17:09Z",
   "closed_at": null,
   "merged_at": null,
   "assignees": [],
@@ -97,7 +97,7 @@
       "watchers": 161,
       "open_issues_count": 72,
       "open_issues": 72,
-      "size": 343,
+      "size": 380,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -105,7 +105,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-05T12:49:39Z",
+      "pushed_at": "2026-12-07T09:24:26Z",
       "created_at": "2016-11-02T07:15:39Z",
       "updated_at": "2026-11-14T20:45:12Z",
       "allow_forking": true,
@@ -162,7 +162,7 @@
       "hooks_url": "https://api.github.com/repos/whatwg/infra/hooks",
       "svn_url": "https://github.com/whatwg/infra"
     },
-    "sha": "50df8dbb2fcf4e53009297155c7786dfd4daa119",
+    "sha": "04b4e792867f18e8a90cc798951d37d74fa5c3af",
     "user": {
       "login": "whatwg",
       "id": 2226336,
@@ -235,7 +235,7 @@
       "watchers": 161,
       "open_issues_count": 72,
       "open_issues": 72,
-      "size": 343,
+      "size": 380,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -243,7 +243,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-05T12:49:39Z",
+      "pushed_at": "2026-12-07T09:24:26Z",
       "created_at": "2016-11-02T07:15:39Z",
       "updated_at": "2026-11-14T20:45:12Z",
       "allow_forking": true,
@@ -331,7 +331,7 @@
       "href": "https://api.github.com/repos/whatwg/infra/pulls/728/commits"
     },
     "statuses": {
-      "href": "https://api.github.com/repos/whatwg/infra/statuses/50df8dbb2fcf4e53009297155c7786dfd4daa119"
+      "href": "https://api.github.com/repos/whatwg/infra/statuses/04b4e792867f18e8a90cc798951d37d74fa5c3af"
     },
     "html": {
       "href": "https://github.com/whatwg/infra/pull/728"
@@ -351,17 +351,17 @@
   },
   "author_association": "MEMBER",
   "auto_merge": null,
-  "draft": true,
+  "draft": false,
   "merged": false,
   "mergeable": true,
   "rebaseable": true,
   "mergeable_state": "blocked",
   "merged_by": null,
   "comments": 2,
-  "review_comments": 0,
+  "review_comments": 4,
   "maintainer_can_modify": false,
-  "commits": 1,
-  "additions": 112,
-  "deletions": 87,
+  "commits": 3,
+  "additions": 206,
+  "deletions": 171,
   "changed_files": 1
 }
