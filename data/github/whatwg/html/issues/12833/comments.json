@@ -458,5 +458,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7520471992",
+    "html_url": "https://github.com/whatwg/html/pull/12833#issuecomment-7520471992",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/12833",
+    "id": 7520471992,
+    "node_id": "IC_kwDOALaj488AAAABwEFLuA",
+    "user": {
+      "login": "lutien",
+      "id": 5276969,
+      "node_id": "MDQ6VXNlcjUyNzY5Njk=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5276969?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/lutien",
+      "html_url": "https://github.com/lutien",
+      "followers_url": "https://api.github.com/users/lutien/followers",
+      "following_url": "https://api.github.com/users/lutien/following{/other_user}",
+      "gists_url": "https://api.github.com/users/lutien/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/lutien/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/lutien/subscriptions",
+      "organizations_url": "https://api.github.com/users/lutien/orgs",
+      "repos_url": "https://api.github.com/users/lutien/repos",
+      "events_url": "https://api.github.com/users/lutien/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/lutien/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-08T14:41:48Z",
+    "updated_at": "2026-12-08T14:41:48Z",
+    "body": "> I wonder how this integrates with session history. Browsers restore static iframes on history traversal, `<iframe src=\"about:blank\">` that was navigated to `foo` loads `foo` again when we traverse the parent. Though I don't think that is specified, perhaps it's worth a note.\r\n\r\nI've added the note\r\n\r\n> And excluding `javascript` or `about:blank` seems inconsistent to me. Would a 204 or download send a BiDi load event?If the goal is to know whether \"the navigable is ready to be interacted with\", then any navigation that might create a new document seems relevant.\r\n> \r\n> ( From trying around a bit it does seem like Chrome creates a new document for `<a href=\"about:blank\" target=_blank>`, though spec and browsers don't necessarily align on `about:blank` aspects that are hard to observe. Firefox would treat that link the same as `<iframe src=\"about:blank>`. )\r\n\r\nAlright, I've reverted the `javascript:` part. For `about:blank`, the thing is that we agreed now with Google that we're not supposed to send the load and navigation events in this case, that's why we want to indicate with the flag as well that it's not going to happen.\r\n\r\n",
+    "author_association": "CONTRIBUTOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7520471992/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

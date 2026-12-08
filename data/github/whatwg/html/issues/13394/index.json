@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13394",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13394/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13394/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13394/events",
+  "html_url": "https://github.com/whatwg/html/issues/13394",
+  "id": 6878106020,
+  "node_id": "I_kwDOALaj488AAAABmfeRpA",
+  "number": 13394,
+  "title": "Form reset doesn't define the order of resettable elements",
+  "user": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 377484087,
+      "node_id": "MDU6TGFiZWwzNzc0ODQwODc=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20custom%20elements",
+      "name": "topic: custom elements",
+      "color": "009800",
+      "default": false,
+      "description": "Relates to custom elements (as defined in DOM and HTML)",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 402537936,
+      "node_id": "MDU6TGFiZWw0MDI1Mzc5MzY=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20forms",
+      "name": "topic: forms",
+      "color": "009800",
+      "default": false,
+      "description": "Forms and form controls: input types, submission, constraint validation and autofill",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-08T18:26:30Z",
+  "updated_at": "2026-12-08T20:18:02Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-form-reset says:\n\n> If _reset_ is true, then invoke the reset algorithm of each resettable element whose form owner is _form_.\n\nIt doesn't say in what order, and the order is observable: through the order of `formResetCallback` reactions, and through radio buttons in the same group that both have the `checked` attribute. Each reset sets checkedness to true and unchecks the others, so the radio reset last ends up checked.\n\n```html\n<x-c id=a form=f></x-c>\n<input type=radio name=r id=r1 form=f checked>\n<form id=f><x-c id=b></x-c><input type=radio name=r id=r2 checked><x-c id=c></x-c></form>\n<x-c id=d form=f></x-c>\n<script>\n// x-c is a form-associated custom element whose formResetCallback logs its id\nf.prepend(e); // another x-c, inserted after the others\nf.reset();\n</script>\n```\n\nChrome Canary, Firefox Nightly and Safari TP all log `a e b c d` and leave `r2` checked, i.e. tree order, not the order the controls were associated with the form.\n\nMaybe the step should say \"in tree order\". With reference target (#10995), form owners can cross shadow boundaries, so it would be \"shadow-including tree order\", like the entry list and constraint validation loops in that PR.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13394/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13394/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
