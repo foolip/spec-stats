@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13406",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13406/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13406/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13406/events",
+  "html_url": "https://github.com/whatwg/html/issues/13406",
+  "id": 6905640898,
+  "node_id": "I_kwDOALaj488AAAABm5u3wg",
+  "number": 13406,
+  "title": "Allow Customizing Typographic Metadata for Unicode Private Use Area Characters",
+  "user": {
+    "login": "Psychpsyo",
+    "id": 60073468,
+    "node_id": "MDQ6VXNlcjYwMDczNDY4",
+    "avatar_url": "https://avatars.githubusercontent.com/u/60073468?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Psychpsyo",
+    "html_url": "https://github.com/Psychpsyo",
+    "followers_url": "https://api.github.com/users/Psychpsyo/followers",
+    "following_url": "https://api.github.com/users/Psychpsyo/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Psychpsyo/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Psychpsyo/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Psychpsyo/subscriptions",
+    "organizations_url": "https://api.github.com/users/Psychpsyo/orgs",
+    "repos_url": "https://api.github.com/users/Psychpsyo/repos",
+    "events_url": "https://api.github.com/users/Psychpsyo/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Psychpsyo/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 255178143,
+      "node_id": "MDU6TGFiZWwyNTUxNzgxNDM=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/addition/proposal",
+      "name": "addition/proposal",
+      "color": "006b75",
+      "default": false,
+      "description": "New features or enhancements",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 257427609,
+      "node_id": "MDU6TGFiZWwyNTc0Mjc2MDk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/needs%20implementer%20interest",
+      "name": "needs implementer interest",
+      "color": "5319e7",
+      "default": false,
+      "description": "Moving the issue forward requires implementers to express interest",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-09T20:56:08Z",
+  "updated_at": "2026-12-09T20:56:08Z",
+  "closed_at": null,
+  "author_association": "CONTRIBUTOR",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What problem are you trying to solve?\n\nWhen using the [Unicode private-use area](https://en.wikipedia.org/wiki/Private_Use_Areas) (PUA), an issue that one runs into is that characters in these areas don't really have any sensible character classes for things such as directionality or text segmentation, since the meaning of these characters is purely decided by the author of a given application. The default behavior this results in is not always correct.\n\nI run into this because I occasionally engage in recreational [conlanging](https://en.wikipedia.org/wiki/Constructed_language), that is the creation of constructed (human) languages. This then involves making fonts for such languages that make use of the PUA and using those fonts in HTML documents. This breaks down for anything that is not entirely made of left-to-right characters without special rules for text segmentation. No right-to-left or vertical languages, no combining marks or other grapheme clusters, no custom word or sentence separators... it's annoying.\n\n\n### What solutions exist today?\n\nInstead of using the PUA like I should, I could instead just use code points from existing scripts that are reasonably similar in terms of character classes and such. This is limited, probably causes a bunch of weird an unwanted behaviors and just seems like an overall bad idea. It will also probably give any screen reader an aneurysm worse than anything the PUA could ever inflict. Although neither approach is terribly accessible on its own, but that is a separate issue.\n\nAlternative, any custom scripts could be turned into images and included in the page that way. I don't think I need to explain why text-as-images is bad.\n\n### How would you solve it?\n\nPersonally, I have CSS brain and would solve it that way. (See [my analogous issue over there](https://github.com/w3c/csswg-drafts/issues/14975))\n\nBut, because this concerns the semantics of the text, HTML might be the better place for a feature like this. This would probably be a global attribute similar to the [`dir`](https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute) attribute (which also has a CSS equivalent in the [`direction`](https://drafts.csswg.org/css-writing-modes-3/#propdef-direction) property).\n\nThe goal is to be able to override the [bidirectional character type](https://www.unicode.org/reports/tr9/#Bidirectional_Character_Types) of arbitrary characters or character ranges in the PUA. This is [permitted by the Unicode bidi algorithm](https://www.unicode.org/reports/tr9/#:~:text=Private%2Duse%20characters%20can%20be%20assigned%20different%20values%20by%20a%20conformant%20implementation), but neither HTML nor CSS currently give an author the ability to make use of this carveout. Additionally, some way to define the character's text segmentation behavior would be needed, although Unicode (to my knowledge) does not provide a clean extension point here. Being able to override a character's [grapheme cluster break](https://www.unicode.org/reports/tr29/#Default_Grapheme_Cluster_Table), [word break](https://www.unicode.org/reports/tr29/#Default_Word_Boundaries) and [sentence break](https://www.unicode.org/reports/tr29/#Default_Sentence_Boundaries) properties would work for this, but would also violate Unicode's [UAX#29](https://www.unicode.org/reports/tr29/) as written. Although CSS already gets around this already by only using the text segmentation methods defined in UAX#29 as a starting point, upon which UAs are meant to build their own thing, depending on the language of the text and what they are using the segmentation for. So I don't see why HTML would need to strictly adhere to Unicode's definitions here either.\n\nAs for how to express these overrides in HTML, I am not sure. Setting them with a global attribute seems reasonable, although specifying all of the overrides directly in the attribute doesn't seem very ergonomic. They could instead be modeled using bespoke elements, similar to the [`<datalist>`](https://html.spec.whatwg.org/multipage/form-elements.html#the-datalist-element) element or how SVG defines filters, or they could be given in a new [type](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type) of script tag that takes some JSON, similar to what [import maps](https://html.spec.whatwg.org/multipage/webappapis.html#import-map) and [speculation rules](https://html.spec.whatwg.org/multipage/speculative-loading.html#speculation-rule-set) do. In both cases, the element that defines the overrides would then be referenced by the global attribute. Making this per-element and not for the document as a whole would be good, because one might have multiple different overrides in different parts of the document, the same way one can use different languages in different parts of the document. Tying this to the `lang` attribute seems bad however since documents can have sections of unknown language and because someone might want these overrides for certain PUA characters to work across languages if they're using this for non-conlanging use-cases.\n\n### Anything else?\n\nAs mentioned above, I have filed an analogous issue in the CSSWG's repo: https://github.com/w3c/csswg-drafts/issues/14975\nMaybe that is the correct place for this, maybe not. Maybe it's both. If it is both, then some amount of coordination might make sense to ensure that both features are roughly equivalent in what they do and the terms that they use.",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13406/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13406/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
