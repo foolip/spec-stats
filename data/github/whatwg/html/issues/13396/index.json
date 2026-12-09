@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13396",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13396/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13396/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13396/events",
+  "html_url": "https://github.com/whatwg/html/issues/13396",
+  "id": 6881061238,
+  "node_id": "I_kwDOALaj488AAAABmiSpdg",
+  "number": 13396,
+  "title": "Form reset in a document without a browsing context",
+  "user": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 402537936,
+      "node_id": "MDU6TGFiZWw0MDI1Mzc5MzY=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20forms",
+      "name": "topic: forms",
+      "color": "009800",
+      "default": false,
+      "description": "Forms and form controls: input types, submission, constraint validation and autofill",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 570939278,
+      "node_id": "MDU6TGFiZWw1NzA5MzkyNzg=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/interop",
+      "name": "interop",
+      "color": "c5def5",
+      "default": false,
+      "description": "Implementations are not interoperable with each other",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-08T21:03:51Z",
+  "updated_at": "2026-12-08T21:03:51Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "https://html.spec.whatwg.org/#concept-form-reset fires `reset` and resets the controls whatever the state of the form's document. In Chrome Canary and Safari TP, `form.reset()` does nothing (no `reset` event, values unchanged) when the form's node document has no browsing context, e.g. one from `document.implementation.createHTMLDocument()` or `DOMParser`, or an iframe's document after the iframe is removed. Firefox Nightly resets and fires `reset`, like the spec.\n\n```js\nconst doc = document.implementation.createHTMLDocument(\"\");\ndoc.body.innerHTML = \"<form><input value=d></form>\";\nconst input = doc.querySelector(\"input\");\ninput.value = \"x\";\ndoc.forms[0].reset();\ninput.value; // \"d\" in Firefox Nightly, \"x\" in Chrome Canary and Safari TP\n```\n\nMaybe the reset algorithm should return early if the form's node document is not fully active, matching Chromium and WebKit. Reset buttons already check this before resetting.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13396/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13396/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
