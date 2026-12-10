@@ -217,7 +217,7 @@
     "created_at": "2025-07-01T08:49:38Z",
     "updated_at": "2025-07-01T08:49:38Z",
     "body": "I think the solution to serializing/deserializing adopted stylesheets should be additional options in the `getHTML` / `setHTML` area rather than a new HTML concept like a global ID.\n\nThere could be two main ways to marshal adopted stylesheets:\n1. Flatten them into `@sheet` blocks in a proper style element (or to individual style elements), and reference them as `@import` blocks in the appropriate shadow roots. This changes the semantics of `adoptedStylesheets` but is fully representable as a string.\n2. Save them into an array of adoptable stylesheets during `getHTML`, with some temporary references from the shadow roots, and resolve those references in `setHTML` back as `adoptedStylesheets`. This is lossless in terms of keeping the adopted stylesheets semantics, with the caveat that the intermediate representation is more involved than a string.\n\nBoth of these options keep the problem encapsulated in the realm of serialization/deserialization and doesn't leak this complexity to other parts of the web platform.\n\nIn either case, I don't think this should block #11019. If anything, having a semantic to address inline styles can help with option 1 I put here.\n\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3022752627/reactions",
@@ -264,7 +264,7 @@
     "created_at": "2025-07-14T12:17:22Z",
     "updated_at": "2025-07-14T12:17:22Z",
     "body": "Another option that I find perhaps compelling is to have a global ID, but have it be there *only while parsing and serializing*, kind of like the `shadowRootMode` attribute. It disappears from the DOM after parsing, and is only used to match `adoptedStylesheet` instances that repeat themselves in the same parser session.\n\nSomething like this:\n- when serializing the DOM using `getHTML`, every stylesheet gets a comment at its start with this parser-session-specific unique ID. Other serializers are free to do the same.\n- A `<template shadowrootmode>` can also have an `shadowRootAdoptedStylesheets` attribute that is similarly a parser-only direcive.\n- That new attribute is a space-separated list of IDs pointing to the IDs from the stylesheet comments.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3069271580/reactions",
@@ -452,7 +452,7 @@
     "created_at": "2025-07-16T08:49:57Z",
     "updated_at": "2025-07-16T08:49:57Z",
     "body": "> > * That new attribute is a space-separated list of IDs pointing to the IDs from the stylesheet comments.\n> \n> Maybe I don't understand the idea of comment-based global `<style>` IDs correctly, but it seems to me that even if a global ID is in a comment above (or in?) the `<style>` element, the referencing algorithm would still need to resolve duplicate IDs:\n> \n> <!-- global-id: shared_styles -->\n> <style>\n>   p {\n>     color: blue;\n>   }\n> </style>\n> <!-- global-id: shared_styles -->\n> <style>\n>   p {\n>     color: red;\n>   }\n> </style>\n> <my-element>\n>   <template shadowrootmode=\"open\" shadowRootAdoptedStylesheets=\"shared_styles\">\n>     <p>what color am I/</p>\n>   </template>\n> </my-element>\n> I think this means that placing a global ID in a comment wouldn't really add anything over just using the `<style id>` attribute, which would need to be referenced by the same [purpose-specific deduping algorithm anyway](https://github.com/whatwg/html/issues/11364#issuecomment-2986073886).\n\nIt wouldn't because unlike `<style id>`, those IDs would be readable *only* when deserializing.\nHowever, thinking about this further I think [this approach](https://github.com/whatwg/html/issues/11364#issuecomment-3022752627) would be cleaner and aligned with the \"detached\" nature of adopted stylesheets.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3077595725/reactions",

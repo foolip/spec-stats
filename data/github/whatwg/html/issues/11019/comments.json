@@ -264,7 +264,7 @@
     "created_at": "2025-02-20T10:34:03Z",
     "updated_at": "2025-02-20T10:34:03Z",
     "body": "I don't think this can work with a new `rel`, and also it won't solve the issue of `@import` in older browsers that don't support sheet. Also, this would only work for stylesheet, and this problem would not be solved when we want to use the \"import from inline element\" feature for scripts.\n\nAn alternate proposal for this could be to use a new URL scheme, similar to `data:` and `blob:`, that *only* targets same-document elements, where the path of the URL can walk up the shadow ancestry:\n\n```html\n<style id=\"root-bundle\">...</style>\n<link rel=stylesheet href=\"element:root-bundle\">\n\n<my-element>\n  <template shadowrootmode=open>\n    <style id=inner-theme>...</style>\n    <link rel=stylesheet=\"element:/root-bundle\">\n    <!-- or -->\n    <link rel=stylesheet=\"element:../root-bundle\">\n    <link rel=stylesheet=\"element:inner-theme\">\n  </template>\n</my-element>\n```\n\nRegarding mutability, I think this should work the same way as links and imports today and not change their semantics - once the URL is imported, it's immutable and doesn't track changes. To have an imported thing that tracks changes is something that needs to be done with JS, as it's done today.\n\n\n\n\n\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2671096421/reactions",
@@ -358,7 +358,7 @@
     "created_at": "2025-02-27T07:56:18Z",
     "updated_at": "2025-02-27T07:56:18Z",
     "body": "> > An alternate proposal for this could be to use a new URL scheme, similar to data: and blob:, that only targets same-document elements, where the path of the URL can walk up the shadow ancestry:\n> \n> <style id=\"root-bundle\">...</style>\n> <link rel=stylesheet href=\"element:root-bundle\">\n> \n> <my-element>\n>   <template shadowrootmode=open>\n>     <style id=inner-theme>...</style>\n>     <link rel=stylesheet=\"element:/root-bundle\">\n>     <!-- or -->\n>     <link rel=stylesheet=\"element:../root-bundle\">\n>     <link rel=stylesheet=\"element:inner-theme\">\n>   </template>\n> </my-element>\n> I can see how walking up the shadow ancestry to find a style element in a parent shadow (or if not found there, in the light DOM) could be an often-requested capability.\n> \n> Perhaps a CSS inheritance-like walk up the shadow ancestry by identically-named style ids would be simpler and less fragile to changes in the DOM layout:\n> \n> <style id=\"inline_style\">...</style>\n> \n> <my-container>\n>   <template shadowrootmode=open>\n>     <style id=\"inline_style\">...</style>\n>     <section>\n>       <my-container-item>\n>         <template shadowrootmode=open>\n>           <link rel=stylesheet\n>             href=\"#inline_style\" />\n>         </template>\n>       </my-container-item>\n>     </section>\n>   </template>\n> </my-container>\n> The first style id of \"#inline_style\" found walking up the shadow ancestry would be used.\n> \n> This would be analogous to how CSS inheritance works, but would not require the use of a special URL scheme.\n\nThis wouldn't solve the problem that the new URL scheme tries to address, as in older browsers it would load the entire document and treat it as the stylesheet.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2687172069/reactions",
@@ -499,7 +499,7 @@
     "created_at": "2025-03-12T12:07:01Z",
     "updated_at": "2025-03-12T12:07:01Z",
     "body": "> <style>\n>   @layer(detached) my-styles {\n>     /* styles */\n>   }\n> </style>\n> <my-container>\n>   <template shadowrootmode=\"open\">\n>     <style>@adopt my-styles;</style>\n>     <!-- markup -->\n>   </template>\n> </my-container>\n> The `(detached)` part of `@layer` is just something I made up, so it doesn't apply to the light DOM. `@adopt` would attach it.\n\nThere was a lot of CSSWG discussion about whether `@sheet` should be folded into `@layer` and it seems like it's going in the direction of having these as separate features. Without getting into the details here, layer is about specificity and has a very different purpose and semantics.\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2717669796/reactions",
@@ -969,7 +969,7 @@
     "created_at": "2025-04-15T08:06:23Z",
     "updated_at": "2025-04-15T08:06:23Z",
     "body": "Perhaps a style can be exported from an element, like a part. Something like:\n\n```html\n<my-element>\n  <template shadowrootmode=\"open\" exportstyles=\"inline_theme\">\n    <style id=\"inline_theme\">\n      p { color: blue; }\n    </style>\n    <p>Inside Shadow DOM</p>\n  </template>\n</my-element>\n<my-element>\n  <template shadowrootmode=\"open\">\n    <link rel=\"stylesheet\" href=\"style:inline_theme\">\n    <p>Inside Shadow DOM</p>\n  </template>\n</my-element>\n```\n\n(Note that as discussed earlier in this thread, we can't use fragment identifiers as is, due to backwards compatibility).",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2804188773/reactions",
@@ -1580,7 +1580,7 @@
     "created_at": "2025-04-30T18:14:18Z",
     "updated_at": "2025-04-30T18:17:15Z",
     "body": "> [@annevk](https://github.com/annevk) - I wanted to understand your issue regarding `<base>` and `pushState` from [#11233](https://github.com/whatwg/html/issues/11233)\n> \n> `<base>` works as expected with `<link rel=\"expect\" href=\"#foo\">` in that the `<base>` URL is incorporated into the fragment, so with the following example:\n> \n> ```\n> <base href=\"https://www.example.com/\">\n> <link rel=\"expect\" href=\"#foo\">\n> ```\n> \n> ...the `expect` element being referenced is \"https://www.example.com/#foo\". You clarified that this works as expected in the discussion, so is the issue that the spec doesn't account for this? Or is the issue _only_ when combined with `history.pushState`?\n> \n> Re: `pushState` - I get why this impacts fragment identifiers for anchor navigation, but I don't understand how it impacts non-navigation scenarios like `<link rel=\"expect\" href=\"#foo\">` or this proposal (`<link rel=\"stylesheet\" href=\"#foo\">`) - can you elaborate?\n> \n> [@noamr](https://github.com/noamr) - you might have some context on this issue as well\n\n`<link rel=expect>` is the first \"internal link\" type. It has two special properties that make it different from `stylesheet`:\n- It is used as part of the initial navigation, and is anyway not very useful after `pushState`\n- It's brand new, and thus doesn't have any behavior in existing browser.\n\nHowever, I think that we can find a solution to these issues, e.g. by one of the following:\n1. using a new `rel` to circumvent the backwards compatibility issue\n2. Requiring a `type` attribute when using an in-document stylesheet\n3. Using a special URL scheme, e.g. `inline:id` rather than relying on fragment identifiers.\n\nAlternatively we can determine that this backwards compat issue is OK and unsupported browsers would try to load a whole document as a style and then fail to apply it.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2842890117/reactions",

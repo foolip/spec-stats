@@ -123,7 +123,7 @@
     "created_at": "2026-07-14T06:45:57Z",
     "updated_at": "2026-07-14T06:45:57Z",
     "body": "> > I think this is overly complex and we can instead say that `document.open` always supports DSD, which makes it so that we don't need to keep a flag on the document.\n> \n> It seems ok to me, except that part of the point was to disallow *any* legacy methods from using DSD, for security. That included `document.open/write`. Perhaps it's fine though?\n\nBut we do allow those legacy methods if they are used on an ordinary document or on documents created with eg parseHTMLUnsafe. So I think it's ok.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4966167378/reactions",
@@ -217,7 +217,7 @@
     "created_at": "2026-07-14T15:46:42Z",
     "updated_at": "2026-07-14T15:46:42Z",
     "body": "> Well `parseHTMLUnsafe()` is a new API so the concern doesn't apply there.\n\nRight, but then you get access to that document somewhere and override it with an old API like `document.write()`...\n \n> I mainly think this is okay because I don't think people rely on `document.open()` and `.write()` to the same extent as they do on the other parser APIs.\n\nAgreed",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4971124413/reactions",
@@ -311,7 +311,7 @@
     "created_at": "2026-08-10T09:37:34Z",
     "updated_at": "2026-08-10T09:37:34Z",
     "body": "> Changing document.open/write behavior without any telemetry data feels a bit risky.\n\nNote that the main effect would be on `document.write()` on documents created with XHR, or detached document streaming (`document.implementation.createHTMLDocument().write()`)\n\nSince the opt-in was mXSS protection (see [this discussion](https://github.com/whatwg/dom/issues/831#issuecomment-714240292)), I don't know if telemetry would be super helpful as we might be opening a vector that's not exploited yet (making `<template shadowrootmode>` an active element in content injected via detached document streaming).\n\nHowever, I think this is not a worthwhile mXSS problem to tackle.\n- Downstream sanitizers usually don't stream anyway, so not ver useful in `document.write()`. They usually rely either on parsing with the browser into a fragment, or by parsing the whole fragment statically using a server side library.  They also don't use `document.write()` internally AFAICT.\n- Downstream sanitizers predominantly use allowlists (deny-by-default) of attributes rather than blocklist, so they won't allow `shadowrootmode` in the first place. \n\nSo to take advantage of this hypothetical mXSS vulnerability, there would have to be a combination of detached document streaming with a badly configured legacy sanitizer.\n\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/5238459195/reactions",

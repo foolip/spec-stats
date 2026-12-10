@@ -123,7 +123,7 @@
     "created_at": "2024-08-01T15:00:19Z",
     "updated_at": "2024-08-01T15:00:19Z",
     "body": "Perhaps we can add a semantic that `<link rel=stylesheet blocking=\"none\">` would make parser-inserted scripts not render-blocking by default",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2263294010/reactions",
@@ -221,13 +221,13 @@
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2581298073/reactions",
-      "total_count": 111,
-      "+1": 108,
+      "total_count": 113,
+      "+1": 109,
       "-1": 0,
       "laugh": 0,
       "hooray": 0,
       "confused": 0,
-      "heart": 3,
+      "heart": 4,
       "rocket": 0,
       "eyes": 0
     },
@@ -268,8 +268,8 @@
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2581411050/reactions",
-      "total_count": 4,
-      "+1": 4,
+      "total_count": 5,
+      "+1": 5,
       "-1": 0,
       "laugh": 0,
       "hooray": 0,
@@ -311,7 +311,7 @@
     "created_at": "2025-01-09T23:27:35Z",
     "updated_at": "2025-01-09T23:27:35Z",
     "body": "I'm happy to submit a proposal for `blocking=none` as per https://github.com/whatwg/html/issues/3983#issuecomment-2263294010, but one q:\r\n\r\nWhy has putting those `link` tags at the beginning body not become a practice for this? It seems simple enough and potentially solves the problem. Is that a matter of popularizing it via DevRel/education? Or is it a material issue with this alternative?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2581442809/reactions",
@@ -405,7 +405,7 @@
     "created_at": "2025-01-10T09:52:00Z",
     "updated_at": "2025-01-10T09:52:00Z",
     "body": "> @noamr I like how that sounds but I think an attribute that's already in use would be much more intuitive (`async`).\r\n\r\n`blocking` is also already in use, you use if to put `blocking=render` on scripts, or on dynamically inserted `link` elements.\r\nBut currently it can only be used to add render-blocking and not remove it.\r\n\r\n> As for the question of in-body links, my understanding is they are sync and block rendering for HTML that follows them. Useful for different contexts but not the same.\r\n\r\nThat's incorrect AFAICT. `<link>` elements inside the body are always async as per spec and don't have the script-like semantics of blocking parsing.\r\n\r\nWe should be clear here with the use of the word `sync` - fetching of external resources can either block parsing or block rendering.\r\n- Only classic scripts block parsing.\r\n- Only elements in the head can block rendering (`script`, `link`).\r\n\r\nSo the following should just work:\r\n\r\n```html\r\n<head>\r\n   <title>...</title>\r\n  <link rel=stylesheet href=\"blocking.css\">\r\n  <!-- stuff -->\r\n</head>\r\n<body>\r\n  <link rel=stylesheet href=\"non-blocking.css\">\r\n  <!-- stuff -->\r\n</body>",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2582235212/reactions",
@@ -499,7 +499,7 @@
     "created_at": "2025-01-10T10:03:29Z",
     "updated_at": "2025-01-10T10:15:53Z",
     "body": "> > That's incorrect AFAICT. `<link>` elements inside the body are always async as per spec and don't have the script-like semantics of blocking parsing.\r\n> \r\n> These too are blocking. See https://codepen.io/bramus/pen/NPKYWrX/23a03a80e29b92fa80a41701959d1dba for a demo.\r\n> \r\n> _UPDATE: In Chrome and Safari. Not in Firefox._\r\n\r\nYea I believe this is not per spec. It's a browser heuristic, not sure I like it :)\r\nThanks for the clarification @bramus, I got this wrong indeed and was looking too much at the spec. ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2582260880/reactions",
@@ -593,7 +593,7 @@
     "created_at": "2025-01-10T10:07:23Z",
     "updated_at": "2025-01-10T10:07:23Z",
     "body": "Anyway, putting the `<link>` after the elements that don't rely on it and before the ones who do, with a corresponding preload if you must, sounds like an OK-ish practice?\r\n\r\nI'm afraid that `<link rel=stylesheet blocking=none>` (or `async` or what not) would lead people in the direction of creating hard to detect FoUCs.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2582269325/reactions",
@@ -687,7 +687,7 @@
     "created_at": "2025-01-10T10:15:04Z",
     "updated_at": "2025-01-10T10:23:51Z",
     "body": "Perhaps we should have official chrome/MDN documentation about this.\r\n- Put it in the head if it must block rendering\r\n- Put it in the body before progressively-rendered elements, with preload if you must, with the Mozilla `<script>` hack if you wish.\r\n- If elements are dynamically loaded, dynamically load the `link` tag with them.\r\n\r\nI still don't get the use case of the \"preload it and apply when it's downloaded\" a lot of people use, or for `async`.\r\nIt makes sense for scripts, as some scripts are \"value add\" by themselves and nothing else depend on them, e.g. analytics, but CSS always comes with some HTML or script that relies on it, no?\r\n\r\nScripts and styles were not born equal, we should be careful with trying to apply the exact same semantics on them without weighing the consequences.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2582284776/reactions",
@@ -781,7 +781,7 @@
     "created_at": "2025-01-10T12:34:57Z",
     "updated_at": "2025-01-10T12:34:57Z",
     "body": "Thanks for the context, I'd like to hear thoughts from @smaug---- / @zcorpan about this; Also from someone from Apple (@annevk?)\r\n\r\nAlso I see why this is more about being `async` than `blocking=render`, and that it would be good to have interop here.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2582611426/reactions",
@@ -828,7 +828,7 @@
     "created_at": "2025-01-10T13:08:44Z",
     "updated_at": "2025-01-10T13:08:44Z",
     "body": "> The technique is used to avoid spending time rendering hidden content (whether it's \"below the fold\" or content that will only be displayed after some interaction) for the initial page load.\r\n\r\nSetting aside the notion that the current behavior should be spec'ed and interoperable, I'm still struggling with `async` being the right choice for this use case. Using it still risks FoUC, creating a race condition between the element appearing in the viewport / being opened for an interaction and the loading of the stylesheet. \r\n\r\nThe technique may make this FoUC not *likely* but still *possible*, which makes it racy/brittle.\r\nIf a CSS is required for your element, it should probably block it.\r\nIf it's required for a particular interaction, it should probably block the JS that enables this interaction or the buttons etc that can cause it. Anything else, and it's a race-to-FoUC.\r\n\r\nWhere `async` might be a reliable thing is for CSS that is a progressive enhancement, e.g. view transitions. But usually that CSS would also come with JS (in the view transitions case) or HTML in other cases.\r\n\r\nAm I getting anything wrong here?\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2582677669/reactions",
@@ -1063,7 +1063,7 @@
     "created_at": "2025-01-10T17:14:35Z",
     "updated_at": "2025-01-10T17:17:11Z",
     "body": "Both the fonts and the non-critical-css use cases are:\r\n1. valid\r\n2. common\r\n3. racy in terms of FoUC, and thus footgunny\r\n\r\nI think this tradeoff makes both of these use cases rather advanced, requiring care and expertise. When using `font-display: swap`, the effect is very explicit and contained to the particular CSS selector. But here it would be easy to get wrong and apply to too many things.\r\n\r\nI would therefore hesitate before exposing this behavior declaratively in the web platform, especially behind a keyword that seems positive, easy to use and harmless like `async` (or `blocking=none` for that matter).  I think changing the `rel` from `preload` to `styesheet` with script is less ugly from changing `media` from `print` and I think should work the same? Perhaps it's OK that these advanced/racy use cases rely on script?\r\n\r\nPerhaps there are other use cases that are not in the category of \"I know what I'm doing and I knowingly take the risk of FoUC\"?\r\n\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2583293847/reactions",
@@ -1157,7 +1157,7 @@
     "created_at": "2025-01-10T17:46:30Z",
     "updated_at": "2025-01-10T17:48:31Z",
     "body": "> The preload-to-stylesheet toggle you mention is another of many ways to produce a similar effect, but preload incurs a higher priority fetch that typically doesn't pair with the goals of async css. There are other alternatives to media toggling that offer the low priority fetch fwiw: for example, `rel=\"alternate stylesheet\"` does an async low priority fetch.\r\n> \r\n> The problem with all of these toggle hacks is that the mechanics of starting with an irrelevant setting and changing it back are not at all intuitive to anyone looking for a way to fetch a stylesheet without blocking the critical rendering path. Plus, they make CSS application reliant on scripting, and CSPs often block authors from using inline scripting for the onload handler anyway.\r\n\r\nUnderstood, perhaps there can introduce something subtle where `<link rel=\"stylesheet\" fetchpriorty=\"low\">` would be non-blocking? Or if that regresses browsers that don't implement this feature, do this only for `<link rel=\"stylesheet preload\">` or some such?\r\n\r\nI think that this requires a tradeoff where things are perhaps not JS-bound but also not too enticing for non-experts, to avoid abuse resulting in increased FoUC.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2583345669/reactions",
@@ -1298,7 +1298,7 @@
     "created_at": "2025-01-10T18:02:45Z",
     "updated_at": "2025-01-10T18:02:45Z",
     "body": "> > Yea I believe this is not per spec. It's a browser heuristic, not sure I like it :)\r\n> \r\n> It is intentional and a good thing. I'd also like to see it encoded in the spec; see issue #1349. I hope WebKit ships this behavior like the other two browsers.\r\n\r\nYea, I am convinced of it later in this thread :) ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2583409962/reactions",
@@ -1345,7 +1345,7 @@
     "created_at": "2025-01-10T18:03:47Z",
     "updated_at": "2025-01-10T18:03:47Z",
     "body": "> Personally, I'm not a big fan of mixing meaning like that and know @pmeenan spent some time separating `preload` (discovery) and `fetchpriority` (priority) semantics for Chrome when implementing the latter. Though that's not true for all browsers, which I presume is what @scottjehl was getting at when we said preload impacts priority?\r\n\r\nbtw even today, putting the preload with a low fetch priority in the head, and then having the stylesheet itself at the bottom of the body is a solution that doesn't require scripting and sort-of does the right thing.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2583414259/reactions",
@@ -1580,7 +1580,7 @@
     "created_at": "2025-01-10T18:37:48Z",
     "updated_at": "2025-01-10T18:37:48Z",
     "body": "> I agree this is yet another option that sort of gets the behavior, but it's an elaborate workaround touching many distinct sections of a page (which often live in different template files depending on the site!) to control the behavior of loading one resource.\r\n\r\nIs it a workaround? You're explicitly saying \"load this early but apply late\". It's a straightforward expression of what you're trying to do. It indeed touches on two parts of the document, which is not ideal in some scenarios.\r\n\r\n> The question, \"how do I load a stylesheet asynchronously when I need to?\" necessitates an entire discussion about how non-matching media happens to cause an async fetch and that's pretty nice except it means the the css never applies to the media you want it to, so then you can use an onload handler if your CSP allows, and, and...\r\n> \r\n\r\nYea, you need to be somewhat advanced to understand the implications and use this feature correctly. We should be careful not to expose those expert-level knobs behind short keywords, especially when the result of misusing it is degraded experience for the end user. For a very relevant example, I frequently encounter people who slab `async` on script tags without understanding what it does.\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2583536733/reactions",
@@ -2191,7 +2191,7 @@
     "created_at": "2025-01-13T21:38:27Z",
     "updated_at": "2025-01-13T21:39:26Z",
     "body": "I wonder if instead of enabling this we could seek alternative solutions to the issue of loading stylesheets for non-critical/below-the-fold UI that don't cause this UX degradation and somehow mitigate the (ergonomic?) shortcomings of the load-early/apply-on-time technique?\r\n\r\n@jasonwilliams I think trying to treat styles & scripts in the same way is not the right way to go about this. Those beasts are different. See [this comment](https://github.com/whatwg/html/issues/3983#issuecomment-2583815818).",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2588273397/reactions",
@@ -2285,7 +2285,7 @@
     "created_at": "2025-01-14T08:41:05Z",
     "updated_at": "2025-01-14T08:42:48Z",
     "body": "\nI wonder if we could do something like the following:\n```html\n<link rel=stylesheet href=\"widget.css\" for=\"widget\" >\n```\n\nWhere this would load the style, but would only apply it when an element with an ID of `widget` (in this example) is seen, blocking rendering at that point. This way, if configured correctly, there will be no FoUC, and you can still declare this style in one place, the head of you so choose.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2589322685/reactions",
@@ -2379,7 +2379,7 @@
     "created_at": "2025-01-14T09:31:21Z",
     "updated_at": "2025-01-14T09:31:21Z",
     "body": "> > How would that work for the fonts use case?\r\n> \r\n> It would work for all the other use-cases (below-the-fold, non-critical etc). I think that for `font-display: swap` we might need something a bit more specific.\r\n\r\nOops, I edited your comment instead of replying by mistake :)",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2589427806/reactions",
@@ -2426,7 +2426,7 @@
     "created_at": "2025-01-14T11:09:59Z",
     "updated_at": "2025-01-14T11:24:11Z",
     "body": "@tunetheweb I think we could have two separate solutions here.\r\n```html\r\n<!-- This would load (like preload), but would only apply & block parsing when an element with ID=\"some-id\" is seen -->\r\n<!-- If the target element is something like an async script, we can keep parsing but block the script execution on the stylesheet --> \r\n<link rel=stylesheet href=\"widget.css\" for=\"some-id\">\r\n\r\n<!-- This would load the stylesheet asynchronously, but would only apply font descriptors and whatever they need -->\r\n<link rel=\"font stylesheet\" href=\"https://fonts.example.com/api?my-font\">\r\n```\r\n\r\nWe could then update the Google Fonts recommended `<link>` tag to use `<link rel=\"font stylesheet\">`.\r\n\r\nI wonder if there are more use cases.\r\n@scottjehl are you familiar with other use cases, beyond:\r\n1. Font swapping\r\n2. Non-critical/below-the-fold CSS\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2589635284/reactions",
@@ -2520,7 +2520,7 @@
     "created_at": "2025-01-14T15:26:05Z",
     "updated_at": "2025-01-14T15:26:05Z",
     "body": "> > I wonder if there are more use cases.\n> \n> Sure thing, though I hope that introducing more use cases here won't cause a distraction - we already have a couple of common cases that we've all agreed are valid enough. Other use cases would include patterns where sections of HTML are included somewhere in the page and not used in the initial page render, but may be visible at a later time. I'm riffing here, but I could imagine a rather complex hidden-by-default [dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)/popover/navigation section of a document that may be paired with its own stylesheet (a common situation for UI components). You may not want that stylesheet to block rendering of the \"dialog\" HTML nor any other HTML that follows it because it's meant to be hidden until it's revealed sometime long after page load. That's a nice case for an async stylesheet that doesn't disrupt the rest of the page, and serves to free up the critical path. There are surely many parallels with embed snippets (3rd party or not) that bring their own stylesheet: a help-chat widget that can layer in and appear whenever it happens to load, for example. Along those lines, Google fonts is an example of an embed code that causes undesirable blocking behavior that can be mitigated by going async. It's a popular example of a fairly common problem with embeds.\n\nThanks for the details!\nI see this as the same use case, \"non critical UI\" or \"below the fold\".\n\nIf the dialog is opened before the CSS is loaded, that would cause an FoUC. As a user I encounter many websites with this pattern unfortunately... You click a dialog, and it's unstyled for a sec before its CSS loaded.\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2590238628/reactions",
@@ -2614,7 +2614,7 @@
     "created_at": "2025-01-16T08:39:26Z",
     "updated_at": "2025-01-16T08:39:26Z",
     "body": "Having spoken with @scottjehl offline, I recognize that a valid use case for this is when the elements being styled asynchronously have some kind of default CSS that makes them hidden until the CSS is loaded, which would make them \"styled into being visible\". This is a legitimate use case because the resulting UX is not a FoUC.\n\nI wonder if the web platform should enable this use case directly, or if that's enough to justify the simpler-but-footgunny \"async\" attribute.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2594865852/reactions",
@@ -2755,7 +2755,7 @@
     "created_at": "2025-01-18T13:20:23Z",
     "updated_at": "2025-01-18T13:20:23Z",
     "body": "> Lazy loading themes would be useful.\n\nSure! How would you envision this working when the user changes theme before the theme's css is loaded?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2599715851/reactions",
@@ -2802,7 +2802,7 @@
     "created_at": "2025-01-27T13:15:18Z",
     "updated_at": "2025-01-27T13:15:18Z",
     "body": "As per the WHATNOT discussion, created a WICG proposal: https://github.com/WICG/proposals/issues/195",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2615735385/reactions",
@@ -2943,7 +2943,7 @@
     "created_at": "2025-07-10T19:57:44Z",
     "updated_at": "2025-07-10T19:57:44Z",
     "body": "Note that I'm working on a solution for out-of-order HTML streaming that could solve this problem without introducing a style-specific solution. See https://github.com/WICG/declarative-partial-updates",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3058849810/reactions",

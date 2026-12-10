@@ -358,7 +358,7 @@
     "created_at": "2025-10-08T08:59:21Z",
     "updated_at": "2025-10-08T08:59:21Z",
     "body": "> Hmm, so maybe it's better to just not compare the cookies at all, with some risk of ignoring actually-different navigations? Is that acceptable, if the time limit is low enough? (Comparing only non-http cookies would be a bit incomplete for the purposes, and not sure if that's possible).\n\nIf this becomes an issue we could change this behavior based on whether the document itself changes anything that would affect the navigation after the first one (e.g. sets cookies).",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3380515974/reactions",
@@ -452,7 +452,7 @@
     "created_at": "2025-10-08T09:09:45Z",
     "updated_at": "2025-10-08T09:09:45Z",
     "body": "> > If this becomes an issue we could change this behavior based on whether the document itself changes anything that would affect the navigation after the first one (e.g. sets cookies).\n> \n> Oh that's a good idea. Can we just make a wrapper for setting the [cookie attribute](https://html.spec.whatwg.org/multipage/dom.html#dom-document-cookie) and make that set a \"last cookie update timestamp\" or something and then only ignore if the last modification time is less than the original navigation's start time? Are there other API calls that can trigger cookie modifications etc to cover outside of that?\n\nI think it can be a boolean \"navigation conditions potentially changed\" or some such, associated with the navigation when it starts and initialized at `false`, and becomes `true` if any API that *might* affect those conditions is called. If it's true, a second navigation can abort the first one; We can be pretty generous about setting it to true.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3380569665/reactions",

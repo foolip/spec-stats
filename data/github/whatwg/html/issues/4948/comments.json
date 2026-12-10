@@ -280,5 +280,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7568518468",
+    "html_url": "https://github.com/whatwg/html/issues/4948#issuecomment-7568518468",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/4948",
+    "id": 7568518468,
+    "node_id": "IC_kwDOALaj488AAAABwx5tRA",
+    "user": {
+      "login": "zcorpan",
+      "id": 244772,
+      "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zcorpan",
+      "html_url": "https://github.com/zcorpan",
+      "followers_url": "https://api.github.com/users/zcorpan/followers",
+      "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+      "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+      "repos_url": "https://api.github.com/users/zcorpan/repos",
+      "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-09T22:51:50Z",
+    "updated_at": "2026-12-09T22:51:50Z",
+    "body": "I tested Chrome Canary, Firefox Nightly and Safari TP. They agree with each other and cap fractional seconds at 3 digits, both where the spec uses \"valid time string\" and where it uses the parsing rules:\n\n- `input type=time` value sanitization (setting `value`, the `value` attribute, and likewise `datetime-local`) turns `12:00:00.1234` and `12:00:00.123456789` into the empty string, per \"valid time string\".\n- `min=\"12:00:00.1234\"` is ignored (`11:00` isn't `rangeUnderflow`), while `min=\"12:00:00.123\"` works. The spec uses \"parse a time string\" here, which accepts more than 3 digits, so browsers don't match the spec's parsing rules.\n- Setting `valueAsNumber` to `43200123.456789` gives the value `\"12:00:00.123\"`.\n\nSo the parsing doesn't support more digits in practice. Allowing more digits in \"valid time string\" would also change value sanitization for `input type=time` and `datetime-local`. Matching browsers would instead mean limiting the parsing rules to 3 digits.\n\n<details><summary>Test</summary>\n\n```html\n<!doctype html>\n<script src=/resources/testharness.js></script>\n<script src=/resources/testharnessreport.js></script>\n<script>\ntest(() => {\n  const log = [];\n  const inputs = [\"12:00:00.1\", \"12:00:00.123\", \"12:00:00.1234\", \"12:00:00.123456789\", \"12:00:00.\", \"12:00:00.1000\"];\n  for (const v of inputs) {\n    const i = document.createElement(\"input\");\n    i.type = \"time\";\n    i.value = v;\n    log.push(`value=${JSON.stringify(v)} -> ${JSON.stringify(i.value)} valueAsNumber=${i.valueAsNumber}`);\n    const j = document.createElement(\"input\");\n    j.type = \"time\";\n    j.setAttribute(\"value\", v);\n    log.push(`  attr -> ${JSON.stringify(j.value)}`);\n    const d = document.createElement(\"input\");\n    d.type = \"datetime-local\";\n    d.value = \"2020-01-01T\" + v;\n    log.push(`  datetime-local -> ${JSON.stringify(d.value)}`);\n    const m = document.createElement(\"input\");\n    m.type = \"time\";\n    m.min = v; m.value = \"11:00\";\n    log.push(`  min=${JSON.stringify(v)} value=11:00 rangeUnderflow=${m.validity.rangeUnderflow}`);\n  }\n  for (const n of [43200123.4, 43200000.0001, 43200123.456789]) {\n    const i = document.createElement(\"input\");\n    i.type = \"time\";\n    i.valueAsNumber = n;\n    log.push(`valueAsNumber=${n} -> value ${JSON.stringify(i.value)} valueAsNumber=${i.valueAsNumber}`);\n  }\n  assert_true(false, \"\\n\" + log.join(\"\\n\"));\n});\n</script>\n```\n\nOutput (same in all three):\n\n```\nvalue=\"12:00:00.1\" -> \"12:00:00.1\" valueAsNumber=43200100\n  attr -> \"12:00:00.1\"\n  datetime-local -> \"2020-01-01T12:00:00.1\"\n  min=\"12:00:00.1\" value=11:00 rangeUnderflow=true\nvalue=\"12:00:00.123\" -> \"12:00:00.123\" valueAsNumber=43200123\n  attr -> \"12:00:00.123\"\n  datetime-local -> \"2020-01-01T12:00:00.123\"\n  min=\"12:00:00.123\" value=11:00 rangeUnderflow=true\nvalue=\"12:00:00.1234\" -> \"\" valueAsNumber=NaN\n  attr -> \"\"\n  datetime-local -> \"\"\n  min=\"12:00:00.1234\" value=11:00 rangeUnderflow=false\nvalue=\"12:00:00.123456789\" -> \"\" valueAsNumber=NaN\n  attr -> \"\"\n  datetime-local -> \"\"\n  min=\"12:00:00.123456789\" value=11:00 rangeUnderflow=false\nvalue=\"12:00:00.\" -> \"\" valueAsNumber=NaN\n  attr -> \"\"\n  datetime-local -> \"\"\n  min=\"12:00:00.\" value=11:00 rangeUnderflow=false\nvalue=\"12:00:00.1000\" -> \"\" valueAsNumber=NaN\n  attr -> \"\"\n  datetime-local -> \"\"\n  min=\"12:00:00.1000\" value=11:00 rangeUnderflow=false\nvalueAsNumber=43200123.4 -> value \"12:00:00.123\" valueAsNumber=43200123\nvalueAsNumber=43200000.0001 -> value \"12:00\" valueAsNumber=43200000\nvalueAsNumber=43200123.456789 -> value \"12:00:00.123\" valueAsNumber=43200123\n```\n\n</details>\n",
+    "author_association": "MEMBER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7568518468/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

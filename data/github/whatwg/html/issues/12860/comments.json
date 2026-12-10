@@ -443,7 +443,7 @@
     "created_at": "2026-10-08T19:50:39Z",
     "updated_at": "2026-10-08T19:50:39Z",
     "body": "> @LeaVerou - you're right, `nomodule` is a possibility here, and it's not covered in the explainer. With fallback, the two options would look like:\r\n> \r\n> ```\r\n> <link rel=stylesheet href=./styles/foo.css import=foo>\r\n> ```\r\n> \r\n> vs\r\n> \r\n> ```\r\n> <link rel=stylesheet type=module href=foo>\r\n> <link rel=stylesheet href=./styles/foo.css nomodule>\r\n\r\nI think either is fine. Let's pick one and do this.\r\n\r\n> ```\r\n> \r\n> But we also have `<link rel=modulepreload>` that uses `href` [that adds an entry to the module map](https://html.spec.whatwg.org/#link-type-modulepreload) and does not require `type=module`. So it really comes down to consistency between different types of`<link>`s vs consistency between `<link>` and `<script>`.\r\n\r\nI wouldn't worry too much about consistency with `modulepreload`. It's a performance optimization and it's OK that it's a URL and not a specifier.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6067834001/reactions",
       "total_count": 0,
@@ -535,7 +535,7 @@
     "created_at": "2026-10-09T06:55:18Z",
     "updated_at": "2026-10-09T06:55:18Z",
     "body": "\r\n> That said, neither `<script src>` nor `<link rel=modulepreload href>` actually accept specifiers, only URLs, so perhaps that's the distinction that justifies an `import` attribute (and then we could also add it to the other two).\r\n\r\nAlso `<script type=module>` works without `src`, so it doesn't necessarily import.\r\nBut yes - that's the more important distinction... making `href` support something that's not a document-relative URL based on the `type` attribute is a bit awkward.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6076021245/reactions",
       "total_count": 0,
@@ -857,7 +857,7 @@
     "created_at": "2026-10-29T20:23:17Z",
     "updated_at": "2026-10-29T20:23:17Z",
     "body": "> One thing I came up with just after the TPAC session:\n> \n> The `<link import>` requests must be CORS-enforced to match with existing module maps / CSS modules.\n> So maybe on fallback (without `import` support), we should also CORS-enforce this.\n> So maybe we should enforce `<link import crossorigin=anonymous>` (i.e. fail if no `crossorigin` or `crossorigin=use-credentials`).\n\nBut modules can fetch with use-credentials no?\nYes default importing is crossorigin=anonymous.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6507475411/reactions",
       "total_count": 0,

@@ -76,7 +76,7 @@
     "created_at": "2025-10-23T09:08:08Z",
     "updated_at": "2025-10-23T09:08:08Z",
     "body": "@nickcoury agreed, there are some advantages to keeping this as an animation-based heuristic:\n- it's easier to reason about letting the browser abort and force the commit\n- it's more difficult to abuse\n- #10997 already deals with non-UI use-cases, which are usually not limited to same-origin navigations\n- it's easier to connect with browser heuristics that have to do with the next page, e.g. waiting for render-blocking resources if the next page is prerenedered.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3435869422/reactions",
@@ -170,7 +170,7 @@
     "created_at": "2025-10-23T12:10:59Z",
     "updated_at": "2025-10-23T12:10:59Z",
     "body": "> Is it possible for navigation comiting to be aborted/cancelled after `pageswap` fires?\n\nNot at the moment. ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3436600320/reactions",
@@ -264,7 +264,7 @@
     "created_at": "2025-10-23T12:19:55Z",
     "updated_at": "2025-10-23T12:20:43Z",
     "body": "If we do want to go with the explicit/generic/non-heurisic route, perhaps a direction would be to better align this with prerendering.\n\nSomething along the line of this:\n```js\n// Initializes prerendering if that hasn't started yet, and returns a promise that resolves when all the render-blocking resources of the new document are loaded\nnavigateEvent.prerender();\n\n// This doesn't intercept, but allows deferring the commit without waiting for `pageswap` to do so.\nnavigateEvent.defer(promise);\n\n// Then you can do something like:\nnavigateEvent.defer(Promise.race([\n  navigateEvent.prerender(),\n  new Promise(resolve => setTimeout(resolve, 1000),\n  document.startViewTransition(() => preview_transition()).finished\n]);\n```\n\nI still think there is value in making this declarative and giving the browser a bit more control; But perhaps both options are viable.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3436634815/reactions",
@@ -311,7 +311,7 @@
     "created_at": "2025-10-27T14:46:39Z",
     "updated_at": "2025-10-27T14:46:39Z",
     "body": "cc @nt1m @emilio @zcorpan\nWould love to hear your thoughts about whether this would work better as a lower level enabler or as an animation-based heuristic.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3451665672/reactions",
@@ -405,7 +405,7 @@
     "created_at": "2025-11-10T22:58:07Z",
     "updated_at": "2025-11-10T22:59:13Z",
     "body": "See updated [explainer](https://github.com/w3c/csswg-drafts/blob/main/css-view-transitions-2/two-phase-transition-explainer.md#allowing-the-author-to-control-the-commit-scheduling).\n\nTl;dr: \n- Suggesting to allow deferring commit (e.g. `navigateEvent.deferCommit(promise)`\n- Also expose whether the next page is ready to render due to BFCache/prerendering, so that deferring only happens for non-instant navigations.\n- (All of this is same-origin only)",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3514242079/reactions",
@@ -499,7 +499,7 @@
     "created_at": "2025-11-25T16:06:47Z",
     "updated_at": "2025-11-25T16:07:03Z",
     "body": "One thing that came from prototyping this is that when using this to display a preview/skeleton on the next page, the behavior of `back` might become confusing, as the current URL is still addressing the old page.\n\nWe might want to consider a behavior where the URL changes immediately and the cross-document navigation becomes a `replace` navigation (in case it was `push`).\n\ncc @jakearchibald \n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3576403777/reactions",
@@ -546,7 +546,7 @@
     "created_at": "2025-12-09T11:05:36Z",
     "updated_at": "2025-12-09T11:05:36Z",
     "body": "Current API design from draft PR:\nHappy to get feedback for it!\n\n```js\n// It's called \"deferPageSwap\" rather than \"deferCommit\"\n// because it does \"commit\" a same-document navigation.\nnavigateEvent.deferPageSwap({\n  // This means that the history is swapped immediately, like a `pushState`,\n  // and the navigation becomes a `replace`.\n  historyChange: \"immediate\",\n  async handler(controller) {\n     const transition = document.startViewTransition(show_skeleton);\n\n     // The restore callback will be called if the navigation is aborted, or if this document is restored from BFCache.\n     controller.addRestoreCallback(() => hide_skeleton());\n     return transition.finished;\n  }\n});\n```\n\nThe main addition since past conversation is the addition of `historyChange` - by default, deferring commit/page-swap would change the history immediately and then \"replace\" when swapping documents. This is to avoid confusion when pressing the back button etc in the middle of preview. This behavior is customizable via the `historyChange` option.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3631643968/reactions",
@@ -593,7 +593,7 @@
     "created_at": "2025-12-12T11:22:15Z",
     "updated_at": "2025-12-12T11:22:15Z",
     "body": "Would love to hear comments about the API (above), and get to phase 2.\n@nt1m @farre @smaug---- @zcorpan any particular behaviour/API comments/questions?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3646079129/reactions",
@@ -687,7 +687,7 @@
     "created_at": "2026-08-25T09:55:39Z",
     "updated_at": "2026-08-25T09:55:39Z",
     "body": "Coming back to this after fleshing out the declarative alternative. See discussion in https://github.com/w3c/csswg-drafts/issues/12829#issuecomment-5345261399\n\nSome insights:\n- Doing all of this entirely in CSS has some trade offs that are not all positive. The main negative tradeoff is that style is not the only thing to modify during preview - the author might want to set up a11y as well (think `aria-busy` for example), and perform other imperative operations\n- In general, this is an advanced feature, at least to begin with. It feels very low level when embedding it into CSS\n- `addRestoreCallback` is not that bad. It's a foot-gun but we can document it in a way that people understand. It's similar to existing patterns like having to clean up after `useEffect`.\n\nMy conclusion is that this (`deferPageSwap` as part of the navigation API) is probably a better first step than CSS, and that we should look again at declarative solutions once people use this low-level and extensible enabler and patterns emerge.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/5408695087/reactions",

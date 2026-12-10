@@ -123,7 +123,7 @@
     "created_at": "2024-07-24T10:02:36Z",
     "updated_at": "2024-07-24T10:02:36Z",
     "body": "> Pretty sure that EXIF tags should be respected (and as per [w3c/csswg-drafts#5165 (comment)](https://github.com/w3c/csswg-drafts/issues/5165#issuecomment-654127723) user agents should act as if it's baked in for opaque images to avoid leaking orientation in addition to width/height).\r\n> \r\n> See also #7210 and #9693.\r\n> \r\n> cc @whatwg/canvas\r\n\r\nI believe https://github.com/w3c/csswg-drafts/issues/5165 is not relevant here because:\r\n1.  the only way the orientation can leak is by using `image-orientation: none`. I don't think that CSS property should be respected, as anyway the image element that's drawn to a canvas does not necessarily originate from a CSS-selectable DOM context. So without that CSS property the orientation is anyway \"baked into the image\".\r\n2. drawing such an image into a canvas would taint the canvas anyway, so this information won't be leaked, no? ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2247457138/reactions",
@@ -264,7 +264,7 @@
     "created_at": "2024-09-13T08:43:54Z",
     "updated_at": "2024-09-13T08:43:54Z",
     "body": "> I did the Chromium implementation of image orientation from exif. Looking at the code I wrote back then, Chromium respects the `image-orientation: none` CSS property on the canvas element itself, otherwise always respects orientation and always respects orientation on cross origin content (or any content that would taint). The logic was that if canvas authors did not want orientation, they would have a consistent desire for all images in the canvas and hence the canvas element was a good place to put the CSS property.\r\n> \r\n> I'm fine with removing that and always orienting according to exif.\r\n\r\nI think it's fine the way it is from a security standpoint, as the canvas pixels would be tainted anyway.\r\nHowever, I'd really like to see all of this in the HTML/CSS standards. None of this is spec'ed anywhere.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2348382979/reactions",

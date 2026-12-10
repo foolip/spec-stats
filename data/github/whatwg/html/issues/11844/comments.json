@@ -123,7 +123,7 @@
     "created_at": "2025-11-06T08:56:26Z",
     "updated_at": "2025-11-06T08:56:26Z",
     "body": "I think it's unnecessary to throw. I voiced this when we originally spec'ed this but aligned with the group at the time.\n\n Updating the history in these cases is often a progressive enhancement and failing it silently is a better outcome to users than erroring the whole thing.\n\nHighlighting also that this is pretty old behavior so some sites in the wild might not have active developers who would be alerted by these errors.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3495961593/reactions",
@@ -217,7 +217,7 @@
     "created_at": "2025-11-06T12:26:29Z",
     "updated_at": "2025-11-06T12:26:29Z",
     "body": "> Not throwing means unreliable API and in order for the caller to know if the method call succeeded or not, one needs to always check what value is stored in history.state after replace/pushState call. That seems rather weird and error prone API. \n\nI agree, if this was a brand new API... But it's somewhat of a legacy API that likely has more unmaintained usage in the wild than usage that has active developers looking at it and responding to error throwing.\n\n> Two implementations already throw and we've seen very few issues with the throwing behavior, and would see less if all the implementations followed the current spec.\n\nJudging by this issue, perhaps this is not the case?\n\n> \n> The following will start logging false in Chrome after 200. That is just very surprising logic. Caller thinks we're in some state Y, when we actually are still in X. data:text/html,<script>function test() {for (let i = 0; i < 1000; ++i) {history.replaceState(i, null);console.log(history.state == i);}}</script>\n\nbtw I've just landed the throwing behavior in chromium behind an enabled-by-default flag, and we'll see what that brings up once M144 is out.\n\nI'm guessing it would break sites on chromium that previously broke on firefox/safari without the developers knowing about it.\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3497025560/reactions",
@@ -358,7 +358,7 @@
     "created_at": "2025-11-19T08:46:12Z",
     "updated_at": "2025-11-19T08:46:12Z",
     "body": "> So is the idea to attempt to standardize on 200 as the limit with throwing?\n\nSGTM",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3551502926/reactions",
@@ -405,7 +405,7 @@
     "created_at": "2025-11-21T16:07:12Z",
     "updated_at": "2025-11-21T16:10:02Z",
     "body": "This has been re-evaluated, and discussed on the blink channels.\nhttps://bugzilla.mozilla.org/show_bug.cgi?id=1995636 makes us feel that #11108 isn't safe in terms of web compatibility. It seems to me that it's a reported bug that might represent many unreported broken websites. Considering this, it would be safer to either:\n1. For WebKit/Gecko to align with the existing chromium behavior (reverting #11169) .\n2. To carefully monitor this scenario with use-counters and assess the possible damage of aligning on a throwing behavior, and perhaps find a threshold that doesn't break existing potentially-unmaintained websites.\n\nMy sense is that the argument for throwing an error here would be stronger if the history API was a recently introduced API rather than legacy that is in the process of being replaced by the navigation API. Since it's more of an about-to-be-legacy API, throwing here would *mainly* affect legacy sites that are not going to fix it, rather than help alert developers of new sites of an error.\n\nHappy to discuss this at WHATNOT as well.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3563693096/reactions",

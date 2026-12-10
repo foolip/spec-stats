@@ -969,7 +969,7 @@
     "created_at": "2026-05-21T09:40:54Z",
     "updated_at": "2026-05-21T12:48:14Z",
     "body": "Some feedback after discussing this with @annevk and @lukewarlow on WHATWG matrix:\n\n1) I think that assigning a behavior at connection time based on an attribute is not a great pattern and doesn't add much on top of making it a static behavior like `formAssociated`. If it's attribute based it should be mutable, and if it's not it can be static. This proposal is a bit \"neither here or there\" in terms of mutability.\n\nDuplicating the `type` based separation from `input` is an unnecessary complication and anyway doesn't work if it's immutable after setting. What is the advantage of `<my-input type=submit>` over  `<my-input-submit>`? If a library wants to expose it as a type attribute they can wrap an element with submit behavior inside their shadow root and compose things that way, controlling their own mutability by creating the inner element only at connection time or destroying/recreating it based on attribute changes.\n\nIf it's static, perhaps it can take more design aspects from `formAssociated` in the way that it works and represented in the API - as in a set of static definitions of the element (whether as separate boolean or a string set like `class`).\n\nIt can even be `static formAssociated = 'submit'` since submit behavior implies form-associated anyway and this would be web compatible with booleans.\n\n2) I don't think it's necessary to expose the behaviors as IDL interfaces if they don't hold any state and might have special interactions with each other. Standard-defined strings (like input/script types and link rels) are first class citizens. \n\n \n\n\n\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4506835476/reactions",
@@ -1063,7 +1063,7 @@
     "created_at": "2026-06-02T20:38:25Z",
     "updated_at": "2026-06-02T20:40:57Z",
     "body": "@anaskim \n> 1. On the mutability framing: the set of behaviors attached to an element is static after `attachInternals()`. Attribute-driven selection of which behaviors to attach happens once, in `connectedCallback`, before the element is observable. .. form ownership transitions, role transitions observable to assistive technologies, focusability transitions, and in-flight activation (mousedown happened with the behavior attached, mouseup arrives after it was removed) all become observable to authors and bring up more complex cases. I also wrote a proposed path forward on this in [Alternative API design 3](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/PlatformProvidedBehaviors/explainer.md#alternative-api-design-3-behavior-scoped-behaviordisabled).\n>    `<my-input type=submit>` vs `<my-input-submit>`: the advantage is the pattern major component libraries already ship today. [User research](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/PlatformProvidedBehaviors/explainer.md#user-research) walks through Shoelace, Material Web, Adobe Spectrum, and Fluent: all four expose a single class whose form activation is selected by the `type` attribute, with a hidden `<button type=submit>` proxy in the shadow root or a JS reimplementation of submission. \n\nAt least in shoelace (and I believe that in the other libraries as well), the `type` attribute of inputs is mutable. So you could change a `<sl-input type=email>` to a `<sl-input type=date>` in runtime (I've just tested this to make sure).\n\nThis is what I would expect from an attribute-based solution.\n\nI think it's great to support the idioms of those libraries but if we can't achieve mutability due to the complexities above then the API should also not pretend to be mutable (as in rely on attributes).",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4606819827/reactions",
@@ -1157,7 +1157,7 @@
     "created_at": "2026-06-02T21:21:48Z",
     "updated_at": "2026-06-02T21:21:48Z",
     "body": "> [@noamr](https://github.com/noamr), thanks for testing that. I'd like to hear your thoughts on [Alternative API design 3](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/PlatformProvidedBehaviors/explainer.md#alternative-api-design-3-behavior-scoped-behaviordisabled) for the genuinely runtime-mutable case (`<x-input>` with ~14 types, or any other open-set behavior). In summary, attach the closed set of relevant behaviors at `attachInternals()` and toggle each one's contribution in response to attribute changes.\n> \n> Limits note: as I mentioned in my previous reply, the on/off semantics there are still open, the mid-interaction edge cases are unresolved, and for elements with many possible types the all-attached cost grows linearly, which is an overhead concern (_God-like_ element, as I've heard some devs describe this pattern).\n> \n> cc: [@lukewarlow](https://github.com/lukewarlow)\n\nI think this works better in terms of mutability but I need to read through this a few times to see if the whole \"behaviors\" complexity is justified.\n\nI wouldn't sweat too much about \"mid-interaction behavior changes\". we can have a lifecycle where a behavior change only applies at end of interaction or some such.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4607119090/reactions",
@@ -1298,7 +1298,7 @@
     "created_at": "2026-06-03T16:21:59Z",
     "updated_at": "2026-06-03T16:21:59Z",
     "body": "@anaskim I think the \"alternative 3\" thing is maybe a bit of an overkill, as it needs to support multiple conflicting behaviors at theh same time, unlike `<input type>`? Maybe it should be more like a mutually exclusive form-control behavior of sorts?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4614517598/reactions",
@@ -1580,7 +1580,7 @@
     "created_at": "2026-06-04T08:21:39Z",
     "updated_at": "2026-06-04T08:21:39Z",
     "body": "> I'd point you to [Behavior composition and conflict resolution](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/PlatformProvidedBehaviors/explainer.md#behavior-composition-and-conflict-resolution). Composition is something that devs _do_ want.\n\nThis seems to have a contrived example of combining a submit button and label in one element.\nIs there a better example of input-behavior composition and evidence that devs want it?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/4620337173/reactions",

@@ -1251,7 +1251,7 @@
     "created_at": "2025-07-09T16:00:22Z",
     "updated_at": "2025-07-09T16:00:22Z",
     "body": "I've read through this and I think it's time we fix this. IDs in the web platform are multiplying and it's becoming unmanageable for develoeprs.\n\nI think something along the lines of 2a would resonate the most with developers. \n\nSome comments: \n- CSS selectors won over XPath and are familiar to many developers. Due to lack of familiarity I wouldn't introduce anything that uses XPath to the web platform in 2025 (despite having loved it in 2005).\n- We can perhaps use two selectors instead of one and then we don't need a new combinator, or can use a combinator or a special combinator pseudo-class especially for this. One would act like a scope, and use the `closest()` semantics to find the matching element, and the other would select from that scope. If a scope is not given, the scope is the entire document or shadow-root.\n\ne.g.\n\n```html\n<label select=\":closest(section) form input[name=myfield]\">\n```",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3053193834/reactions",
@@ -1345,7 +1345,7 @@
     "created_at": "2025-07-09T18:11:28Z",
     "updated_at": "2025-07-09T18:11:28Z",
     "body": "\n> > I think something along the lines of 2a would resonate the most with developers.\n> \n> Agreed, with the caveat that I think it's important to try and do this with existing attributes instead of introducing new ones. Otherwise it will be a mess:\n> \n> * Some attributes will have been converted and others not and everyone will struggle to remember which ones\n\nBut this is also a problem if we change existing ones... you'd have to remember if that particular was converted or not.\nMaybe if we can get away with modifying the concept of IDREF as something global but it might be a bit dodgy.\n\n> * It will be impossible to predict whether an attribute takes an id or a selector (unless there is a consistent pattern — but realistically that would make the selector attribute longer and more awkward)\n\nI think it would have to be a consistent pattern that makes clear that an attribute takes a selector.\n\n> \n> > CSS selectors won over XPath and are familiar to many developers. Due to lack of familiarity I wouldn't introduce anything that uses XPath to the web platform in 2025 (despite having loved it in 2005).\n> \n> Yuup, same (on both accounts) 💯\n> \n> > We can perhaps use two selectors instead of one and then we don't need a new combinator, [...]\n> \n> What does `:closest(section)` improve over `section:has(&)`? Note that with [w3c/csswg-drafts#12453](https://github.com/w3c/csswg-drafts/issues/12453) your example becomes `<label for=\"<< section form input[name=myfield]\">` which IMO is quite elegant and only needs one selector (the semantics of [relative selectors](https://drafts.csswg.org/selectors/#relative) that start with a combinator are already well defined).\n\nYea I guess `section:has(&)` and the new backwards selector (which I wasn't aware of) work better than a `closest` thing and perhaps we don't need any bespoke combinator here. Even better!",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3053565071/reactions",
@@ -1439,7 +1439,7 @@
     "created_at": "2025-07-09T21:23:18Z",
     "updated_at": "2025-07-09T21:23:18Z",
     "body": "I wonder though if it should use the scope semantics but a different name that hints at the nearest-ancestor behavior which is not there for the current `@scope`, or even allow something like `@(section)` without the word scope?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3054095450/reactions",
@@ -1721,7 +1721,7 @@
     "created_at": "2025-07-10T07:56:51Z",
     "updated_at": "2025-07-10T07:56:51Z",
     "body": "I think we can fold the \"closest\" combinator into a pseudo-class and then there's no need for a microsyntax.\n`&:closest(.media-object) button` feels already natural to me, consistent with the existing `Element.closest`, and doesn't require any new syntax (though does require a new pseudo-class). It's different from `.media-boject:has(&)` because it would get the closest media-object rather than the first one.\n\nRegarding `@` etc - I don't see how putting it inside the attribute is different from putting it in the attribute name (e.g. `for@` `for$` or `forselector`) except for anyway requiring two JS accessors, one parsed and one raw, or requiring the caller to parse and serialize the microsyntax. `<img srcset>` is a precedence where new syntax was added by extending an element with an additional attribute. I concede though that `for$` and `forselector` are a bit ugly though and needing them for every IDREF in existence doesn't sound great, but we'd need the same for a microsyntax because we'd need to add the parsing/serializing JS property accessors for all those attributes.\n\nA separate important issue with this whole thing is that it would work only for singular IDREFs, while there are instances of IDREFs that allows a spece-separated list of them (namely the `<output>` element and some aria attributes).",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3056162097/reactions",
@@ -2332,7 +2332,7 @@
     "created_at": "2025-07-29T15:33:03Z",
     "updated_at": "2025-07-29T15:33:03Z",
     "body": "Based on all the different moving pieces here, one of them being that some attributes receive a list of IDREFs (`<output>`), I think the following would work:\n\n```html\n<output for=\"@\n  input[name=general],\n  #some_id,\n  .some_class > combinator:where(something),\n  @scope(form) to(fieldset.foo) input[name=a],\n  @scope(section.cls) select#something\n\">\n```\n\n- `@` at the start means that this is a ist of selectors rather than a space-separated list of IDs\n- The list is comma-separated like multiple selectors\n- After that any selector goes, though we'd have to see if we'd need to restrict some pseudo-class usage for performance reasons because this now means that IDREF relationships might depend on style computation.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3133054706/reactions",
@@ -2567,7 +2567,7 @@
     "created_at": "2025-07-30T17:00:54Z",
     "updated_at": "2025-07-30T17:01:01Z",
     "body": "> \n> It would also be good to know to what extent there are libraries out there that solve this issue for web developers.\n\npartial answer:\nSome a11y component libraries handle ID generation internally.\nOther libraries like react use solutions like [`useId`](https://react.dev/reference/react/useId) where you generate a unique ID in the library and then propagate it to the different HTML elements.\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3137154746/reactions",
@@ -2661,7 +2661,7 @@
     "created_at": "2025-07-31T21:14:45Z",
     "updated_at": "2025-07-31T21:14:45Z",
     "body": "Regarding web compat, I ran an HTTP Archive query of 380 million requests checking for the first special character of `<label for=...>` attributes.\n\nThe results:\n22000 begin with +\n6000 begin with #\nLess than 1000 instances for each of /@*+~&\n\nThis is of course not comprehensive as it doesn't include all the different aria attributes etc, but I think it's safe to predict that we can find a character with a low enough web-compat risk if we choose to adopt that path.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3141358419/reactions",
@@ -2849,7 +2849,7 @@
     "created_at": "2025-08-04T11:00:33Z",
     "updated_at": "2025-08-04T11:00:33Z",
     "body": "\n> I looked at `id`s whereas [@noamr](https://github.com/noamr) looked at `<label for=...>` so slightly different.\n> \n> Here's my sheet of data (including SQL) for those not on that Slack: https://docs.google.com/spreadsheets/d/19wT-EurcCWQlh2h5q2HSxHjied70vriW9RUw1RJzPic/edit?gid=1851679275#gid=1851679275\n\n I created a new query that specifically looks for IDs with a single character after trimming whitespace, as for example `@ selector` would not conflict with an ID like `@foo-id`. See [results](https://docs.google.com/spreadsheets/d/141WHt6GstoyI52PNlUIfbmxhTRoxbuTYdXXk3qhIJEI/edit?gid=0#gid=0). Basically any single char we pick that's not alphanumeric would work here as it's used by a negligible amount of pages. So I think we will be totally fine with regards to web compat taking the special-char+whitespace at the start approach.\n\n> Since the value may be comma-separated, what about also using a comma at the start?\n\nI wouldn't necessarily optimize for the multi-ID case because it's relatively uncommon. ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3150126017/reactions",
@@ -2990,7 +2990,7 @@
     "created_at": "2025-08-04T19:22:38Z",
     "updated_at": "2025-08-04T19:22:38Z",
     "body": "> [@noamr](https://github.com/noamr) The idea of a syntactic switch (as I understand it) is to restrict selector syntax so that it starts with that character _anyway_, not to introduce a separate character that needs to be trimmed off so that the value can be processed as a selector. I think it's worth it to try to make sure that the attribute value is a valid selector that can be fed directly into other APIs without extra parsing/processing.\n> \n> For example, if the syntactic switch is `:`, then `:is(.foo)` or `:root .foo` would be valid, but `.foo` would still be processed as an id. If _all_ non-alphanumeric selector characters were syntactic switches (`.+~>#:[&`) then the only selectors that would need rewriting are those that start with type selectors, which are unlikely to be common (without a scoping mechanism). We did something similar with the earlier CSS nesting syntax, before we figured out a way to make the general case work.\n\nOK, that query is a bit different, see [results](https://docs.google.com/spreadsheets/d/1Nx9E-G0z2z68VVEyOSPbEfhwpdy67YCfpqn2uSmW660/edit?usp=sharing).\n\nI would say that `:` might be a bit above the threshold of being too common and `@` is probably OK but perhaps only useful on its own for `@scope` at the moment.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3152061707/reactions",
@@ -3084,7 +3084,7 @@
     "created_at": "2025-08-04T20:53:56Z",
     "updated_at": "2025-08-04T20:53:56Z",
     "body": "Another option (which I don't know if is better) is to have it as a standard suffix to the attribute name, like `<label for$=\".foo\">` or `<label for@=\"foo\">` where the suffix version of the attribute is something that the HTML standard would automagically add to any attribute that is defined as holding IDREFs.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3152381146/reactions",
@@ -3225,7 +3225,7 @@
     "created_at": "2025-08-05T10:05:07Z",
     "updated_at": "2025-08-05T10:05:07Z",
     "body": "> 1. Gecko accessibility will need to query this whenever anything happens that could change the accessible name of an element. This will be difficult to do async because this needs to happen for every element on the page during the initial tree build, among other cases.\n> 2. It will also need to be notified whenever any element is added to, removed from or mutated in the DOM such that the targets referenced by a selector change, plus it will need to map that back to the source element and attribute specifying the impacted selector. Upon being notified, it will need to query the selected targets.\n> \n> I suspect Chromium will have similar requirements, but I'm not certain.\n\nThese operations need to be at a higher resolution than rendering updates?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3154523477/reactions",
@@ -3366,7 +3366,7 @@
     "created_at": "2025-08-05T12:33:46Z",
     "updated_at": "2025-08-05T12:33:46Z",
     "body": "> > These operations need to be at a higher resolution than rendering updates?\n> \n> No. However, we might need to query the targets in a different rendering tick to that in which they became targets of a given selector; e.g. during the initial tree build or insertion of a new subtree.\n\nCan you elaborate? Can't the target be stale until the next rendering update in these cases, kind of like the focus fixup?\n\n> Reverse relationships also present some challenges. For example, for `<label for$=\".btn\">`, we need to fire an accessibility name change event on .btn whenever those targets change, both the previous targets and the new targets (but not those that remain the same).\n\nIf we can endure a short (less than one frame) period of staleness, all of this sounds like it can be a step in `update the rendering` that resolves selector-based refs and fires the appropriate events. It can be similar to a script that does the same using the equivalent property setters on `rAF`.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3155030506/reactions",
@@ -3460,7 +3460,7 @@
     "created_at": "2025-08-05T19:47:08Z",
     "updated_at": "2025-08-05T19:47:08Z",
     "body": "> [@emilio](https://github.com/emilio) (and others)\n> \n> > Has it been discussed how often does the accessibility engine need to perform these lookups, and whether it needs to track which elements are pointed to all the time? Or can those operations be performed lazily / async? That might constrain the solution space here...\n> \n> Please keep in mind that this is not AT-specific. While a lot of accessibility features use IDREFs, there are a lot more, e.g. popovers, invokers, datalists. Additionally, this affects web components as well, whose use cases are even more variable.\n> \n> [@noamr](https://github.com/noamr)\n> \n> > Another option (which I don't know if is better) is to have it as a standard suffix to the attribute name, like `<label for$=\".foo\">` or `<label for@=\"foo\">` where the suffix version of the attribute is something that the HTML standard would automagically add to any attribute that is defined as holding IDREFs.\n> \n> I do love the creativity of this idea, and how it balances some of the benefits of distinct attributes with some of the benefits of a syntactical switch.\n> \n> I do think it's a little weird to syntactically privilege idrefs to that degree, but perhaps there is a broader feature around prefixes/suffixes as sugar for certain types of values 🤔|\n\nPerhaps \"cross-linking inside the document\" is something that's core enough to become part of the syntax at this (somewhat) lower level. Similar to pointers in C++ or foreign keys in databases. Note that @ and $ are valid attribute characters, so this would be an HTML feature and won't affect DOM.\n  \n> \n> Also, what does \"defined as holding IDREFs\" mean for web components?\n\nWeb components are anyway free to use selectors for anything they want; I guess there could be a static function that defines that some of the custom attributes behave in that way if we wanted.\n\n> \n> For the sake of brainstorming, here's an entirely different kooky idea: what if, instead of adding attributes or modifying how the existing ones work, we solved part of this with CSS? Either for the linking itself, or for naming, or just the scoping. No concrete proposal, but I wonder if it may be a direction worth exploring. 🤔\n\nSomething like this?\n```css\n@id closest-fieldset : form:has(&)\n```\nIt's a bit of a layering violation. Selectors are already part of the DOM rather than a CSS thing, and having these relationships defined inside CSS would take it a step to far and also won't solve the lookup/invalidation issues.\n\nI believe those would be solved by giving those for$ attributes rendering-driven lifecycle and force-computing it if there are specific cases where we absolutely need to. They could generally behave as if the element with the ID was removed and no matching element was re-inserted until the next rendering update, with the relevant events supressed.\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3156418260/reactions",
@@ -3554,7 +3554,7 @@
     "created_at": "2025-08-06T07:52:21Z",
     "updated_at": "2025-08-06T07:52:21Z",
     "body": "> > Can't the target be stale until the next rendering update in these cases, kind of like the focus fixup?\n> \n> Yes, but we still need to be able to retrieve the targets separately from when they are updated in some cases. That is, it's okay if they're stale at some point and we get another notification to update them, but it's not feasible to have an implementation where the only time it's possible to retrieve the targets is during that notification. I'm not suggesting that's what anyone was proposing, just making it clear that this is an implementation requirement.\n> \n> > If we can endure a short (less than one frame) period of staleness, all of this sounds like it can be a step in update the rendering that resolves selector-based refs and fires the appropriate events.\n> \n> As long as it can tell us both the previous refs and the new refs, and allows querying those refs outside of that rendering step (even if briefly stale), yes, that would likely work.\n> \n\nThere are 3 scenarios here:\n(1) the target is removed\n(2) the target no longer matches the selector\n(3)  there is a new target that supercedes it\n\nFor (2) and (3), the changeover can be done at render time and no one would notice as both elements would be there.\n\nFor (1), it can be a case by case basis of either having no target for a short period of time or forcing a new synchronous selector computation.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3157906977/reactions",
@@ -3648,7 +3648,7 @@
     "created_at": "2025-08-06T10:53:40Z",
     "updated_at": "2025-08-06T10:53:40Z",
     "body": "> > Can you elaborate? Can't the target be stale until the next rendering update in these cases, kind of like the focus fixup?\n> \n> FWIW, that would be kinda nice, but that's totally not how these behave right now. Might be worth trying to change that tho, as that gives us more flexibility in the design here.\n\nThe worst case scenario is always possible though - which is to force these computations at some specific points and gradually optimize this.\n\n> \n> I'd rather avoid a situation where the target can be stale or not depending on how you reference it...\n\nIt can only be stale for less than a frame... would that have any observable implications?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3159564982/reactions",
@@ -3742,7 +3742,7 @@
     "created_at": "2025-08-06T15:28:04Z",
     "updated_at": "2025-08-06T15:28:04Z",
     "body": "@aardrian \n> Perhaps we need to first identify _what_ about writing ARIA needs to be improved? And what about those references are hard? Not sure if the survey results have enough detail to answer that, tho.\n\nTo add to the OP about the motivation:\nI've discussed this at length with my community of frontend developers. \nOne big issue around IDs is composition. UIs today are often built from a mix and match of components, not all of which use or can use shadow DOM. To work with IDs, all the parties involved in the composition need to agree on a global namespace, or somehow share UUIDs or other very long IDs like some URL scheme.\nThis often breaks, e.g. with SVG minifiers that shorten your IDs, or if two exported components step on each other's toes.\n\nThis is relevant to aria but it is not aria-specific - it's for any feature that uses IDREFs.\n\nIn other words, I think the OP identifies the problems well, and the survey results are ample validation.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3160635712/reactions",
@@ -3930,7 +3930,7 @@
     "created_at": "2025-08-06T17:18:30Z",
     "updated_at": "2025-08-06T17:19:27Z",
     "body": "> 3. For accessibility-related attributes in particular, breakages are often obscure to developers.\n\n\n> I disagree that a Selector-based solution only answers the first two of your issues. I think it at least helps with all four.\n> \n> For (3), breakage is always going to be obscure, but the easier we make it _establish_ a connection, and the more we can use meaningful page structure, the less likely things will break in the first place. The difficulties caused by issues 1 and 2 mean that it's quite easy for things to break today.\n\nTo be specific, pointing a label to a particular next input (`<label for$=\"& ~ input[type=search]\">` as an example) is less likely to break than IDs because it is both localized and bound to the logical structure of the DOM and not to some arbitrary global set of strings.\nIt would keep working if someone else somewhere in the DOM added a similar input, for example.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3160959130/reactions",
@@ -4071,7 +4071,7 @@
     "created_at": "2025-08-06T19:10:03Z",
     "updated_at": "2025-08-06T19:10:03Z",
     "body": "> FWIW, I have worked on many projects over the years that relied on an unchanging DOM for everything from adjacent sibling selectors in CSS to XPath / XSLT DOM parsing, never mind interesting scripting efforts to manipulate forms and tables and more. A \"next input\" is absolutely more likely to break _in my experience_ than an IDREF.\n\nI've also worked on XPath/XSLT in the past and had similar experiences...\nHowever I think the richness of selectors in 2025 is at a point where the conclusions from this experience can be re-examined, and we should at least consider giving developers this choice rather than force them to use the status-quo ID solution which (based on the surveys etc) many people see as pure pain.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3161288546/reactions",
@@ -4259,7 +4259,7 @@
     "created_at": "2025-08-07T07:35:35Z",
     "updated_at": "2025-08-07T07:35:35Z",
     "body": "> > Note that the selector [@noamr](https://github.com/noamr) provided was not \"next input\" and did not use adjacent sibling combinators.\n> \n> I wrapped \"next input\" in quotes because I was quoting his words, not his selector.\n\nI think Lea was referring to this: \n> FWIW, I have worked on many projects over the years that relied on an unchanging DOM for everything from adjacent sibling selectors in CSS to XPath / XSLT DOM parsing\n\nAnyway, perhaps this is a better example for selectors that are bound to an intent:\n\n`<label for=\"form:has(&) input[name=filter]\">`.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3162906794/reactions",
@@ -4400,7 +4400,7 @@
     "created_at": "2025-08-07T14:12:54Z",
     "updated_at": "2025-08-07T14:12:54Z",
     "body": "> > <output for=\"@\n> >   input[name=general],\n> >   #some_id,\n> >   .some_class > combinator:where(something),\n> >   @scope(form) to(fieldset.foo) input[name=a],\n> >   @scope(section.cls) select#something\n> > \">\n> \n> > <label for$=\"& ~ input[type=search]\">\n> \n> > <label for=\"form:has(&) input[name=filter]\">\n> \n> This is, without any ill intent towards [@noamr](https://github.com/noamr) for kindly providing these examples, more or less what I'm picturing when I have trouble seeing how a selectors-based API is a sufficient DX improvement to warrant the extra complexity. I think a significant proportion of developers would find these examples baffling to read, much less construct.\n\nI think the readability of this is a bit of a subjective red herring; What's important is that the selector expresses the relationship between the label and the input without having to refer to a global namespace.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3164378322/reactions",
@@ -6280,7 +6280,7 @@
     "created_at": "2025-11-17T20:54:56Z",
     "updated_at": "2025-11-17T20:54:56Z",
     "body": "Note that conversation on this issue continues in https://github.com/wicg/idrefs.\nIt's a broader conversation about a topic, rather than specifically on using selectors as the a solution for this, which is a discussion which can use some rest :)",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3543791609/reactions",

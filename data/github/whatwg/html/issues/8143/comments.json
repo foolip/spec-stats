@@ -29,7 +29,7 @@
     "created_at": "2022-07-31T07:04:15Z",
     "updated_at": "2022-07-31T07:13:41Z",
     "body": "/cc @annevk @mikewest @yoavweiss @domenic @eeeps \r\nNot sure what Artur Janc's Github handle is :)",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1200363461/reactions",
@@ -123,7 +123,7 @@
     "created_at": "2022-08-01T03:35:55Z",
     "updated_at": "2022-08-01T03:36:05Z",
     "body": "> * then treat the response as \"cors\", at least for some purposes:\r\n>   \r\n>   * Allow gathering timing info/metadata from it, at least\r\n>   * Maybe just expose it fully? E.g. to service workers\r\n\r\nMy tendency is to support that when something is public it's exposed fully, otherwise we'll keep having to rule whether something is data or metadata, and that blurry distinction can lead to leaks .\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1200657217/reactions",
@@ -452,7 +452,7 @@
     "created_at": "2022-08-03T07:02:22Z",
     "updated_at": "2022-08-03T07:02:22Z",
     "body": "I like that there's lots of traffic on this conversation but I'd love to hear thoughts from outside Google... @annevk? Someone from Mozilla?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1203564013/reactions",
@@ -687,7 +687,7 @@
     "created_at": "2022-08-03T18:02:17Z",
     "updated_at": "2022-08-03T18:02:17Z",
     "body": "> Our implementation [has separate buckets for credentialized and non-credentialized requests](https://source.chromium.org/chromium/chromium/src/+/main:net/http/http_cache.cc;l=456), does this address your concern? (@ArthurSonzogni made this.)\r\n> \r\n> Regarding the original proposal,\r\n> \r\n> > It contains no credentials\r\n> \r\n> This includes both directions (e.g., `Cookie` and `Set-Cookie`), right?\r\n\r\nRight \r\n\r\n> When redirect happens, shouldn't any redirect hop include credentials to enable this?\r\n\r\nI don't think that's necessary.  If \"public static\" behaves like \"ACAO:* + TAO:*\", then redirects should behave the same way they do today wrt to these headers, and if the redirect is also \"public static\" then it also implies having no credentials.\r\nIn other words, \"public static\" means ACAO+TAO+no-credentials for this response, whether it's the final response or a redirect. But maybe I'm skipping some detail.\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1204300613/reactions",
@@ -781,7 +781,7 @@
     "created_at": "2022-08-25T10:49:50Z",
     "updated_at": "2022-08-25T10:49:50Z",
     "body": "Thanks for the explanation, @annevk, I understand some of the context better.\r\n \r\n> 1. Is the ask something CORS-like without requester opt-in?\r\n> 2. Is the ask something CORP/TAO-like but broader?\r\n\r\nI think CORS+TAO without requester opt-in would be one solution. \r\nThe problem with the opt-in is that it requires a lot of markup, some of which is not currently available (e.g. CSS images). The alternative to providing such header would be to make it possible and easy to use CORS for everything by default including the CSS bits, making no-cors the opt-out.\r\n\r\n> \r\n> For the first 1 something along the lines of what @smaug---- suggested seems reasonable, provided redirects also opt-in.\r\n\r\nYes, IMO the entire chain of redirects would have to opt in to being public.\r\n\r\n>  This has the danger of cargo culting as the server would no longer be required to echo the `Origin` header value. Making it very easy to deploy (incorrectly). (This is mitigated somewhat by what @arturjanc mentioned above, that cross-site credentials are on the way out. But we're talking cross-origin here and those won't go away anytime soon I think.)\r\n\r\nPerhaps preventing cargo culting here is a matter of naming? `Access-Control: public` is pretty hard to misinterpret.\r\nAlso, if a resource is indeed a public resource, what's the harm in sending those cookies? They would be sent anyway if this was a regular no-cors request. We might even want to disallow certain response headers to help with this (e.g. Set-Cookie, Vary: Cookie) and limit this to actual public and perhaps even immutable resources.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1227096438/reactions",
@@ -1016,7 +1016,7 @@
     "created_at": "2022-09-26T12:33:33Z",
     "updated_at": "2022-09-26T12:33:33Z",
     "body": "> I would appreciate someone briefly describing some scenarios this would enable. Because typically the requestor needs to know about CORS upfront (e.g., when wanting to read from `<canvas>`).\r\n> \r\n> And also what kind of changes to Fetch are envisioned as part of this.\r\n\r\nI will describe that when back from leave, alongside a draft patch to Fetch.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1257966899/reactions",
@@ -1063,7 +1063,7 @@
     "created_at": "2022-12-08T11:21:09Z",
     "updated_at": "2022-12-08T11:21:09Z",
     "body": "> I would appreciate someone briefly describing some scenarios this would enable. Because typically the requestor needs to know about CORS upfront (e.g., when wanting to read from `<canvas>`).\r\n\r\nA good example of a scenario this would enable at first is exposing meta-data that is traditionally CORS-protected without the need for CORS-negotiation - the server can opt out of this protection. Two examples:\r\n- `decodedBodySize` once that becomes CORS-protected rather than TAO-protected (see [PR]()https://github.com/whatwg/fetch/pull/1556).\r\n- `image-orientation` CSS property (@annevk remember the super-long discussions we had about this ~3 years ago)\r\n\r\n> And also what kind of changes to Fetch are envisioned as part of this.\r\n\r\nI wanted to reach a consensus on the overall direction first, but my thoughts are that if the header is valid:\r\n- Response tainting will be `cors` instead of `opaque` for public resources that were fetched with `no-cors` ([here](https://fetch.spec.whatwg.org/#ref-for-concept-filtered-response-cors%E2%91%A0)\r\n- [TAO check](https://fetch.spec.whatwg.org/#tao-check) will return `success`\r\n- [CORP check](https://fetch.spec.whatwg.org/#cross-origin-resource-policy-check) will return `allowed`\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1342563644/reactions",
@@ -1110,7 +1110,7 @@
     "created_at": "2022-12-13T17:17:24Z",
     "updated_at": "2022-12-13T17:17:24Z",
     "body": "Alternate-ish proposal:\r\n\r\nTo mitigate concerns about people over-allowing using this, another approach came to my mind instead of a new response header - a new request header that we send with `no-cors` requests. Let's call it `nonce-origin`. The idea is that `nonce-origin` would be a random generated string/hash thingy, that the browser would send with `no-cors` requests. The server would have to respond with `Access-Control-Allow-Origin: [the-same-nonce-origin]`. No support for '*'.\r\n\r\nThis means that instead of the server saying \"This resource is public\", it says \"I'm serving this resource to this particular requester, even though I don't know who it is\" (which is essentially the same thing).\r\n\r\nPerhaps we can still add this to a new response header, as a way to include `Timing-Allow-Origin` and `CORP` under the same umbrella.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1349122617/reactions",
@@ -1204,7 +1204,7 @@
     "created_at": "2023-03-07T06:52:46Z",
     "updated_at": "2023-03-07T16:01:51Z",
     "body": "I thought about this further. I think the main and perhaps only use case for this is images. That's because:\r\n- It's easier to apply CORS to fonts/scripts/style resources in the embedding document\r\n- CORS doesn't apply to iframes/objects anyway\r\n- All new features use CORS by default, no-cors is legacy\r\n\r\nSo the only place where \"CORSing all the things\" is not feasible is images - mainly because of CSS ergonomics and the fact that images are both widely used and a very old feature.\r\n\r\nSo instead of requiring developers to jump through hoops, I suggest we instead limit the scope (at least in the beginning) to images only.\r\n\r\nThe header could look like:\r\n\r\n`Access-Control: unsafe-public;image` (where `image` has to match the request's destination, but only supports images at first). This would also mitigate some of the other concerns:\r\n- `Access-Control-Allow-Headers` is irrelevant\r\n- We use the destination instead of the path, so applying it widely to the whole site is less of an issue\r\n- Fenced frames and everything to do with iframes is irrelevant\r\n\r\nWe can also still include the following mitigations:\r\n- Can't use `Vary: Cookie`\r\n- Can't use `Cache-Control: no-store`\r\n\r\n@arturjanc @camillelamy @yoavweiss @annevk ?\r\n\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1457636957/reactions",
@@ -1251,7 +1251,7 @@
     "created_at": "2023-03-07T07:19:08Z",
     "updated_at": "2023-03-07T07:19:08Z",
     "body": "Strawman proposal for how this would work: https://github.com/whatwg/fetch/pull/1617 ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1457673940/reactions",
@@ -1345,7 +1345,7 @@
     "created_at": "2023-03-10T17:08:03Z",
     "updated_at": "2023-03-10T17:08:03Z",
     "body": "> Sorry, I haven't looked at that in a while. Just so that I follow, this is a response header right?\r\n\r\nRight.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1464109476/reactions",
@@ -1439,7 +1439,7 @@
     "created_at": "2023-03-21T09:43:31Z",
     "updated_at": "2023-03-21T09:43:31Z",
     "body": "> If we're so close to \"just CORS\" I'd rather figure out if we can get there somehow. Rather than introducing response-driven CORS just for images. E.g., by forcing CORS fetches to happen for a document or style sheet or some such.\r\n\r\nThere is no viable \"just CORS\" proposal on the table ATM. If there was I'd be happy to discuss it... But I think a server-side solution that starts with images and perhaps expanded to video etc. is the most realistic.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1477532387/reactions",
@@ -1533,7 +1533,7 @@
     "created_at": "2023-03-22T12:42:50Z",
     "updated_at": "2023-03-22T12:42:50Z",
     "body": "> Well we have \"require-corp\". It wouldn't be out of the question to add a CORS-equivalent.\r\n\r\nThis assumes that all the resources in the page would have to use CORS, and needs special semantics for anonymous/use-credentials. \r\n\r\nI think to do this properly we would need something like this (bikeshedding), but I'm not sure if it will get adopted:\r\n```\r\n<script type=\"fetchrules\">\r\n  [{\r\n    \"origins\": [\"*.somecdn.com\"],\r\n    \"destinations\": [\"image\", \"video\"],\r\n    \"crossorigin\": \"anonymous\"\r\n  }]\r\n</script>\r\n```",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1479505789/reactions",
@@ -1580,7 +1580,7 @@
     "created_at": "2023-03-31T04:23:46Z",
     "updated_at": "2023-03-31T04:23:46Z",
     "body": "@annevk how about something equivalent to referrer policies?\r\n`<meta name=\"crossorigin\" content=\"anonymous;origin=https:/www.exampe.com\">`",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1491268080/reactions",
@@ -1674,7 +1674,7 @@
     "created_at": "2023-04-02T09:08:23Z",
     "updated_at": "2023-04-02T09:08:23Z",
     "body": "> I'd rather we avoid adding more mutable policies, especially for fetching.\r\n\r\nUnderstood. So I don't see how \"CORSing all the things\" would work. I'm afraid that all encompassing `requires-cors` would not get adopted, it needs to be more granular than that and not require embedders to add a new header.\r\n\r\nIMO it needs to be either a simple thing in the HTML, or something server-side at the embedded resource side (like proposed in https://github.com/whatwg/html/issues/8143#issuecomment-1457636957",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1493273532/reactions",
@@ -1721,7 +1721,7 @@
     "created_at": "2023-05-03T09:07:44Z",
     "updated_at": "2023-05-03T12:40:21Z",
     "body": "After an internal conversation with @arturjanc and @yoavweiss, I would like to push forward a proposal that looks something like https://github.com/whatwg/html/issues/8143#issuecomment-1457636957.\r\n\r\nStrawman header:\r\n`Cross-Origin-Protections: Treat-As-Same-Origin;destination=image` or `Access-Control: unsafe-public;destination=image`\r\n\r\nWhen a resource has this header, and the destination matches the request destination and a list of allowed destinations (currently only including 'image'), Fetch would treat the response as if it was fetched from the same-origin, for the purposes of CORP, CORS & TAO.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1532686742/reactions",
@@ -1815,7 +1815,7 @@
     "created_at": "2023-05-11T08:14:36Z",
     "updated_at": "2023-05-11T08:14:36Z",
     "body": "> Given that we recently introduced https://mimesniff.spec.whatwg.org/#minimize-a-supported-mime-type for Resource Timing to minimize passive information channels I'm even less convinced this is a good idea. At least forcing the requestor to set some kind of policy turns it into an active information channel.\r\n\r\nI appreciate the general concern around 3p origins passing each other information via a passive info channel. This should be a consideration when we introduce new channels, and we should still be careful when, for example, adding new attributes to resource timing. When introducing these channels, vendors can usually further restrict them for same-origin like WebKit does for server timing and `encodedBodySize`.\r\n\r\nIn this case though, we're not introducing new channels. If a 3pA to 3pB side channel existed for CORS-same-origin images, it would be exposed today with using `<img crossorigin=anonymous>`.\r\n\r\nCan you elaborate on what kind of passive channel this adds?\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/1543544198/reactions",
@@ -2191,7 +2191,7 @@
     "created_at": "2025-05-20T13:38:33Z",
     "updated_at": "2025-05-20T13:38:33Z",
     "body": "> What would be the best forum to move this forward (I'm happy to do the work)? Both features that would benefit from some explicit readability control are from the web performance working group (timing and compression dictionaries) but it doesn't feel like the right place to discuss CORS directly.\n\nMaybe raise this to discuss at a WHATNOT meeting?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2894449689/reactions",

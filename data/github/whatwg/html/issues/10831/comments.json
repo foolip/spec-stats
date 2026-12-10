@@ -264,7 +264,7 @@
     "created_at": "2025-01-28T15:03:24Z",
     "updated_at": "2025-01-28T15:03:24Z",
     "body": "Is there any conceivable use cases in which you *would* want to run both transitions? Shouldn't the UA *always* skip the cross-document view transition in this scenario?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2619260487/reactions",
@@ -452,7 +452,7 @@
     "created_at": "2025-09-05T08:50:22Z",
     "updated_at": "2025-09-05T08:50:22Z",
     "body": "Would be happy to move this forward, would love to hear what @jakearchibald thinks.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3257583966/reactions",
@@ -593,7 +593,7 @@
     "created_at": "2025-09-16T11:53:22Z",
     "updated_at": "2025-09-16T11:53:22Z",
     "body": "> > I agree with [@noamr](https://github.com/noamr) that it should always skip/avoid the transition.\n> \n> But that would force the author to maintain two different ways of thinking about this:\n> \n> * Same-Document: detect `hasUAVisualTransition` on `PopStateEvent` in order to skip own transition.\n> * Cross-Document with Navigation API interception: detect `hasUAVisualTransition` on `NavigatEvent` in order to skip.\n> * Cross-Document: it’s already skipped _(… unless you’ve opted in)_\n\nThey anyway have to have these separate code paths if they support both same-document and cross-document view transitions... e.g. if they have to check `navigation.activation.hasUAVisualTransition`.\n\n> \n> > Places where both are acceptable seems like the edge case, and in those cases we can add a declarative opt in … and in that case we'd need `hasUAVisualTransition` somewhere in JS, or as a CSS pseudo class.\n> \n> So we agree on adding `hasUAVisualTransition` to `NavigationActivation` either way, regardless of whether we decide to auto-skip the cross-doc VT or not.\n> \n> If we do skip by default, my fear is that authors won’t include a `hasUAVisualTransition` check for cross-doc navigations and get used to that. And when they later do opt-in after all, then they suddenly need to add the check after all … so why not make it so that they always need to have the check in place?\n\nDoesn't this puts future author concerns before existing user concerns?\nAlso if/when we allow a declarative opt-in/opt-out for this, we can also add the check in `NavigationActivation`.\n\nto be clear, I don't mind having the boolean getter in `NavigationActivation`, but I don't totally get what it gives you when the transition is likely cancelled anyway. ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3298194172/reactions",
@@ -734,7 +734,7 @@
     "created_at": "2025-10-21T20:40:46Z",
     "updated_at": "2025-10-21T20:40:46Z",
     "body": "> I’m not gonna die on this hill so I’m fine with auto-skipping the cross-doc VT in case there is UA transition happening :)\n> \n> So how do we move this one forward? I’m seeing:\n> \n> 1. Add `hasUAVisualTransition` to the HTML spec.\n\nWhat does that buy you on top of checking `pageRevealEvent.viewTransition` ?\n\n> 3. File issue at the CSSWG to auto-skip the Cross-Doc VT in case there was a UA transition\n\nThat's already in the spec:\nhttps://drafts.csswg.org/css-view-transitions-2/#navigation-can-trigger-a-cross-document-view-transition:~:text=the%20user%20agent%20may%20ignore%20the%20author%2Ddefined%20view%20transition\n\n> 4. File follow-up at the CSSWG to give authors a way to not skip the Cross-Doc VT after all (+ stretch goal: to override the default UA transition with their own transition)> \n> I can do 2 + 3 _(and already have a worked out a proposal for 3 in my head)_, but am not familiar with the process to getting 1 on the agenda here.\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/3429479765/reactions",

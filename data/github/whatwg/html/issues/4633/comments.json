@@ -311,7 +311,7 @@
     "created_at": "2020-11-18T11:20:07Z",
     "updated_at": "2020-11-18T12:36:50Z",
     "body": "Note that sometimes stacking contexts are used as a form of content security.\r\n\r\nFor example, in wikipedia, the body of an article can use any HTML/css, but because it explicitly has a `z-index` of `0`, it creates a stacking context, and if with pure CSS the internal content could override that context and appear in the top layer, a user-generated piece of content could occlude important navigation and banners. I am sure more places in the web that include user-generated content would incur that problem if stacking contexts were overridable from the inside.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/729614037/reactions",
@@ -405,7 +405,7 @@
     "created_at": "2020-11-18T13:39:38Z",
     "updated_at": "2020-11-18T13:40:31Z",
     "body": "I'm thinking a solution to this would have to include some JavaScript, something along the lines of `requestFullscreen`. (`Element.requestTopLayer()` or `Element.requestStackingParent(otherElement)`) ?. \r\n\r\nTrying to solve it in pure-CSS, considering the stacking context \"contract\" between the element's children and an element's surrounding may end up being over-complicated.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/729682922/reactions",
@@ -499,7 +499,7 @@
     "created_at": "2020-11-18T14:09:27Z",
     "updated_at": "2020-11-18T14:09:27Z",
     "body": "> Do you mean a request to the user, or to some other code controlled by the website?\r\n\r\nIt's a request to the page. It can be `set` rather than request, but I can imagine cases where it wouldn't be possible, e.g. in cases where a stacking context is created from something other than `z-index`, like opacity/overflow/transform.\r\n\r\nThough it could be neat if `setStackingParent` would also transfer the tree of everything that would normally create a stacking context:\r\n`opacity`, `transform`, `mix-blend-mode` etc.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/729701779/reactions",
@@ -593,7 +593,7 @@
     "created_at": "2020-11-25T15:44:03Z",
     "updated_at": "2020-11-25T15:44:03Z",
     "body": "> > Do you mean a request to the user, or to some other code controlled by the website?\r\n> \r\n> It's a request to the page. It can be `set` rather than request, but I can imagine cases where it wouldn't be possible, e.g. in cases where a stacking context is created from something other than `z-index`, like opacity/overflow/transform.\r\n> \r\n> Though it could be neat if `setStackingParent` would also transfer the tree of everything that would normally create a stacking context:\r\n> `opacity`, `transform`, `mix-blend-mode` etc.\r\n\r\nActually I think there could be a way to circumvent the content-security thing without an imperative API, \r\nby allowing the stacking context parent to limit the declarative API to elements that focused or hovered.\r\n\r\nThis would also make this capability less \"general purpose\" and more directed at the use case of fly-outs/popovers.\r\n\r\nI'm thinking of an idea like this:\r\n- Extend the existing `isolation` CSS property, with new values\r\n- `front` or (`popover` or `over` or `flyout`) would represent an element that can overflow/stack above its stacking context\r\n- To protect from 3rd party content breaking isolation, the isolating element (the element currently creating the stacking context) can define `isolation: isolate allow-focus allow-hover`, allowing elements to break out from their stacking context when they're focused or hovered.\r\n- If the restriction is not necessary, the stacking-context element can define `isolation: isolate allow-all` or something like that.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/733785375/reactions",
@@ -687,7 +687,7 @@
     "created_at": "2020-11-25T16:26:05Z",
     "updated_at": "2020-11-25T16:26:05Z",
     "body": "> Would that work with focus-within to allow interactive popovers?\r\n\r\nYes, `focus` means `focus-within`",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/733811137/reactions",

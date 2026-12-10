@@ -259,7 +259,7 @@
     "created_at": "2026-10-12T13:46:06Z",
     "updated_at": "2026-10-12T13:46:06Z",
     "body": "> I tried implementing this in Ladybird. This does fix the behaviour of test case in: #12574 for me from a hang to working!\r\n> \r\n> navigation being navigation, I ran or re-ran into other specification issues that I've omitted from this comment (like #12861). However, I did find two that do seem related to this PR. I believe both things are legitimate, especially the first one. Claude summary in section below:\r\n> \r\n> **1. Same-document traversals in documents with entries and events disabled are aborted (introduced in [062ad0b](https://github.com/whatwg/html/commit/062ad0b4b399ff41799ea26e577d4051f032be31))**\r\n> \r\n> The new early return in \"fire a traverse `navigate` event\" (if destinationNHE is null and isSameDocument is true, return false) runs before the inner `navigate` event firing algorithm's first step, which returns true when navigation has entries and events disabled. In those documents (initial `about:blank`, opaque origins, not fully active) the entry list is always empty, so destinationNHE is always null. Every same-document traversal there is then aborted. For example, `history.pushState(null, \"\", \"#a\"); history.back();` in a sandboxed iframe: the iframe's job gets an aborted continuation, and at the top level \"checking if unloading is canceled\" returns \"canceled-by-navigate\".\r\n> \r\n> Suggested fix: \"If navigation does not have entries and events disabled, destinationNHE is null, and isSameDocument is true:\".\r\n> \r\n> **2. Restoring the displayed entry isn't needed, and can roll the current entry back (introduced in [c5e7b35](https://github.com/whatwg/html/commit/c5e7b35f93f488c2bdecd19b235585f3038b2c0d))**\r\n> \r\n> Only a same-document push (`pushState()` or a fragment navigation) disposes a forward entry's NHE. It queues its finalize steps in the same task. Those steps jump the queue before the aborted continuation is dequeued, and they already set the current session history entry to the pushed entry, which is displayedEntry.\r\n> \r\n> The restore can also roll things back. Say `pushState(#a)` prunes the target, the job aborts with displayedEntry #a, and then `pushState(#b)` jumps the queue before the dequeue. The restore then resets the current entry to #a while the active entry is #b.\r\n> \r\n> Suggest dropping the step and the displayed entry field. Alternatively, only restore if the current entry is still the continuation's target entry.\r\n\r\nOK - this is all quite delicate but all of these abort scenarios are incorporated into the PR and WPT.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6125547747/reactions",
       "total_count": 1,
@@ -443,7 +443,7 @@
     "created_at": "2026-10-14T10:40:08Z",
     "updated_at": "2026-10-14T10:40:08Z",
     "body": "> @noamr - what about the following scenario?\r\n> \r\n> ```js\r\n> history.forward(); // to a cross origin entry, followed by an immediate \r\n> history.pushState(...);\r\n> ```\r\n> \r\n> It seems this PR does not fix that?\r\n\r\nCorrect. It's a separate issue.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6166485487/reactions",
       "total_count": 1,
@@ -489,7 +489,7 @@
     "created_at": "2026-10-14T10:41:23Z",
     "updated_at": "2026-10-14T11:42:30Z",
     "body": "> Follow up on the history.forward()/pushState for cross-document; By handling this in the `fire the traverse navigate event` algorithm, that means we fire `beforeunload` events for navigations that end up failing [here](https://whatpr.org/html/12846/efc54f7...c5e7b35/browsing-the-web.html#checking-if-unloading-is-canceled:~:text=Let%20%28%20unloadPromptShownForThisDocument%20%2C%20unloadPromptCanceledByThisDocument%20%29%20be%20the%20result%20of%20running%20the%20steps%20to%20fire%20beforeunload%20given%20traversable%20%27s%20active%20document%20and%20false%2E&text=Let%20navigateEventResult%20be%20the%20result%20of%20firing%20a%20traverse%20navigate%20event%20at%20navigation%20given%20targetEntry%20and%20userInvolvementForNavigateEvent%20%2E):\r\n\r\n> \r\n> 4.1.1 Let ( unloadPromptShownForThisDocument , unloadPromptCanceledByThisDocument ) be the result of running the steps to fire beforeunload given traversable 's[ active document ](https://whatpr.org/html/12846/efc54f7...c5e7b35/document-sequences.html#nav-document)and false. ... 4.4 Let navigateEventResult be the result of firing a traverse navigate event at navigation given targetEntry and userInvolvementForNavigateEvent .\r\n\r\nRight, so it's not handled here - this change is gated by a same-document check.\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6166505578/reactions",
       "total_count": 1,
@@ -535,7 +535,7 @@
     "created_at": "2026-10-14T11:42:57Z",
     "updated_at": "2026-10-14T11:42:57Z",
     "body": "> I know that we abort ongoing navigate events when firing the events, but I'm not super happy that we pile on different abort reasons for firing the event. especially since this has an effect even if there's no `onnavigate`/`onnavigatesucces`/`onnavigateeerror`.\r\n\r\nReworked a little to a helper algorithm - I think that's what you meant?",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6167531995/reactions",
       "total_count": 0,

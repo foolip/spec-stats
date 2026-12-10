@@ -405,7 +405,7 @@
     "created_at": "2024-04-05T08:17:00Z",
     "updated_at": "2024-04-05T08:17:00Z",
     "body": "Seems like looking at this from the point of view of images misses a lot of context. At any given time, those below-the-fold images can compete with other resources (e.g. deferred modules that import other modules), and it's not clear whether they should take precedence or wait. For example, the deferred module could be loading resources for the options menu - the browser doesn't have context whether that's the case, and what the user is going to do first, click the options menu or scroll down.\r\n\r\nIf we do something \"idle\" ish, where these images only load if there are no pending fetches, there could be situations where this is never the case (e.g. polling) and those images would remain lazy.\r\n\r\nSo unless we come up with some elaborate declarative structure for what loads after what, my sense is that setting the image's loading attribute from lazy to eager using JavaScript is perhaps not a bad solution, as it gives this power to the application rather than try to be too clever in the browser layer.\r\n\r\n\r\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/2039224890/reactions",
