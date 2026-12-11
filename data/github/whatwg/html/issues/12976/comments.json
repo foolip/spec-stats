@@ -76,7 +76,7 @@
     "created_at": "2026-09-27T18:51:12Z",
     "updated_at": "2026-09-27T18:51:12Z",
     "body": "Interesting! It's not actually a `<template for>` limitation, but rather a `<template>` limitation in general... \nSomewhat related to #3563 and to [this old mailing list discussion](https://lists.w3.org/Archives/Public/public-webapps/2012AprJun/1061.html).\n\nThere are a few ways to approach it:\nA. Do nothing\nB. `<template type=\"html|math|svg\">` or `namespace` or some such, which would change the namespace of its children while parsing. It's probably one of those solution that sound sensible but there is some ancient reason not to do. I'd like us to spell it out if such reason exists.\nC. Fix this specifically for `<template for>`, taking the namepace from the parent of the patching target. This seems straightforward to spec but I don't know if it has some hidden security/complexity implications.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/5858729326/reactions",
@@ -123,7 +123,7 @@
     "created_at": "2026-09-27T18:51:24Z",
     "updated_at": "2026-09-27T18:51:24Z",
     "body": "cc @whatwg/html-parser ",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/5858730750/reactions",
@@ -170,7 +170,7 @@
     "created_at": "2026-10-01T08:56:18Z",
     "updated_at": "2026-10-01T08:56:18Z",
     "body": "Notes from WHATNOT: we're going to pursue/research adding *all* of the options:\n- `<template>` inside `<svg>` or `<mathml>` inherits the ancestor namespace\n- A successful `<template for=...>` inherits the namespace from the target\n- `<template type=\"html|mathml|svg\">` allows doing this explicitly",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/5928105637/reactions",
@@ -217,7 +217,7 @@
     "created_at": "2026-11-15T18:38:06Z",
     "updated_at": "2026-11-15T18:38:59Z",
     "body": "This is now implemented in #13100!\n\n> Notes from WHATNOT: we're going to pursue/research adding _all_ of the options:\n> \n> * `<template>` inside `<svg>` or `<mathml>` inherits the ancestor namespace\n\nOne design question that I had to answer about the above is whether this inherited namespace is \"sticky\" - as in, what happens when a template is parsed in one context and then moved to another:\n\n```html\n<svg>\n  <!-- originalMarkup is parsed as SVG -->\n  <template id=\"myTemplate\">{originalMarkup}</template>\n</svg>\n<script>\n  // myTemplate will now have an HTML ancestor\n  document.body.append(myTemplate);\n  // Is newMarkup parsed as HTML or SVG?\n  myTemplate.setHTML(newMarkup);\n</script>\n```\n\nIn #13100, the template's inherited namespace is a parser-time piece of state - so the answer to the above question is \"html\".\nBut it's not necessarily obvious.\n\nIn general, the inherited namespace case is the one with the most gotchas and I wonder if it's needed at all.\n\n> * A successful `<template for=...>` inherits the namespace from the target\n> * `<template type=\"html|mathml|svg\">` allows doing this explicitly\n\nThis problem doesn't apply to the above because the template is not referable (a burn-once `<template for>`) or has an explicit namespace.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6899309794/reactions",
@@ -264,7 +264,7 @@
     "created_at": "2026-11-16T11:35:06Z",
     "updated_at": "2026-11-16T11:43:27Z",
     "body": "@annevk @rniwa @whatwg/html-parser  could use your input making a design decision on the above.\nI personally don't think inherited namespace on `<template>` is particularly useful and the other two ways to support templates in SVG/MathML are the important ones. But it's not an objection and the current PR handles inherited namespaces as well (with the mentioned complexity around stickiness). Also the inherited namespace thing can be added later if there is popular demand, the design doesn't prohibit that.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6915287340/reactions",
@@ -358,7 +358,7 @@
     "created_at": "2026-11-19T10:52:36Z",
     "updated_at": "2026-11-19T10:52:36Z",
     "body": "> I think if we store the inherited namespace (including \"`html`\") on the `template` element and force it when serializing (and remove any developer-set attribute of that name first) we are good.\n\nDoes it get reflected in getAttribute or contentNamespace getter?\n\nThis is not just about serializing, it's about how the template behaves post-parsing eg when it gets moved around and used as a fragment parser context.\n\n\n> \n> We also have to account for it with fragment parsing.\n> \n> Not inheriting would give a bad experience for SVG and MathML.\n\nIt just means templates are html by default unless given an explicit attribute. \n\n> \n> I'm not entirely convinced yet that `type` is the name we want here. I would prefer `contentnamespace`. And have the `contentNamespace` IDL attribute always return the qualified namespace (make it return the internal state, where we just use the actual namespace).\n\nThat's what I use in the PR, I agree.\n\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7006999022/reactions",
@@ -452,7 +452,7 @@
     "created_at": "2026-11-19T12:22:03Z",
     "updated_at": "2026-11-19T12:40:56Z",
     "body": "@zcorpan I don't mind most of it but serializing contentnamespace=html for ordinary templates in ordinary web pages is perhaps something that feels a bit verbose?\n\nI don't think adding an attribute in a serialization is too risky compat-wise",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7008963224/reactions",
@@ -546,7 +546,7 @@
     "created_at": "2026-11-19T13:44:11Z",
     "updated_at": "2026-11-19T14:37:03Z",
     "body": "> Here's the model I think we should go with, taking the feedback above into account:\n\nThis is all fine with me % comnent \n\n> * A `<template for>` without a valid `contentnamespace` that successfully patches inherits from the patch target instead.\n\nDoes this allow patching with SVG into HTML? Maybe `<template for>` should always take the patching target and ignore the attribute?\n\nPerhaps a better alternative is to error the patch if it has an explicit `contentnamespace` attribute that doesn't match the target.\n",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7010897935/reactions",
@@ -640,7 +640,7 @@
     "created_at": "2026-11-19T15:10:58Z",
     "updated_at": "2026-11-19T15:10:58Z",
     "body": "> I think I'd allow `contentnamespace`, but it'd have to match the patch target's namespace; otherwise patching fails and the template is inserted as a normal template. In certain cases the patch target's namespace is ambiguous, such as with `annotation-xml` and `mi`. In those cases having `contentnamespace` would always result in a non-match.\n\nYes, this fits with my thinking as well. Good point re the ambiguous names.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7013127045/reactions",
@@ -687,7 +687,7 @@
     "created_at": "2026-11-19T17:46:23Z",
     "updated_at": "2026-11-19T17:46:23Z",
     "body": "https://github.com/whatwg/html/pull/13100 now does all of this.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7017210521/reactions",
@@ -734,7 +734,7 @@
     "created_at": "2026-11-24T20:10:37Z",
     "updated_at": "2026-11-24T20:10:37Z",
     "body": "Added Agenda+ to discuss how to go about thihs given #11397. Specifically, it seems like the issues with supporting SVG/MathML in `<template for>` are quite orthogonal to the ones with ordinary attached templates. I wonder if we can fix `<template for>` by applying the patch target's namespace, disallow RCDATA-like targets like style/title, and then introduce the inherited/explicit template namespace later when we've completed #11397.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "pin": null,
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7143148178/reactions",

@@ -29,7 +29,7 @@
     "created_at": "2026-10-13T12:40:38Z",
     "updated_at": "2026-10-13T12:40:38Z",
     "body": "@emilio or @zcorpan, would you like to take an initial look?\r\nThis is ready including tests etc.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6145762465/reactions",
       "total_count": 0,
@@ -121,7 +121,7 @@
     "created_at": "2026-10-20T11:49:31Z",
     "updated_at": "2026-10-20T11:49:31Z",
     "body": "> AI review\r\n\r\nAddressed in the latest commits across HTML, DOM (whatwg/dom#1512), and WPT:\r\n1. **Iframe removal after child removal (`button.focus(); button.remove(); iframe.remove()`):** Good catch — *destroy a document and its descendants* queues a task in parallel, so it never runs before the mutation observer microtask.\r\n   - In DOM, *notify mutation observers* now re-checks a new exported hook, **focus reset relevance steps** (defaulting to `true`), before firing `focusreset`.\r\n   - HTML overrides **focus reset relevance steps** to return the result of the **has focus steps** given *document*, and drops the unreachable cleanup step from *destroy a document*.\r\n   - When the iframe is removed in the same task, only the parent document still has focus at the microtask checkpoint, so `focusreset` fires only on the parent (and at most one document per top-level traversable can fire in a given checkpoint, so cross-document firing order is no longer observable).\r\n2. **MutationObserver microtask timing in WPT (`focusreset-timing.html`, `focusreset-iframe.html`):** No change needed here — DOM's *queue a mutation record* returns early before *queue a mutation observer microtask* when *interestedObservers* is empty (since whatwg/dom@3071e5f), so DOM setup prior to `observer.observe(...)` does not queue a mutation observer microtask. Added `assert_true(document.hasFocus())` in `settle()` so missing system focus fails with a clear precondition message.\r\n3. **Note on *node-remove focus fixup* & system focus:** Keeping the *has focus steps* check is intentional (removals in background tabs/windows should not fire `focusreset`). Rewrote the note so it accurately reflects the *has focus steps* condition (including detached navigable containers and unfocused top-level traversables) and doesn't claim a `blur` event was already fired.\r\n4. **Naming (`focusreset` vs. navigation API focus reset):** Keeping `focusreset`; added a note pointing to *potentially reset the focus* explaining that navigation focus reset runs the focusing steps (firing `blur`/`focus` as appropriate) and therefore counts as an explicit focus move rather than firing `focusreset`.\r\n5. **Additional WPT coverage & spec cleanups:**\r\n   - Added tests for `<dialog>` (`show()`/`showModal()`/`close()`), popovers (`showPopover()`/`hidePopover()`), cross-origin iframes (with `allow=\"focus-without-user-activation\"`), and `document.open()`.\r\n   - Changed *documents* to a set in *focus update steps* (we kept the `Element` or `Document` check since focus chains can also contain focusable regions/shapes), updated the event-loop note to say \"can cause\", alphabetized `onfocusreset` in `GlobalEventHandlers`, removed the `focusreset` row from the HTML events index (since it is defined in DOM), and updated `rel=\"help\"` links.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6290171662/reactions",
       "total_count": 0,
@@ -213,7 +213,7 @@
     "created_at": "2026-10-22T06:22:45Z",
     "updated_at": "2026-10-22T06:22:45Z",
     "body": "> Why does this need to happen at the end of current micro-task? Can't we just do it during the update-the-rendering step?\n\nI originally prototyped it like that but the problem is that any js call in the update the rendering step can cause a focusreset by removing nodes. The only place to put it where that wouldn't cause an un-synced render is in the resize observer loop and that seems worse than aligning it with mutation observers and slotchange. \n\nIn general I think results of mutations like this one should be mutation observer aligned.\n\nBut we can consider the other model as well.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6334241655/reactions",
       "total_count": 0,
@@ -305,7 +305,7 @@
     "created_at": "2026-10-22T08:52:34Z",
     "updated_at": "2026-10-22T08:52:34Z",
     "body": "\r\n> We have a focus fixup step 17 in [update the rendering](https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering). Why don't we fire this event there then?\r\n\r\nStep 17 ([#focus-fixup-rule](https://html.spec.whatwg.org/multipage/interaction.html#focus-fixup-rule)) is for when the focused element stops being a focusable area due to a rendering/style change (e.g., becoming `display: none`). It runs after the style/layout/`ResizeObserver` loop because the UA only knows the element stopped being rendered/focusable after updating style and layout. During this time, `document.activeElement` remains \"dangling\" on an element that might be unfocusable. OTOH, and importantly - the focus fixup updates `document.activeElement` and fires `blur` *together*.\r\n\r\nWhen a focused element is removed from the DOM ([#node-remove-focus-fixup](https://html.spec.whatwg.org/multipage/infrastructure.html#node-remove-focus-fixup)), `document.activeElement` is **already reset synchronously during the DOM removal** (closer to an explicit `blur()`), not at step 17.\r\nIf we waited until step 17 to fire `focusreset`, we'd have quite a wait where `document.activeElement` and the fired events are out of sync.\r\n\r\nFiring `focusreset` in the `MutationObserver` microtask keeps it coupled to the synchronous `activeElement` reset, only deferring to the end of the microtask so compound DOM mutations (like moving a node or replacing a list) settle first.",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/6336757303/reactions",
       "total_count": 0,
@@ -351,7 +351,7 @@
     "created_at": "2026-12-01T11:28:08Z",
     "updated_at": "2026-12-01T11:28:08Z",
     "body": "Added Agenda+ to discuss the design (as described in the OP)",
-    "author_association": "CONTRIBUTOR",
+    "author_association": "COLLABORATOR",
     "reactions": {
       "url": "https://api.github.com/repos/whatwg/html/issues/comments/7309684228/reactions",
       "total_count": 0,

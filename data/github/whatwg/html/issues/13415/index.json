@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13415",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13415/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13415/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13415/events",
+  "html_url": "https://github.com/whatwg/html/issues/13415",
+  "id": 6925128415,
+  "node_id": "I_kwDOALaj488AAAABnMUS3w",
+  "number": 13415,
+  "title": "Add a WebDriver BiDi command to simulate 2D canvas context loss",
+  "user": {
+    "login": "alex-voodoo",
+    "id": 10245463,
+    "node_id": "MDQ6VXNlcjEwMjQ1NDYz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/10245463?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/alex-voodoo",
+    "html_url": "https://github.com/alex-voodoo",
+    "followers_url": "https://api.github.com/users/alex-voodoo/followers",
+    "following_url": "https://api.github.com/users/alex-voodoo/following{/other_user}",
+    "gists_url": "https://api.github.com/users/alex-voodoo/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/alex-voodoo/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/alex-voodoo/subscriptions",
+    "organizations_url": "https://api.github.com/users/alex-voodoo/orgs",
+    "repos_url": "https://api.github.com/users/alex-voodoo/repos",
+    "events_url": "https://api.github.com/users/alex-voodoo/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/alex-voodoo/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 255178143,
+      "node_id": "MDU6TGFiZWwyNTUxNzgxNDM=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/addition/proposal",
+      "name": "addition/proposal",
+      "color": "006b75",
+      "default": false,
+      "description": "New features or enhancements",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 257427609,
+      "node_id": "MDU6TGFiZWwyNTc0Mjc2MDk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/needs%20implementer%20interest",
+      "name": "needs implementer interest",
+      "color": "5319e7",
+      "default": false,
+      "description": "Moving the issue forward requires implementers to express interest",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-10T16:25:40Z",
+  "updated_at": "2026-12-10T16:30:13Z",
+  "closed_at": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What problem are you trying to solve?\n\n#6797 added `contextlost` and `contextrestored` to `CanvasRenderingContext2D` and `OffscreenCanvasRenderingContext2D`, but there is no interoperable way to make a context lose its backing storage on demand. The PR authors said at the time that they were \"not sure how to trigger context lost cross platforms\", and web-platform-tests/wpt#30039 (\"Add a way to trigger synthetic canvas context loss\") was filed when it landed. That issue is labeled `type:untestable` and has had no activity.\n\nAs a result, no WPT exercises `contextlost`, `contextrestored` or `isContextLost()`. Chromium tests them in its own web tests using the non-standard `internals.forceLoseCanvasContext(ctx)`, which runs the engine's normal context-lost path. Firefox also fires `contextlost` for 2D canvas, so a shared hook would let WPT compare implementations. It would also help settle the open points in #7130, such as when the events fire relative to page visibility.\n\n### What solutions exist today?\n\nNone that are interoperable or usable from WPT:\n- Chromium's web tests use the non-standard `internals.forceLoseCanvasContext(ctx)`, which is not available in WPT or to web developers.\n- WebGL has `WEBGL_lose_context`, but it applies only to WebGL contexts, not 2D canvas.\n- A real loss happens on driver crashes or when running out of memory (as the `isContextLost()` note says). Tests can't trigger either reliably.\n\n### How would you solve it?\n\nDefine a WebDriver BiDi module in HTML with a single command, tentatively `canvas.simulateContextLoss`, that makes the user agent treat the backing storage of a given 2D context as lost. The existing [context lost steps](https://html.spec.whatwg.org/#context-lost-steps) then run where they would for a real loss: at the next [update the rendering](https://html.spec.whatwg.org/#update-the-rendering), when the user agent \"detects that the backing storage [...] has been lost\". The command does not run the steps itself, so tests see the same timing as a real loss, including its interaction with page visibility. Those steps already set [context lost](https://html.spec.whatwg.org/#concept-canvas-context-lost) to true, [reset the rendering context to its default state](https://html.spec.whatwg.org/#reset-the-rendering-context-to-its-default-state), fire a cancelable `contextlost`, and, unless it was canceled, try to restore the context and fire `contextrestored`. The command adds no new behavior, and only provides a way to cause the loss that these steps respond to.\n\nHTML already has two Classic extension commands ([Consume User Activation](https://html.spec.whatwg.org/#user-activation-user-agent-automation) and [Set RPH Registration Mode](https://html.spec.whatwg.org/#rph-user-agent-automation)) and several hooks that call into BiDi, but no BiDi module. The new section would follow the shape used by [Permissions](https://w3c.github.io/permissions/#webdriver-bidi-module-permissions) and [Web Bluetooth](https://webbluetoothcg.github.io/web-bluetooth/#bluetooth-module): module description, CDDL for the command and its parameters, and remote end steps.\n\n### Why BiDi rather than a Classic extension command\n\nA Classic command can only point at a DOM element in the current browsing context. An `OffscreenCanvas` may live in a worker and may not have a canvas element at all. BiDi models worker globals as realms (`script.RealmType` includes `\"dedicated-worker\"`), and `script.RealmTarget` can address them.\n\n### Referencing the context\n\nThis is the part that needs input from BiDi editors. BiDi's [`script.RemoteReference`](https://w3c.github.io/webdriver-bidi/#type-script-RemoteReference) has two forms:\n\n- `script.SharedReference` (`sharedId`) can only refer to a node. [Deserialize shared reference](https://w3c.github.io/webdriver-bidi/#deserialize-shared-reference) returns `no such node` when the realm is not a `Window` global. `input.setFiles`, `browsingContext.locateNodes` and `browsingContext.captureScreenshot` all take this form, together with a `context`.\n- `script.RemoteObjectReference` (`handle`) can refer to any object in a realm's handle object map, including in worker realms. A client gets a handle from `script.evaluate` or `script.callFunction` with `resultOwnership: \"root\"`. As far as I can tell, no command outside the `script` module accepts a handle today.\n\nOptions:\n\n1. **Take a handle, with a `script.Target`.** For example `{ target: script.Target, context: script.RemoteObjectReference }`, resolved with [get a realm from a target](https://w3c.github.io/webdriver-bidi/#get-a-realm-from-a-target) and [deserialize remote object reference](https://w3c.github.io/webdriver-bidi/#deserialize-remote-object-reference). The broader `script.RemoteReference` is not used here, because its `sharedId` form can only resolve to a node, never to a context. The command fails with `invalid argument` if the result is not a `CanvasRenderingContext2D` or an `OffscreenCanvasRenderingContext2D`. This covers both interfaces and workers from the start, but it would be the first non-`script` command to take a handle. Web Bluetooth also notes that its CDDL uses `text` instead of `browsingContext.BrowsingContext` because \"other modules cannot be referenced\", and the same limitation may affect `script.Target`.\n2. **Take the `HTMLCanvasElement` for now.** For example `{ context: browsingContext.BrowsingContext, element: script.SharedReference }`, following `input.setFiles`, and fail unless the element's context mode is `2d`. This uses only established patterns but does not cover `OffscreenCanvas`. A handle-based form, or an `OffscreenCanvas` reference, would be added later.\n\nI lean towards option 1 if BiDi is fine with handles being used this way, and towards option 2 as a first step otherwise.\n\n## Open questions\n\n- **Timing and workers.** Because the command only marks the backing storage as lost, it inherits whatever the spec says about when a real loss is noticed. That is still under discussion in #7130, and the command would make the outcome testable. The context lost steps are written inline in update the rendering, under \"for each doc of docs\", so they only cover contexts reachable from a document. A dedicated worker's event loop has its own rendering step (\"Update the rendering of that dedicated worker\"), but it does not run the context lost steps, so the spec does not yet say when an `OffscreenCanvas` in a worker notices a loss. Should the steps be factored out into a standalone algorithm and also called from the worker's rendering step?\n- **Completion and hidden documents.** Since the command only marks the backing storage as lost, it would return success before `contextlost` fires, and tests would wait for the event. If the document is hidden or has no rendering opportunity, update the rendering may not run, and the event may not fire until the page is shown again, so a test could just time out. Is that acceptable, or should the command fail (or say so) when the context's document is not being rendered? The answer depends on the visibility discussion in #7130.\n- **Restoration.** The proposal follows the existing steps: restore unless `contextlost` was canceled. Should there also be an option to keep the context lost (to test the \"restore failed\" path), and a matching way to restore a context that stays lost after its `contextlost` event was canceled?\n- **Errors.** Is `invalid argument` enough for \"not a 2D context\" and \"context already lost\", or are new error codes wanted?\n- **Module name.** `canvas` seems clear. Would a broader name be better if WebGL or WebGPU later want something similar?\n\n## Web-exposed alternative\n\nWebGL has `WEBGL_lose_context`, and a similar method on the 2D context could have been added instead. An automation-only command seems better: it adds no API to the web, and developers can still test their recovery code through Puppeteer, Playwright or any WebDriver BiDi client.\n\n## Follow-ups (not part of this issue)\n\nIf implementers agree, a `test_driver` wrapper in testdriver.js and a WPT RFC would follow, and wpt#30039 could then be closed.\n\n## Implementer interest\n\nWould implementers support this? Mozilla especially, since Firefox already fires `contextlost` for 2D canvas, and Chromium and WebKit too.\n\n## Links\n\n- #6797 - added `contextlost` / `contextrestored` to 2D canvas\n- #7130 - contextlost follow-up (open)\n- #4809 - original design discussion\n- web-platform-tests/wpt#30039 - Add a way to trigger synthetic canvas context loss\n\n### Anything else?\n\n_No response_",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13415/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13415/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

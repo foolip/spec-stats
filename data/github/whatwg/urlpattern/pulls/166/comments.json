@@ -68,6 +68,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -139,6 +140,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -210,6 +212,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -282,6 +285,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -354,6 +358,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -425,6 +430,7 @@
     "position": 17,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -496,6 +502,7 @@
     "position": 34,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -568,6 +575,7 @@
     "position": 17,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -640,6 +648,7 @@
     "position": 34,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -712,6 +721,7 @@
     "position": 17,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -784,6 +794,79 @@
     "position": 34,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/urlpattern/pulls/comments/4872606983",
+    "pull_request_review_id": 6280182332,
+    "id": 4872606983,
+    "node_id": "PRRC_kwDODDHQ588AAAABIm4VBw",
+    "diff_hunk": "@@ -810,6 +810,68 @@ To <dfn>compute protocol matches a special scheme flag</dfn> given a [=construct\n   1. If the result of running [=protocol component matches a special scheme=] given |protocol component| is true, then set |parser|'s [=constructor string parser/protocol matches a special scheme flag=] to true.\n </div>\n \n+<h2 id=urlpatternlist-class>The {{URLPatternList}} class </h2>\n+\n+<xmp class=\"idl\">\n+[Exposed=(Window,Worker)]\n+interface URLPatternList {\n+  constructor(sequence<URLPattern> patterns);",
+    "path": "spec.bs",
+    "commit_id": "14086eeaa66fe43cde36595a08ef1fecf2f1d5f0",
+    "original_commit_id": "14086eeaa66fe43cde36595a08ef1fecf2f1d5f0",
+    "user": {
+      "login": "regseb",
+      "id": 1262990,
+      "node_id": "MDQ6VXNlcjEyNjI5OTA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1262990?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/regseb",
+      "html_url": "https://github.com/regseb",
+      "followers_url": "https://api.github.com/users/regseb/followers",
+      "following_url": "https://api.github.com/users/regseb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/regseb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/regseb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/regseb/subscriptions",
+      "organizations_url": "https://api.github.com/users/regseb/orgs",
+      "repos_url": "https://api.github.com/users/regseb/repos",
+      "events_url": "https://api.github.com/users/regseb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/regseb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "The constructor could accept the same types as the [`URLPattern`](https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/URLPattern) constructor:\n\n- _An object that has separate properties for defining the patterns used to match each part of a URL._\n- _A string representing URL patterns to match._\n\n```typescript\n  constructor(sequence<URLPattern> patterns);\n  constructor(sequence<URLPatternInput> inputs, USVString baseURL, optional URLPatternOptions options = {});\n  constructor(sequence<URLPatternInput> inputs, optional URLPatternOptions options = {});\n```\n\nThe creation would be less cumbersome.\n\n```javascript\nconst list = new URLPatternList([\n  new URLPattern(\"https://example.com/\"),\n  new URLPattern(\"https://example.com/about\"),\n  new URLPattern(\"https://example.com/blog/:slug\"),\n  new URLPattern(\"https://example.com/blog/:slug/comments\"),\n]);\n\n// Versus\n\nconst list = new URLPatternList(\n  [\n    \"/\",\n    \"/about\",\n    \"/blog/:slug\",\n    \"/blog/:slug/comments\",\n  ],\n  \"https://example.com\",\n);",
+    "created_at": "2026-12-10T12:54:53Z",
+    "updated_at": "2026-12-10T12:54:53Z",
+    "html_url": "https://github.com/whatwg/urlpattern/pull/166#discussion_r4872606983",
+    "pull_request_url": "https://api.github.com/repos/whatwg/urlpattern/pulls/166",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/urlpattern/pulls/comments/4872606983"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/urlpattern/pull/166#discussion_r4872606983"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/urlpattern/pulls/166"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/urlpattern/pulls/comments/4872606983/reactions",
+      "total_count": 2,
+      "+1": 2,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 818,
+    "original_line": 818,
+    "side": "RIGHT",
+    "author_association": "NONE",
+    "original_position": 9,
+    "position": 9,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   }
 ]

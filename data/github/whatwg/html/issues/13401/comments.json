@@ -186,5 +186,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7604509154",
+    "html_url": "https://github.com/whatwg/html/issues/13401#issuecomment-7604509154",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13401",
+    "id": 7604509154,
+    "node_id": "IC_kwDOALaj488AAAABxUOZ4g",
+    "user": {
+      "login": "robglidden",
+      "id": 2780622,
+      "node_id": "MDQ6VXNlcjI3ODA2MjI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2780622?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/robglidden",
+      "html_url": "https://github.com/robglidden",
+      "followers_url": "https://api.github.com/users/robglidden/followers",
+      "following_url": "https://api.github.com/users/robglidden/following{/other_user}",
+      "gists_url": "https://api.github.com/users/robglidden/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/robglidden/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/robglidden/subscriptions",
+      "organizations_url": "https://api.github.com/users/robglidden/orgs",
+      "repos_url": "https://api.github.com/users/robglidden/repos",
+      "events_url": "https://api.github.com/users/robglidden/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/robglidden/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-10T23:52:26Z",
+    "updated_at": "2026-12-11T01:36:01Z",
+    "body": "A few points for design discussion:\n\n**1. Design every place up front**\n\nCross-Origin Storage (#12770, #12771, w3c/csswg-drafts#14056, whatwg/fetch#1954) and [CSS Linked Parameters](https://drafts.csswg.org/css-link-params/) are recent examples of adding one piece of syntax to references in every place at once (JS, HTML, CSS, Fetch).\n\nCOS also prompted the CSSWG's [September resolution](https://github.com/w3c/csswg-drafts/issues/14056#issuecomment-5605312744) that unknown `url()` modifiers invalidate the declaration. That's what makes `url(\"x.css\" module)` fail safely in browsers without `module`.\n\nModule syntax could do the same: one model, worked out for each place, with each place's fallback decided before anything ships.\n\n**2. An `export()` fragment directive**\n\nJS can import a named export (`import { buttons } from \"sheets.css\" with {type: \"css\"}`, assuming `@sheet`). HTML, CSS and import maps can't. An `export()` directive would let them, and it could combine with `inline()`:\n\n- `sheets.css#:~:export(buttons)`\n- `#:~:inline(#my-css-resets)&export(buttons)`\n\nFor example, the stalled `@sheet` `sheets.css#foo` syntax was [walked back at the 2025-01 F2F](https://github.com/w3c/csswg-drafts/issues/11509#issuecomment-2622330858), and nothing was resolved in its place.\n\n**3. Modules inside shadow roots**\n\nThe TAG [suggested](https://github.com/w3ctag/design-reviews/issues/1000#issuecomment-3162121691) `:~:` for naming styles across shadow roots. As a module source, that can be a longer `inline()` path:\n\n- `#:~:inline(#a, #b)`: element `b` in `a`'s open shadow root.\n\n**4. A new JS import attribute key**\n\nCOS proposes a new key (`crossOriginStorage: \"*\"`). A similar key could opt JS in to directive processing:\n\n```javascript\nimport buttons from \"#:~:inline(#my-css-resets)\" with {\n  type: \"css\",\n  fragmentDirectives: \"process\",\n};\n```\n(This could complement the new HTML import= processing step mentioned [here](https://github.com/whatwg/html/issues/13401#issuecomment-7548848221)).\n\nWithout the key, that string keeps today's meaning: the whole file. With the key, older browsers fail before fetching instead of loading the wrong thing.",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7604509154/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
