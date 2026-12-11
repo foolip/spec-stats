@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13421",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13421/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13421/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13421/events",
+  "html_url": "https://github.com/whatwg/html/issues/13421",
+  "id": 6943235543,
+  "node_id": "I_kwDOALaj488AAAABndld1w",
+  "number": 13421,
+  "title": "Aborting a parser runs end-of-parsing steps for open elements, which browsers don't do",
+  "user": {
+    "login": "zcorpan",
+    "id": 244772,
+    "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zcorpan",
+    "html_url": "https://github.com/zcorpan",
+    "followers_url": "https://api.github.com/users/zcorpan/followers",
+    "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+    "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+    "repos_url": "https://api.github.com/users/zcorpan/repos",
+    "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 377109529,
+      "node_id": "MDU6TGFiZWwzNzcxMDk1Mjk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20parser",
+      "name": "topic: parser",
+      "color": "009800",
+      "default": false,
+      "description": "The HTML parser and serializer, including fragment parsing and character references",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 966162518,
+      "node_id": "MDU6TGFiZWw5NjYxNjI1MTg=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20dynamic%20markup%20insertion",
+      "name": "topic: dynamic markup insertion",
+      "color": "009800",
+      "default": false,
+      "description": "document.open() and write(), innerHTML, insertAdjacentHTML() and the other HTML parsing APIs",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-11T11:14:34Z",
+  "updated_at": "2026-12-11T11:14:34Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "I used AI to investigate this as a follow-up from working on the spec-ai skill, and haven't reviewed the findings myself yet.\n\nhttps://html.spec.whatwg.org/#abort-a-parser says:\n\n> Repeatedly pop the current node off the stack of open elements until it is empty.\n\nPopping runs [finish parsing the children](https://html.spec.whatwg.org/#finish-parsing-the-children), so every open element runs its children parsed steps: `textarea` resets, `style` updates its style block, `option` updates `selectedcontent`, and `audio`/`video` honor text track preferences.\n\nSince #13309, `document.open()` aborts any active parser just before replace all, while the open elements are still connected:\n\n```js\ndoc.open();\ndoc.write(\"<textarea>abc\");\nconst ta = doc.querySelector(\"textarea\");\nta.value = \"user\";\ndoc.open();\nta.value; // spec: \"abc\"; Firefox Nightly, Chrome Canary, Safari TP: \"user\"\n```\n\n([test](https://github.com/web-platform-tests/wpt/blob/c96b3ed61022074610a2420ff9283e9ed70843e4/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-open-elements.window.js#L1-L14))\n\nThe same happens when the open `textarea` comes from an active network parser ([test](https://github.com/web-platform-tests/wpt/blob/c96b3ed61022074610a2420ff9283e9ed70843e4/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-open-elements.window.js#L16-L30)). In Chrome Canary and Safari TP, an open `option` doesn't update `selectedcontent` ([test](https://github.com/web-platform-tests/wpt/blob/c96b3ed61022074610a2420ff9283e9ed70843e4/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-open-elements.window.js#L32-L45)). In Chrome Canary, a `default` `track` in an open `video` stays `\"disabled\"` ([test](https://github.com/web-platform-tests/wpt/blob/c96b3ed61022074610a2420ff9283e9ed70843e4/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-open-elements.window.js#L47-L58)).\n\n`window.stop()` reaches the same steps through abort a document, and there the elements stay in the document. In Firefox Nightly, Chrome Canary and Safari TP, an open `textarea` keeps `\"user\"` ([test](https://github.com/web-platform-tests/wpt/blob/c96b3ed61022074610a2420ff9283e9ed70843e4/html/browsers/browsing-the-web/navigating-across-documents/abort-document-window-stop-open-elements.window.js#L1-L13)), and an open `<style>p { color: red }` gets no `sheet` ([test](https://github.com/web-platform-tests/wpt/blob/c96b3ed61022074610a2420ff9283e9ed70843e4/html/browsers/browsing-the-web/navigating-across-documents/abort-document-window-stop-open-elements.window.js#L15-L26)).\n\nChromium's [`Document::ImplicitOpen`](https://source.chromium.org/chromium/chromium/src/+/e9857bbf5d594b9e12a0fe739bcfabfccd576b69:third_party/blink/renderer/core/dom/document.cc;l=4202) and WebKit's [`Document::implicitOpen`](https://github.com/WebKit/WebKit/blob/42332bca2d1dafffc9d5f6259645b6f9188e8c48/Source/WebCore/dom/Document.cpp#L4272-L4278) remove the children, then detach the parser. Detaching doesn't touch the stack of open elements ([Chromium](https://source.chromium.org/chromium/chromium/src/+/e9857bbf5d594b9e12a0fe739bcfabfccd576b69:third_party/blink/renderer/core/html/parser/html_document_parser.cc;l=509), [WebKit](https://github.com/WebKit/WebKit/blob/42332bca2d1dafffc9d5f6259645b6f9188e8c48/Source/WebCore/html/parser/HTMLDocumentParser.cpp#L111-L123)). Gecko's [`Document::Open`](https://github.com/mozilla-firefox/firefox/blob/931381b1133c7a436c9a9c63fb8d6fd100f65b51/dom/base/Document.cpp#L10921-L10927) [terminates](https://github.com/mozilla-firefox/firefox/blob/931381b1133c7a436c9a9c63fb8d6fd100f65b51/parser/html/nsHtml5Parser.cpp#L491-L514) the parser. As far as I can tell, that ends the parse without popping the tree builder's stack, and it [drops queued tree ops](https://github.com/mozilla-firefox/firefox/blob/931381b1133c7a436c9a9c63fb8d6fd100f65b51/parser/html/nsHtml5TreeOpExecutor.cpp#L251-L255).\n\nOptions:\n\n- Keep the spec as it is. Every engine would need to change.\n- Have abort a parser remove the open elements from the stack of open elements without finishing their children, matching engines. A `style` left open by `window.stop()` would then never apply, as in browsers today. #13294 would then decide whether those elements get a parse-end signal.\n\nI think the second is better. Abort has popped since 9ea04c7a703a67958c10948583019609d9ce20a7 (2010, for `object`), and no engine seems to run these steps on abort.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13421/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13421/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

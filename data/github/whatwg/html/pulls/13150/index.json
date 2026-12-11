@@ -10,7 +10,7 @@
   "review_comments_url": "https://api.github.com/repos/whatwg/html/pulls/13150/comments",
   "review_comment_url": "https://api.github.com/repos/whatwg/html/pulls/comments{/number}",
   "comments_url": "https://api.github.com/repos/whatwg/html/issues/13150/comments",
-  "statuses_url": "https://api.github.com/repos/whatwg/html/statuses/a47372e45c6f06f888a0534b66e3d594cf258ce2",
+  "statuses_url": "https://api.github.com/repos/whatwg/html/statuses/a36e511a4b10416ffee4634f62d75dfab4f39527",
   "number": 13150,
   "state": "open",
   "locked": false,
@@ -36,7 +36,7 @@
     "user_view_type": "public",
     "site_admin": false
   },
-  "body": "0a97a81d made \"allowed by sandboxing to navigate\" return true for any non top level ancestor, letting a frame in a sandboxed iframe navigate its parent.\n\nRestore the pre rewrite behavior that engines already implement of checking the sandboxed navigation browsing context flag for them.\n\nTests: https://github.com/web-platform-tests/wpt/blob/master/html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_ancestor-1.html\n\n---\n\nsince 0a97a81d is such a big commit, where this appears to have regressed is: https://github.com/whatwg/html/commit/ea3ef32b9fd3132f6c53ad7e4d6c56875723fcb0#diff-41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947dR80678\n\nWhere:\n\n```\n     <li><p>If <var>target</var> is not a <span>top-level traversable</span>, then return\n     true.</p></li>\n```\n\nWas added. Old algorithm was:\n\n> A browsing context A is allowed to navigate a second browsing context B if the following algorithm returns true:\n>\n> 1. If A is not the same browsing context as B, and A is not one of the ancestor browsing contexts of B, and B is not a top-level browsing context, and A's active document's active sandboxing flag set has its sandboxed navigation browsing context flag set, then return false.\n> 2. Otherwise, if B is a top-level browsing context, and is one of the ancestor browsing contexts of A, then:\n>    1. If A's active window has transient activation and A's active document's active sandboxing flag set has its sandboxed top-level navigation with user activation browsing context flag set, then return false.\n>    2. Otherwise, if A's active window does not have transient activation and A's active document's active sandboxing flag set has its sandboxed top-level navigation without user activation browsing context flag set, then return false.\n> 3. Otherwise, if B is a top-level browsing context, and is neither A nor one of the ancestor browsing contexts of A, and A's Document's active sandboxing flag set has its sandboxed navigation browsing context flag set, and A is not the one permitted sandboxed navigator of B, then return false.\n> 4. Return true.\n\nWhich this follows\n\n---\n\n<!--\nThank you for contributing to the HTML Standard! Please describe the change you are making and complete the checklist below if your change is not editorial.\n\nWhen you submit this PR, and each time you edit this comment (including checking a checkbox through the UI!), PR Preview will run and update it. As such make any edits in one go and only after PR Preview has run.\n\nIf you think your PR is ready to land, please double-check that the build is passing and the checklist is complete before pinging.\n-->\n\n- [x] At least two implementers are interested (and none opposed):\n   * All browsers pass the below WPT\n- [x] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * https://github.com/web-platform-tests/wpt/blob/master/html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_ancestor-1.html\n- [x] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: N/A\n   * Gecko: N/A\n   * WebKit: N/A\n   * Deno (only for timers, structured clone, base64 utils, channel messaging, module resolution, web workers, and web storage): N/A\n   * Node.js (only for timers, structured clone, base64 utils, channel messaging, and module resolution): N/A\n- [x] Corresponding [HTML AAM](https://w3c.github.io/html-aam/) & [ARIA in HTML](https://w3c.github.io/html-aria/) issues & PRs: N/A\n- [x] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: N/A\n- [x] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use. <!-- If you created this PR from a single commit, Github copied its message. Otherwise, you need to add a commit message yourself. -->\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/html/13150/browsing-the-web.html\" title=\"Last updated on Oct 27, 2026, 7:24 AM UTC (a47372e)\">/browsing-the-web.html</a>  ( <a href=\"https://whatpr.org/html/13150/9396777...a47372e/browsing-the-web.html\" title=\"Last updated on Oct 27, 2026, 7:24 AM UTC (a47372e)\">diff</a> )",
+  "body": "The navigation and session history rewrite (https://github.com/whatwg/html/commit/0a97a81da77bc4cb0ab5b16420605ca001ff5b17) made \"allowed by sandboxing to navigate\" return true for any non-top-level ancestor, which let a sandboxed frame navigate, or traverse the history of, such an ancestor. Restore the earlier behavior, which engines implement, of subjecting those ancestors to the sandboxed navigation browsing context flag.\n\n---\n\nsince 0a97a81d is such a big commit, where this appears to have regressed is: https://github.com/whatwg/html/commit/ea3ef32b9fd3132f6c53ad7e4d6c56875723fcb0#diff-41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947dR80678\n\nWhere:\n\n```\n     <li><p>If <var>target</var> is not a <span>top-level traversable</span>, then return\n     true.</p></li>\n```\n\nWas added. Old algorithm was:\n\n> A browsing context A is allowed to navigate a second browsing context B if the following algorithm returns true:\n>\n> 1. If A is not the same browsing context as B, and A is not one of the ancestor browsing contexts of B, and B is not a top-level browsing context, and A's active document's active sandboxing flag set has its sandboxed navigation browsing context flag set, then return false.\n> 2. Otherwise, if B is a top-level browsing context, and is one of the ancestor browsing contexts of A, then:\n>    1. If A's active window has transient activation and A's active document's active sandboxing flag set has its sandboxed top-level navigation with user activation browsing context flag set, then return false.\n>    2. Otherwise, if A's active window does not have transient activation and A's active document's active sandboxing flag set has its sandboxed top-level navigation without user activation browsing context flag set, then return false.\n> 3. Otherwise, if B is a top-level browsing context, and is neither A nor one of the ancestor browsing contexts of A, and A's Document's active sandboxing flag set has its sandboxed navigation browsing context flag set, and A is not the one permitted sandboxed navigator of B, then return false.\n> 4. Return true.\n\nWhich this follows\n\n---\n\n<!--\nThank you for contributing to the HTML Standard! Please describe the change you are making and complete the checklist below if your change is not editorial.\n\nWhen you submit this PR, and each time you edit this comment (including checking a checkbox through the UI!), PR Preview will run and update it. As such make any edits in one go and only after PR Preview has run.\n\nIf you think your PR is ready to land, please double-check that the build is passing and the checklist is complete before pinging.\n-->\n\n- [x] At least two implementers are interested (and none opposed):\n   * All browsers pass the below WPT\n- [x] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * https://github.com/web-platform-tests/wpt/blob/master/html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_ancestor-1.html\n   * https://github.com/web-platform-tests/wpt/pull/66514\n- [x] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: N/A\n   * Gecko: https://bugzilla.mozilla.org/show_bug.cgi?id=2104548\n   * WebKit: https://bugs.webkit.org/show_bug.cgi?id=335639\n   * Deno (only for timers, structured clone, base64 utils, channel messaging, module resolution, web workers, and web storage): N/A\n   * Node.js (only for timers, structured clone, base64 utils, channel messaging, and module resolution): N/A\n- [x] Corresponding [HTML AAM](https://w3c.github.io/html-aam/) & [ARIA in HTML](https://w3c.github.io/html-aria/) issues & PRs: N/A\n- [x] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: N/A\n- [x] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use. <!-- If you created this PR from a single commit, Github copied its message. Otherwise, you need to add a commit message yourself. -->\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/html/13150/browsing-the-web.html\" title=\"Last updated on Dec 11, 2026, 5:21 PM UTC (a36e511)\">/browsing-the-web.html</a>  ( <a href=\"https://whatpr.org/html/13150/9396777...a36e511/browsing-the-web.html\" title=\"Last updated on Dec 11, 2026, 5:21 PM UTC (a36e511)\">diff</a> )",
   "labels": [
     {
       "id": 370052564,
@@ -53,7 +53,7 @@
   "milestone": null,
   "active_lock_reason": null,
   "created_at": "2026-10-27T00:22:42Z",
-  "updated_at": "2026-12-10T06:53:35Z",
+  "updated_at": "2026-12-11T17:21:35Z",
   "closed_at": null,
   "merged_at": null,
   "assignees": [],
@@ -105,7 +105,7 @@
       "watchers": 0,
       "open_issues_count": 0,
       "open_issues": 0,
-      "size": 1165098,
+      "size": 1165137,
       "default_branch": "main",
       "has_issues": false,
       "has_projects": true,
@@ -113,7 +113,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-05T12:04:46Z",
+      "pushed_at": "2026-12-11T17:07:45Z",
       "created_at": "2024-12-03T05:33:48Z",
       "updated_at": "2026-09-24T20:30:56Z",
       "allow_forking": true,
@@ -170,7 +170,7 @@
       "hooks_url": "https://api.github.com/repos/shannonbooth/html/hooks",
       "svn_url": "https://github.com/shannonbooth/html"
     },
-    "sha": "a47372e45c6f06f888a0534b66e3d594cf258ce2",
+    "sha": "a36e511a4b10416ffee4634f62d75dfab4f39527",
     "user": {
       "login": "shannonbooth",
       "id": 35911232,
@@ -241,14 +241,14 @@
         "whatwg",
         "workers"
       ],
-      "forks_count": 3243,
-      "forks": 3243,
-      "stargazers_count": 9477,
-      "watchers_count": 9477,
-      "watchers": 9477,
-      "open_issues_count": 2791,
-      "open_issues": 2791,
-      "size": 1350039,
+      "forks_count": 3245,
+      "forks": 3245,
+      "stargazers_count": 9479,
+      "watchers_count": 9479,
+      "watchers": 9479,
+      "open_issues_count": 2798,
+      "open_issues": 2798,
+      "size": 1350076,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -256,9 +256,9 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-10T08:53:16Z",
+      "pushed_at": "2026-12-11T17:22:24Z",
       "created_at": "2013-08-08T06:26:07Z",
-      "updated_at": "2026-12-10T03:27:26Z",
+      "updated_at": "2026-12-11T15:38:58Z",
       "allow_forking": true,
       "web_commit_signoff_required": false,
       "pull_request_creation_policy": "all",
@@ -313,7 +313,7 @@
       "hooks_url": "https://api.github.com/repos/whatwg/html/hooks",
       "svn_url": "https://github.com/whatwg/html"
     },
-    "sha": "939677714df7379fee3667040113b41c91c851e7",
+    "sha": "a42b611b67682d4b065eacd5755472a5ba5b4668",
     "user": {
       "login": "whatwg",
       "id": 2226336,
@@ -344,7 +344,7 @@
       "href": "https://api.github.com/repos/whatwg/html/pulls/13150/commits"
     },
     "statuses": {
-      "href": "https://api.github.com/repos/whatwg/html/statuses/a47372e45c6f06f888a0534b66e3d594cf258ce2"
+      "href": "https://api.github.com/repos/whatwg/html/statuses/a36e511a4b10416ffee4634f62d75dfab4f39527"
     },
     "html": {
       "href": "https://github.com/whatwg/html/pull/13150"
@@ -370,11 +370,11 @@
   "rebaseable": true,
   "mergeable_state": "blocked",
   "merged_by": null,
-  "comments": 0,
+  "comments": 1,
   "review_comments": 0,
   "maintainer_can_modify": true,
   "commits": 1,
-  "additions": 2,
-  "deletions": 4,
+  "additions": 5,
+  "deletions": 18,
   "changed_files": 1
 }

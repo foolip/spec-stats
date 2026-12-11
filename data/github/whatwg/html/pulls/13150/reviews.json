@@ -1,0 +1,44 @@
+[
+  {
+    "id": 6302543672,
+    "node_id": "PRR_kwDOALaj488AAAABd6kvOA",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?u=5d39bb7a31325e2905672ce29876c4c00e2a152e&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "<details>\n<summary>AI feedback</summary>\n\nReviewed at a47372e. Lint passes. The restored behavior matches step 1 of the pre-rewrite \"allowed to navigate\" and the definition of the sandboxed navigation browsing context flag. Chromium (`LocalFrame::CanNavigate`), Gecko (`BrowsingContext::IsSandboxedFrom`), and WebKit (`Document::canNavigateInternal`) all block a sandboxed frame from navigating a non-top-level ancestor.\n\n**Before merging**\n\n- This also changes history traversal. Through `initiatorToCheck` in [*apply the history step*](https://github.com/shannonbooth/html/blob/a47372e45c6f06f888a0534b66e3d594cf258ce2/source#L111934), a sandboxed frame whose `history.back()` would traverse a non-top-level ancestor now gets \"`initiator-disallowed`\". That matches the pre-rewrite text, and Chromium (`DoesSandboxNavigationStayWithinSubtree`) and Gecko (`CanonicalBrowsingContext::HistoryGo`) block it. WebKit doesn't check sandboxing for traversal at all: it fails the existing `iframe_sandbox_navigate_history_go_back.html` and skips `iframe_sandbox_navigate_history_go_forward.html`. No WPT covers the non-top-level case. Could you add one? For example: top > A > sandboxed B, A calls `history.pushState()`, B calls `history.back()`, and A gets no `popstate`. A WebKit bug for sandboxed traversal also needs to be filed and listed in the checklist.\n\n**Suggestions**\n\n- Consider collapsing [the \"If target is a top-level traversable\" step](https://github.com/shannonbooth/html/blob/a47372e45c6f06f888a0534b66e3d594cf258ce2/source#L109977-L109990). Its last two substeps duplicate the algorithm's final two steps, so it can become \"If target is a top-level traversable and source is the one permitted sandboxed navigator of target, then return true.\" This predates the PR, but the new step right above it now reads the same way.\n\n**Nits**\n\n- Commit message: \"non top level\" should be \"non-top-level\" and \"pre rewrite\" should be \"pre-rewrite\". \"For them\" is unclear, and the regression affected any non-top-level ancestor (and history traversal), not just the parent. Perhaps:\n\n  > The navigation and session history rewrite (0a97a81da) made \"allowed by sandboxing to navigate\" return true for any non-top-level ancestor, which let a sandboxed frame navigate, or traverse the history of, such an ancestor. Restore the earlier behavior, which engines implement, of subjecting those ancestors to the sandboxed navigation browsing context flag.\n\n- #12941 quotes the step this PR removes, but it's about non-sandboxed cross-origin `_parent` navigation, which this PR doesn't change. It might be worth saying so in the PR description so #12941 isn't closed by mistake.\n\n</details>\n",
+    "state": "APPROVED",
+    "html_url": "https://github.com/whatwg/html/pull/13150#pullrequestreview-6302543672",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13150",
+    "author_association": "MEMBER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13150#pullrequestreview-6302543672"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13150"
+      }
+    },
+    "submitted_at": "2026-12-11T16:39:07Z",
+    "commit_id": "a47372e45c6f06f888a0534b66e3d594cf258ce2"
+  }
+]
