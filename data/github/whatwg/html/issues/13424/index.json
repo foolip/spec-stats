@@ -1,0 +1,112 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13424",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13424/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13424/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13424/events",
+  "html_url": "https://github.com/whatwg/html/issues/13424",
+  "id": 6960172028,
+  "node_id": "I_kwDOALaj488AAAABntvL_A",
+  "number": 13424,
+  "title": "A new document’s navigation API entries are initialized only in a queued task, so another document’s script can reach them before then",
+  "user": {
+    "login": "sideshowbarker",
+    "id": 194984,
+    "node_id": "MDQ6VXNlcjE5NDk4NA==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/194984?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/sideshowbarker",
+    "html_url": "https://github.com/sideshowbarker",
+    "followers_url": "https://api.github.com/users/sideshowbarker/followers",
+    "following_url": "https://api.github.com/users/sideshowbarker/following{/other_user}",
+    "gists_url": "https://api.github.com/users/sideshowbarker/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/sideshowbarker/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/sideshowbarker/subscriptions",
+    "organizations_url": "https://api.github.com/users/sideshowbarker/orgs",
+    "repos_url": "https://api.github.com/users/sideshowbarker/repos",
+    "events_url": "https://api.github.com/users/sideshowbarker/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/sideshowbarker/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 299500548,
+      "node_id": "MDU6TGFiZWwyOTk1MDA1NDg=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/compat",
+      "name": "compat",
+      "color": "bfd4f2",
+      "default": false,
+      "description": "Standard is not web compatible or proprietary feature needs standardizing",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 370052564,
+      "node_id": "MDU6TGFiZWwzNzAwNTI1NjQ=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20navigation",
+      "name": "topic: navigation",
+      "color": "009800",
+      "default": false,
+      "description": "Navigating documents, the Location interface, window.open() and fragment navigation",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-12T05:06:07Z",
+  "updated_at": "2026-12-12T07:53:38Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": {
+    "id": 257190,
+    "node_id": "IT_kwDOACH4oM4AA-ym",
+    "name": "Bug",
+    "description": "An unexpected problem or behavior",
+    "color": "red",
+    "created_at": "2024-01-25T09:27:01Z",
+    "updated_at": "2024-07-26T10:07:25Z",
+    "is_enabled": true
+  },
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What is the issue with the HTML Standard?\n\nIn [apply the history step](https://html.spec.whatwg.org/multipage/browsing-the-web.html#apply-the-history-step), *afterPotentialUnloads* activates *targetEntry* for its navigable, which makes the new document active. But for a new document, it then only *queues a task* to perform *updateDocument* — and that’s where [initialize the navigation API entries for a new document](https://html.spec.whatwg.org/multipage/nav-history-apis.html#initialize-the-navigation-api-entries-for-a-new-document) runs.\n\nBut in between, the document is fully active, so its `Navigation` doesn’t [have entries and events disabled](https://html.spec.whatwg.org/multipage/nav-history-apis.html#has-entries-and-events-disabled), but its [current entry index](https://html.spec.whatwg.org/multipage/nav-history-apis.html#navigation-current-entry-index) is still −1. And script in another document can reach it then — e.g., its same-origin parent, whose task can run after the activation and before the queued task. And then:\n\n1. Reading `iframe.contentWindow.navigation.currentEntry` returns the [current entry](https://html.spec.whatwg.org/multipage/nav-history-apis.html#navigation-current-entry), which fails _“Assert: *navigation*’s current entry index is not −1.”_ So does calling `iframe.contentWindow.history.replaceState()` or `pushState()`: The [URL and history update steps](https://html.spec.whatwg.org/multipage/browsing-the-web.html#url-and-history-update-steps) run [update the navigation API entries for a same-document navigation](https://html.spec.whatwg.org/multipage/nav-history-apis.html#update-the-navigation-api-entries-for-a-same-document-navigation), whose step 2 gets the current entry.\n2. The URL and history update steps also set the document’s *latest entry*. So when the queued *updateDocument* runs, [update document for history step application](https://html.spec.whatwg.org/multipage/browsing-the-web.html#update-document-for-history-step-application) finds the latest entry non-null, takes *documentIsNew* to be false, and runs the same-document update rather than initializing the entries — so the entries never get initialized at all.\n\nI hit this in the wild with Zoom’s web client. That calls `replaceState()` on its chat iframe’s history as soon as the iframe’s new document arrives. And since Ladybird was following the spec requirements as currently written, that made the Zoom tab crash in Ladybird: https://github.com/LadybirdBrowser/ladybird/issues/18021.\n\nReduced case (same-origin, with `empty.html` any page that takes a moment to load):\n\n```html\n<!DOCTYPE html>\n<script>\nonload = () => {\n  const iframe = document.createElement(\"iframe\");\n  document.body.append(iframe);\n  iframe.src = \"empty.html?replace\";\n  const channel = new MessageChannel();\n  channel.port1.onmessage = () => {\n    const doc = iframe.contentDocument;\n    if (!doc || !doc.URL.includes(\"empty.html\")) {\n      channel.port2.postMessage(0);\n      return;\n    }\n    const w = iframe.contentWindow;\n    console.log(doc.readyState, w.navigation.entries().length, w.navigation.currentEntry?.url);\n    w.history.replaceState(null, \"\", \"?replaced\");\n    console.log(w.navigation.currentEntry.url);\n  };\n  channel.port2.postMessage(0);\n};\n</script>\n```\n\nChrome, Firefox, and Safari all have the entries in place by the time the parent first sees the new document — with its `readyState` still “loading” — and `replaceState()` then replaces the current entry as expected. They each initialize a new document’s navigation API entries when the navigation commits, in the same step that makes the document active.\n\nSo, it seems like the spec should do the same: Initialize the navigation API entries for a new document at the point *afterPotentialUnloads* activates it, rather than in the queued *updateDocument*. [I patched Ladybird](https://github.com/LadybirdBrowser/ladybird/pull/18024) to do that that now — by performing *updateDocument* for a new document in the same task that activates it, while the document’s own scripts still wait for a task of their own.\n\nRelated: #9030 (history length and index aren’t set synchronously in new navigables), #13041 (the “Assert: entriesForNavigationAPI is given” failure for an initial `about:blank`).\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13424/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13424/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
