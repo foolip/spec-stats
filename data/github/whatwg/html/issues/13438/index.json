@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13438",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13438/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13438/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13438/events",
+  "html_url": "https://github.com/whatwg/html/issues/13438",
+  "id": 6980821997,
+  "node_id": "I_kwDOALaj488AAAABoBbj7Q",
+  "number": 13438,
+  "title": "Sanitizer API: setHTML `options` argument should prevent security footgun",
+  "user": {
+    "login": "rebane2001",
+    "id": 6316541,
+    "node_id": "MDQ6VXNlcjYzMTY1NDE=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/6316541?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/rebane2001",
+    "html_url": "https://github.com/rebane2001",
+    "followers_url": "https://api.github.com/users/rebane2001/followers",
+    "following_url": "https://api.github.com/users/rebane2001/following{/other_user}",
+    "gists_url": "https://api.github.com/users/rebane2001/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/rebane2001/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/rebane2001/subscriptions",
+    "organizations_url": "https://api.github.com/users/rebane2001/orgs",
+    "repos_url": "https://api.github.com/users/rebane2001/repos",
+    "events_url": "https://api.github.com/users/rebane2001/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/rebane2001/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 257427609,
+      "node_id": "MDU6TGFiZWwyNTc0Mjc2MDk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/needs%20implementer%20interest",
+      "name": "needs implementer interest",
+      "color": "5319e7",
+      "default": false,
+      "description": "Moving the issue forward requires implementers to express interest",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 11132895295,
+      "node_id": "LA_kwDOALaj488AAAACl5KAPw",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20sanitizer",
+      "name": "topic: sanitizer",
+      "color": "009800",
+      "default": false,
+      "description": "The Sanitizer API and its integration with HTML, such as setHTML()",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 2,
+  "created_at": "2026-12-13T13:07:56Z",
+  "updated_at": "2026-12-13T16:53:16Z",
+  "closed_at": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What is the issue with the HTML Standard?\n\nThe [Sanitizer API](https://html.spec.whatwg.org/#html-sanitization) has the `element.setHTML(html, options)` method, and other similar methods, where the sanitizer being used is defined in the `sanitizer` member of the `options` argument.\n\nThat is, you are meant to use the API like this:\n```js\nconst sanitizer = new Sanitizer({ /* configuration */ });\nconst options = { sanitizer };\nelement.setHTML(html, options);\n```\n\nAn easy footgun is to accidentally pass the `sanitizer` as an argument directly:\n```js\nconst sanitizer = new Sanitizer({ /* configuration */ });\nelement.setHTML(html, sanitizer);\n```\n\nIn that case, the setHTML method will simply use the default sanitizer configuration without warning or errors.\n\n---\n\nAn example of a potential real world case would be a strict sanitizer config, say one that only allows basic text formatting. In such case, falling back to the default sanitizer allows elements to pass that shouldn't, such as links:\n```js\nconst html = \"<a href='evil'>evil</a>\";\nconst sanitizer = new Sanitizer({elements:[\"b\", \"i\", \"u\"]});\ndocument.body.setHTML(html, sanitizer);\nconsole.log(document.body.innerHTML);\n// '<a href=\"evil\">evil</a>'\n```\n\nThere is no way to notice that the sanitizer is not being used, unless a specific test is performed.\n\n---\n\nI believe the spec should check the instance of the `options` argument, and if it is one of *(Sanitizer or SanitizerConfig or SanitizerPresets)*, an appropriate error should be thrown.",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13438/reactions",
+    "total_count": 1,
+    "+1": 1,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13438/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

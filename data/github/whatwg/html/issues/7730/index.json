@@ -54,18 +54,22 @@
       "archived_by": null
     }
   ],
-  "state": "open",
+  "state": "closed",
   "locked": false,
   "assignees": [],
   "milestone": null,
   "comments": 1,
   "created_at": "2022-03-21T08:59:00Z",
-  "updated_at": "2026-12-10T03:00:37Z",
-  "closed_at": null,
-  "author_association": "NONE",
+  "updated_at": "2026-12-13T12:02:24Z",
+  "closed_at": "2026-12-13T12:02:24Z",
+  "author_association": "CONTRIBUTOR",
   "issue_field_values": [],
   "type": null,
-  "status": null,
+  "status": {
+    "id": 5,
+    "name": "Done",
+    "category": "completed"
+  },
   "active_lock_reason": null,
   "sub_issues_summary": {
     "total": 0,
@@ -79,7 +83,27 @@
     "total_blocking": 0
   },
   "body": "I've recently discovered that modern browsers don't implement the 4.10.21.2 Implicit submission spec correctly.\r\nThis bug was reported to ... here:\r\n- Chromium: https://bugs.chromium.org/p/chromium/issues/detail?id=1305986#c4\r\n- Bugzilla: https://bugzilla.mozilla.org/show_bug.cgi?id=1759480\r\n\r\nTested browsers:\r\n- Firefox 99.0b3\r\n- Chrome 99.0.4844.51\r\n- Edge 99.0.1150.39\r\n- Safari 15.3\r\n- Opera 84\r\n\r\n_Please note that not all browsers implement all the input types and I've ignored those for my testing._\r\n\r\nhttps://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission\r\n\r\n> For the purpose of the previous paragraph, an element is a field that blocks implicit submission of a form element if it is an input element whose form owner is that form element and whose type attribute is in one of the following states:​ Text, Search, URL, Telephone, Email, Password, Date, Month, Week, Time, Local Date and Time, Number\r\n\r\nOnly the following input types are correctly implemented: text, search, url, tel, email, password, number\r\nMeaning these input types are faulty: date, time, month, week, datetime-local\r\n\r\nSince changing these browser's behavior would result in a compatibility issues, I'd rather update the spec (remove those 4 input types).\r\nI myself wonder why the faulty input types are even included in this list.",
-  "closed_by": null,
+  "closed_by": {
+    "login": "annevk",
+    "id": 1544111,
+    "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/annevk",
+    "html_url": "https://github.com/annevk",
+    "followers_url": "https://api.github.com/users/annevk/followers",
+    "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+    "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+    "organizations_url": "https://api.github.com/users/annevk/orgs",
+    "repos_url": "https://api.github.com/users/annevk/repos",
+    "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/annevk/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/html/issues/7730/reactions",
     "total_count": 0,
@@ -94,6 +118,6 @@
   },
   "timeline_url": "https://api.github.com/repos/whatwg/html/issues/7730/timeline",
   "performed_via_github_app": null,
-  "state_reason": null,
+  "state_reason": "completed",
   "pinned_comment": null
 }

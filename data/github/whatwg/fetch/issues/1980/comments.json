@@ -44,5 +44,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/7674549455",
+    "html_url": "https://github.com/whatwg/fetch/pull/1980#issuecomment-7674549455",
+    "issue_url": "https://api.github.com/repos/whatwg/fetch/issues/1980",
+    "id": 7674549455,
+    "node_id": "IC_kwDOAFgnJc8AAAAByXBUzw",
+    "user": {
+      "login": "hiroshige-g",
+      "id": 11661256,
+      "node_id": "MDQ6VXNlcjExNjYxMjU2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/11661256?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hiroshige-g",
+      "html_url": "https://github.com/hiroshige-g",
+      "followers_url": "https://api.github.com/users/hiroshige-g/followers",
+      "following_url": "https://api.github.com/users/hiroshige-g/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hiroshige-g/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hiroshige-g/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hiroshige-g/subscriptions",
+      "organizations_url": "https://api.github.com/users/hiroshige-g/orgs",
+      "repos_url": "https://api.github.com/users/hiroshige-g/repos",
+      "events_url": "https://api.github.com/users/hiroshige-g/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hiroshige-g/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-13T14:58:31Z",
+    "updated_at": "2026-12-13T15:11:43Z",
+    "body": "> magical values\r\n\r\nIf we restrict the referrer policy inside Fetch spec, we should anyway plumb two referrer policies: the referrer policy specified by CSS request modifier (i.e. the referrer policy restriction in this PR), and the would-be referrer policy (i.e. request's referrer policy), so I don't expect a single magic value would work.\r\n(Adding more assumptions on what are the referrer policy restriction by specializing into CSS request modifier cases, but I feel it would make the logic more complicated and fragile)\r\n\r\n> https://fetch.spec.whatwg.org/#ref-for-concept-request-referrer-policy and other places that check the referrer policy\r\n\r\nAnyway referrer policy isn't finalized until Step 8 of https://fetch.spec.whatwg.org/#concept-main-fetch even before this PR, and this PR doesn't move the finalizing point of the referrer policy.\r\n\r\nFYI Alternative considered: Call something like `restrict a referrer policy` method in the fetch spec caller (i.e. in https://github.com/w3c/csswg-drafts/pull/14873, instead of setting `referrer policy restriction`). In this way, we would set the restricted referrer policy in request's referrer policy in the first place, without additional field or magic values.\r\nBut the key issue is that this restriction should be conceptually applied AFTER resolving `\"\"` in request's referrer policy (Step 8 of https://fetch.spec.whatwg.org/#concept-main-fetch). So in this approach, we should duplicate the `\"\"` resolution logic together with `restrict a referrer policy`, which would complicate reasoning and Chromium implementation.\r\n",
+    "author_association": "NONE",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/7674549455/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
