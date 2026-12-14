@@ -327,5 +327,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7689373975",
+    "html_url": "https://github.com/whatwg/html/issues/13401#issuecomment-7689373975",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13401",
+    "id": 7689373975,
+    "node_id": "IC_kwDOALaj488AAAABylKJFw",
+    "user": {
+      "login": "robglidden",
+      "id": 2780622,
+      "node_id": "MDQ6VXNlcjI3ODA2MjI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2780622?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/robglidden",
+      "html_url": "https://github.com/robglidden",
+      "followers_url": "https://api.github.com/users/robglidden/followers",
+      "following_url": "https://api.github.com/users/robglidden/following{/other_user}",
+      "gists_url": "https://api.github.com/users/robglidden/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/robglidden/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/robglidden/subscriptions",
+      "organizations_url": "https://api.github.com/users/robglidden/orgs",
+      "repos_url": "https://api.github.com/users/robglidden/repos",
+      "events_url": "https://api.github.com/users/robglidden/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/robglidden/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-14T06:06:58Z",
+    "updated_at": "2026-12-14T06:06:58Z",
+    "body": "> [@robglidden](https://github.com/robglidden) Thanks for the references and detailed thoughts\n\n@noamr thanks for tracking this comment thread:\n\n- [module url api design and fragment directives](https://github.com/whatwg/html/issues/10673#issuecomment-7493952809)\n- [fragment directives + `<url-modifier>`](https://github.com/whatwg/html/issues/13401#issuecomment-7548848221)\n- [design points](https://github.com/whatwg/html/issues/13401#issuecomment-7604509154)\n\nIt's all background to a simple point: I think a new `import=` attribute's specifier parsing rule needs a day-one new first step for values starting with `#` (not only, but also,`#:~:`) to\n\n- avoid a looming future-compat footgun\n- unstick multiple sticking points\n- open doors to new capabilities\n\n> — especially flagging the CSSWG resolution on unknown `url()` modifiers ([w3c/csswg-drafts#14056](https://github.com/w3c/csswg-drafts/issues/14056)), which is a great confirmation that `url(\"...\" module)` gets clean progressive fallback in CSS.\n\nYes, exactly, and the **preface** for the [September resolution](https://github.com/w3c/csswg-drafts/issues/14056#issuecomment-5605312744) enabling it is instructive, as it cites COS as the motivating context:\n\n> The CSS Working Group just discussed [css-values-5] Proposal for a new `<request-url-modifier>` called `<cross-origin-storage>` , and agreed to the following:\n\n> RESOLVED: Unknown url modifiers will cause declaration to be invalid.\n\nIn other words, the design-for-all-the-places-upfront approach of Cross-Origin Storage surfaced this future web-compat issue and cleared the path: that's a reason to adopt a similar all-the-places-upfront approach for `import=` specifier parsing.\n\n> I added a [short section to the explainer](https://github.com/noamr/explainers/blob/main/css-module-behavior-design.md#5-inline-stylesheets-and-named-exports-sheet) covering inline stylesheets and `@sheet` / named exports.\n\nNice, thanks.\n\n> Broadly, I think both are orthogonal to the base `import` / `module` model and can compose on top of it:\n\nBut they will be blocked by web-compat without an upfront processing fix. And so will other use cases.\n\nThe need for inline module addressing / named exports isn't limited to style sheets - other data types and resources and capabilities will need them, likely with the same or similar general purpose syntax and semantics.\n\n> - **Named exports (`@sheet`):** A fragment directive like `#:~:export(buttons)` works anywhere a URL string fits (including import-map values), though combining it with bare specifiers (`\"design-system/sheets#:~:export(buttons)\"`) would require specifier parsing to handle directives — whereas a `<url-modifier>` / attribute keeps bare specifiers and import-map lookups unchanged.\n\nYes, exactly.\n\nI don't think the point is whether `<url-modifier>` is a better way to pre/post process URLs over fragment directives or the specifier parsing algorithm. All are needed, and misalignment is the problem.\n\n> - **Inline stylesheets across shadow roots:** Declarative inline modules in the module map already plug into `import` / `url(... module)` across shadow roots without needing shadow-piercing paths; fragment-directive addressing (`#:~:inline(...)`) can be evaluated independently.\n\nYes, addressing inline modules inside shadow roots has been a repeated ask, and could neatly fit in `#:~:inline(#a, #b)`.\n\n> - **JS `fragmentDirectives` import attribute:** Clever fallback trick if directives ever go that route, though `\"#:~:...\"` is already a bare specifier in JS (so it fails resolution unless mapped), and making an import attribute change how specifiers are parsed would depart from the current JS/HTML module resolution pipeline.\n\nYes, exactly.\n\nTo pre/post process URLs, the JS module syntax added named/default/`as` imports, gave fragments no meaning beyond identity, and added the import-map substitution algorithm. That doesn't align with current needs for the semantics of `<url-modifier>` or fragment directives, which also pre/post process URLs. Import-map values are a workaround, import attributes are a fix.\n",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7689373975/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

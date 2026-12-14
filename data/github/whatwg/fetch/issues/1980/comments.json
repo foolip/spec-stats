@@ -90,5 +90,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/7691057792",
+    "html_url": "https://github.com/whatwg/fetch/pull/1980#issuecomment-7691057792",
+    "issue_url": "https://api.github.com/repos/whatwg/fetch/issues/1980",
+    "id": 7691057792,
+    "node_id": "IC_kwDOAFgnJc8AAAABymw6gA",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-14T07:30:42Z",
+    "updated_at": "2026-12-14T07:30:42Z",
+    "body": "I looked at this again with AI.\r\n\r\nThe request's referrer policy can still be the empty string after step 8 of main fetch. HTML's [create a policy container from a fetch response](https://html.spec.whatwg.org/#creating-a-policy-container-from-a-fetch-response) sets the referrer policy to whatever [parsing the `Referrer-Policy` header](https://w3c.github.io/webappsec-referrer-policy/#parse-referrer-policy-from-header) returns, which is the empty string when there's no header. So for most documents the policy container fallback doesn't resolve anything, and we'd end up passing the empty string to \"restrict a referrer policy\", which isn't defined for it. (Referrer Policy already gets this wrong today: [determine request's referrer](https://w3c.github.io/webappsec-referrer-policy/#determine-requests-referrer) has a note claiming Fetch never passes the empty string.)\r\n\r\nSo the empty string has to be mapped to the [default referrer policy](https://w3c.github.io/webappsec-referrer-policy/#default-referrer-policy) somewhere either way. Once you do that, the \"we'd have to duplicate the `\"\"` resolution\" argument doesn't carry much weight, and I think a single combined field works: CSS computes the restricted policy and sets the request's referrer policy to it. [Fetch a style resource](https://drafts.csswg.org/css-values-4/#fetch-a-style-resource) always uses `settingsObject` as the client and leaves the policy container alone, so the base policy is known up front.\r\n\r\nThat does need some fixes on the CSS side. CSS never sets the request's referrer policy to the style sheet's referrer policy, even though Referrer Policy's [Integration with CSS](https://w3c.github.io/webappsec-referrer-policy/#integration-with-css) says it should, and web-platform-tests/wpt#65703 assumes it does (\"cannot loosen the style sheet's `no-referrer` policy\"). So per spec today the document's policy applies even to external style sheets, and neither approach matches those tests. If CSS fixed that, it would have the base policy in hand: the style sheet's for external sheets and the document's for inline styles. Restricting it there is then a single step, and we wouldn't need a new field on request.\r\n\r\ncc @noamr @domfarolino ",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/7691057792/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
