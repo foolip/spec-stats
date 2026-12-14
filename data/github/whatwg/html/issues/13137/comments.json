@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7707629177",
+    "html_url": "https://github.com/whatwg/html/pull/13137#issuecomment-7707629177",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13137",
+    "id": 7707629177,
+    "node_id": "IC_kwDOALaj488AAAABy2kWeQ",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-14T17:20:10Z",
+    "updated_at": "2026-12-14T17:20:10Z",
+    "body": "<details>\n<summary>AI feedback</summary>\n\nReviewed at ef38a3c. Lint and CI pass. The fix for a form submitting itself is correct. `submit()`, `requestSubmit()` without an argument, and implicit submission without a default button all pass the form as the submitter, and a form has no form owner.\n\n**Suggestions**\n\n- Consider defining these concepts in terms of the form being submitted instead of special-casing `form` in [action](https://github.com/whatwg/html/blob/ef38a3c780876f25e70680eb8a843ea31f84c287/source#L61492), [method](https://github.com/whatwg/html/blob/ef38a3c780876f25e70680eb8a843ea31f84c287/source#L61542), [enctype](https://github.com/whatwg/html/blob/ef38a3c780876f25e70680eb8a843ea31f84c287/source#L61635), [no-validate state](https://github.com/whatwg/html/blob/ef38a3c780876f25e70680eb8a843ea31f84c287/source#L61661), and the [target lookup](https://github.com/whatwg/html/blob/ef38a3c780876f25e70680eb8a843ea31f84c287/source#L64890). All three engines read the form-level attributes from the form being submitted and then apply the submitter's `form*` overrides. None of them looks at the submitter's current form owner: see Chromium's `FormSubmission::Create()`, WebKit's `FormSubmission::create()` and `HTMLFormElement::effectiveTarget()`, and Gecko's `HTMLFormSubmission::GetFromForm()`. For example:\n\n  > The action of an element *element*, given a `form` element *form*, is the value of *element*'s `formaction` attribute, if *element* is a submit button and has such an attribute, or the value of *form*'s `action` attribute, if it has one, or else the empty string.\n\n  Method, enctype, and no-validate state would follow the same pattern. The form submission algorithm would then use \"*submitter*'s action given *form*\" and so on, and the target lookup would use *form* directly, so `targetForm` goes away.\n\n  This also fixes the edge case the PR leaves alone. A `submit` or `formdata` event listener can move the submitter to another form, or out of any form. The spec then reads that other form's attributes, or a null form owner, while engines keep using the form being submitted. That part changes behavior, so it needs a WPT. For example, one that sets the button's `form` attribute to a different form in a `submit` listener and checks which method, action, and target get used.\n\n**Nits**\n\n- Please fill in the checklist. Engines already use the form's own attributes when it is the submitter, and existing `form.submit()` tests depend on that.\n\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7707629177/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

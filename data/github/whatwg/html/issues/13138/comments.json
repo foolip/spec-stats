@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7707841334",
+    "html_url": "https://github.com/whatwg/html/pull/13138#issuecomment-7707841334",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13138",
+    "id": 7707841334,
+    "node_id": "IC_kwDOALaj488AAAABy2xTNg",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-14T17:27:02Z",
+    "updated_at": "2026-12-14T17:27:02Z",
+    "body": "<details>\n<summary>AI feedback</summary>\n\nReviewed at 6ecbc0d. Lint and CI pass. The bug is real. A `beforetoggle` listener can remove the containing iframe, which leaves the dialog connected but its node document not fully active. The `open` attribute change steps then skip the dialog setup steps, and the [close watcher assertion](https://github.com/whatwg/html/blob/6ecbc0deda5b6134131efccbd2ed96394e103a0f/source#L67034) fails. The [new check](https://github.com/whatwg/html/blob/6ecbc0deda5b6134131efccbd2ed96394e103a0f/source#L67020) is in the right place.\n\n**Blockers**\n\n- This needs a WPT and implementation bugs. No engine rechecks full activity after the event:\n  - Chromium's `DispatchToggleEvents()` rechecks open, connected, and popover state, and `showModal()` then hits `DCHECK(close_watcher_)`.\n  - Gecko rechecks the same three, then hits `MOZ_ASSERT(mCloseWatcher)`.\n  - WebKit rechecks the same three and carries on.\n\n  So with this change, all three would add `open` (and make the dialog modal) where the spec now returns. A test could remove the iframe from a `showModal()` `beforetoggle` listener in that iframe's dialog and then check that `dialog.open` is false and that the dialog doesn't match `:modal`.\n\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7707841334/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

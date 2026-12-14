@@ -320,5 +320,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7692968584",
+    "html_url": "https://github.com/whatwg/html/pull/11741#issuecomment-7692968584",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/11741",
+    "id": 7692968584,
+    "node_id": "IC_kwDOALaj488AAAAByoliiA",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-14T08:55:17Z",
+    "updated_at": "2026-12-14T08:55:17Z",
+    "body": "<details>\n<summary>AI feedback</summary>\n\nReviewed at e2a60ee. `lint.sh` passes and the build succeeds locally (the Build workflow is waiting for approval). The blockers from the previous round are resolved: the internal container is now explicit, the `type` change and autofill algorithms have hooks, the per-state bookkeeping lists include `createValueRange()`, and the disconnect tests are gone. Every offset expectation in web-platform-tests/wpt#63041 matches the spec, including DOM's *replace data* arithmetic and updating ranges between `beforeinput` and `input`.\n\nI pushed 8816a3d with editorial fixes: it puts parameter names before their types in the three new algorithms (which also fixes a line over 100 columns), and drops a null check in `setRangeText()` that *replace opaque range data* already does.\n\n**Blockers**\n\n- **Test coverage.** web-platform-tests/wpt#63041 covers `createValueRange()`, setting `value`, `setRangeText()`, and user edits well, but none of the other hooks this PR adds. Please add tests for:\n  - `type` changes: existing ranges collapse to 0 and stop tracking, including between supported states (e.g., `password` to `text`), and a new `createValueRange()` after changing from `hidden` to `text` works.\n  - The `value` content attribute (`defaultValue`, `removeAttribute(\"value\")`) while the dirty value flag is false, and that it has no effect once the flag is true.\n  - `form.reset()` for both `input` and `textarea`.\n  - `textarea` child text changes while the dirty value flag is false. Offsets count API value code units (after `textarea.value = \"a\\r\\nb\"` the length is 3), and changing the child text from `\"a\\r\\nb\"` to `\"a\\nb\"` leaves ranges alone.\n  - Adopting the control into another document, and cloning it (edits to the clone don't affect the original's ranges).\n  - A `display: none` round trip and removal/reinsertion: create a range on a rendered control, hide or remove it, edit, show or reinsert it, and check the offsets. The current tests only create a range on a control that is already hidden, and only check geometry after removal.\n  - Smaller gaps: one edit updating two ranges, edits to one control leaving another control's ranges alone, `createValueRange()` not changing the selection, `\"NotSupportedError\"` taking precedence over `\"IndexSizeError\"`, and running the validation tests on `input` too.\n\n  Most of these files test HTML or CSSOM View rather than DOM. Since wpt#63041 moves them anyway, consider putting them under `html/semantics/forms/` and `css/cssom-view/`.\n\n**Suggestions**\n\n- As raised in the previous round, consider aligning [`createValueRange()`](https://github.com/whatwg/html/blob/e2a60ee7fed649d896bc681d709cea2d9910fca4/source#L64904-L64919) with the other selection APIs, or explaining the differences: it throws `\"NotSupportedError\"` where `setRangeText()` and `setSelectionRange()` throw `\"InvalidStateError\"`, throws `\"IndexSizeError\"` for offsets past the end where they clamp, and collapses a backwards range to `start` where `setSelectionRange()` collapses to `end`.\n\n**Nits**\n\n- The commit message still starts with \"This PR adds…\" and doesn't reference #11478.\n\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7692968584/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
