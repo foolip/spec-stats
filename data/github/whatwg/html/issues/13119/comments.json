@@ -90,5 +90,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7769021662",
+    "html_url": "https://github.com/whatwg/html/pull/13119#issuecomment-7769021662",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13119",
+    "id": 7769021662,
+    "node_id": "IC_kwDOALaj488AAAABzxHc3g",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-16T11:28:22Z",
+    "updated_at": "2026-12-16T11:28:22Z",
+    "body": "<details><summary>AI feedback (1 new item)</summary>\n\nQuestion Q2 is open. Question Q1 is open. Proposed fixes for defects D1, D2, D3, and D4 aren't applied yet.\n\nNew in this review:\n\nQ2: Should the HTML Standard add synchronous viewport focusing on close, or keep relying on the asynchronous `focus-fixup-rule` and close #13118 and #13119?\n- a. Keep synchronous viewport focusing (this PR's direction, with D1–D4 and Q1 resolved): removes the pre-frame window where `document.activeElement` points inside a closed `<dialog>`, matching Chromium on the basic null-`previously focused element` case; requires Gecko and WebKit buy-in to reverse web-platform-tests/wpt#66343, a new WPT PR, and Chromium follow-up for D1–D3, and synchronously blurs elements inside `<dialog>`/`popover` even when still rendered (such as `<dialog open popover>`, `display: block`, or CSS discrete exit transitions) while leaving `dialog.open = false`, `hidden`, `inert`, and `<details>` asynchronous.\n- b. Keep the existing asynchronous `focus-fixup-rule` and close #13118 and #13119: matches the current standard, Gecko, WebKit, web-platform-tests/wpt#66343, and #8225; avoids blurring still-rendered or transitioning elements and avoids splitting synchronous vs. asynchronous fixup across hiding mechanisms; leaves focus inside a closed `<dialog>` until the rendering update runs and would require Chromium to fix its focus-fixup behavior and align with web-platform-tests/wpt#66343.\n\n<details><summary>Evidence</summary>\n\n- web-platform-tests/wpt#66343 (merged in https://github.com/web-platform-tests/wpt/commit/944473141d3d0ccbc2c13ede8320b2020d3b447e by nt1m, reviewed by annevk, approved by emilio) rewrote `dialog-close-focus-no-previous.html` (originally from web-platform-tests/wpt#64148) to assert `document.activeElement === input` synchronously after `dialog.close()` and `document.body` after `waitForAtLeastOneFrame()`. Firefox and Safari Technology Preview pass that test; Chrome Canary fails it.\n- No Gecko or WebKit bugs or implementer interest are recorded on #13118 or #13119, and no engine currently implements the full PR (Chrome Canary leaves focus on `<input>` for a disabled opener, does not implement the `hide popover algorithm` fallback, and synchronously blurs `<dialog style=\"display:block\">` whereas Firefox and Safari Technology Preview keep focus on `<input>`).\n\n</details>\n\n<details><summary>Earlier items (D1–D4, Q1)</summary>\n\nUpdated after [the previous review](https://github.com/whatwg/html/pull/13119#issuecomment-7738661109) and [hjanuschka's update](https://github.com/whatwg/html/pull/13119#issuecomment-7754274262) in 2f8c55d511155b6f77c2a751798409480aabf4ab:\n\nQ1: If Q2(a) proceeds, should `hide popover algorithm` also get synchronous viewport focusing, or only `close the dialog`? (hjanuschka chose option b in 2f8c55d511155b6f77c2a751798409480aabf4ab, which still needs editor agreement.)\n- a. Revert `hide popover algorithm` (change only `close the dialog`): avoids all three popover regressions below and dual `<dialog open popover>` blurring on `hidePopover()`, and matches Chromium's dialog-only change; leaves `hide popover algorithm` diverging from `close the dialog`.\n- b. Keep `hide popover algorithm` with step 21 gated on `focusPreviousElement` being true, `fireEvents` being true, and `document`'s `hiding popover nesting count` being 1: fixes `popover.remove()`, DOM-nested popover focus restoration, and `focusPreviousElement` = false callers, though non-DOM-nested sibling popovers linked only by invoker still leave focus inside the hidden inner popover until `focus-fixup-rule`, dual `<dialog open popover>` / `display: block` popovers still blur on `hidePopover()`, and no engine implements popover viewport fallback.\n\n<details><summary>Evidence</summary>\n\nStep 21 of `hide popover algorithm` in 2f8c55d511155b6f77c2a751798409480aabf4ab currently causes three regressions:\n- `popover.remove()` calls `hide popover algorithm` with `focusPreviousElement` = false and `fireEvents` = false inside HTML removing steps before the focused descendant's `node-remove-focus-fixup`, so step 21 synchronously dispatches `change` and `blur` mid-DOM-removal (contradicting `node-remove-focus-fixup`).\n- For DOM-nested popovers (`<div id=outer popover><div id=inner popover><input></div></div>`), `inner` has `previously focused element` = null; `outer.hidePopover()` hides `inner` first, and step 21 moves focus to `viewport` before `outer` reaches step 20, breaking focus restoration to `outer`'s opener (Chrome Canary, Firefox, and Safari Technology Preview all restore focus to `outer`'s opener).\n- Callers that pass `focusPreviousElement` = false (`dialog.show()`, `dialog.showModal()`, `show popover`, and light dismiss) now blur to `viewport` before focusing the next target, nullifying `FocusEvent.relatedTarget`.\n\n</details>\n\nD1: Dropping `Otherwise,` in 2f8c55d511155b6f77c2a751798409480aabf4ab covers an unfocusable `previously focused element`, but if a `blur` or `focus` listener in step 12.3 re-opens `<dialog>` (`dialog.showModal()` or `dialog.show()`), step 13 runs anyway and moves focus out of the newly re-opened dialog onto `viewport`. Not applied: suggested fix: guard step 13 on `subject` not having an `open` attribute.\n\nD2: Gating on `has focus steps` in 2f8c55d511155b6f77c2a751798409480aabf4ab requires OS `system focus` (`has focus steps` step 2), so closing a dialog in a top-level document whose browser window lacks OS focus (such as with DevTools open, in a background tab, or in an unfocused test window) skips step 13 even though step 12.3 and `focus-fixup-rule` do not require `system focus`. Not applied: suggested fix: check that the document is `fully active` and reached by walking focused navigable containers from the top-level traversable's active document, without requiring `system focus`.\n\nD3: In 2f8c55d511155b6f77c2a751798409480aabf4ab, `close the dialog` step 13 does not snapshot `subject`'s node document before step 13.1, so a `blur`/`change` handler calling `otherDoc.adoptNode(subject)` resets `otherDoc`'s `focus changed during ongoing navigation` while leaving the original document's flag true; step 13.2 (and `hide popover algorithm` step 21.2) also resets the flag to false even if it was already true before closing or if `focusing steps` returned false (for example, an inert iframe viewport). Not applied: suggested fix: snapshot the document, its navigation API, and the prior `focus changed during ongoing navigation` flag before running `focusing steps`, and only reset it to false when `focusing steps` returns true and the prior flag was false.\n\nD4: The linked web-platform-tests/wpt#64148 was overwritten on `master` by web-platform-tests/wpt#66343 (which now asserts the pre-PR asynchronous behavior), so no companion WPT PR matches this spec change, and the D1 (unfocusable opener and re-open re-entrancy), non-modal/self-focused/shadow-DOM, D2 (unfocused iframe), D3 (Navigation API `focusReset`), and Q1(b) (popover) branches remain untested. Not applied: suggested fix: open a companion WPT PR updating `dialog-close-focus-no-previous.html` (with pre-`close()` assertions, synchronous `blur` checks, and the D1–D3 branches) and, if Q1(b) is chosen, adding popover tests.\n\n</details>\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at 2f8c55d511155b6f77c2a751798409480aabf4ab on 36250a2a85b308a1bf165497ef180b3047814198, with web-platform-tests/wpt at [`371ac85`](https://github.com/web-platform-tests/wpt/commit/371ac85852bfc49db6314afffff809f9a37abe80), using spec-pr-review.\n</details>\n</details>\n",
+    "author_association": "COLLABORATOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7769021662/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
