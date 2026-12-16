@@ -1,0 +1,103 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13445",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13445/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13445/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13445/events",
+  "html_url": "https://github.com/whatwg/html/issues/13445",
+  "id": 7019713626,
+  "node_id": "I_kwDOALaj488AAAABomhUWg",
+  "number": 13445,
+  "title": "source insertion and removal count a relevant mutation for img elements before the source",
+  "user": {
+    "login": "annevk",
+    "id": 1544111,
+    "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/annevk",
+    "html_url": "https://github.com/annevk",
+    "followers_url": "https://api.github.com/users/annevk/followers",
+    "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+    "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+    "organizations_url": "https://api.github.com/users/annevk/orgs",
+    "repos_url": "https://api.github.com/users/annevk/repos",
+    "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/annevk/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 404941749,
+      "node_id": "MDU6TGFiZWw0MDQ5NDE3NDk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20img",
+      "name": "topic: img",
+      "color": "009800",
+      "default": false,
+      "description": "Images: img, picture, srcset and sizes, image loading and decoding, and image maps",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 457030224,
+      "node_id": "MDU6TGFiZWw0NTcwMzAyMjQ=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/needs%20tests",
+      "name": "needs tests",
+      "color": "b60205",
+      "default": false,
+      "description": "Moving the issue forward requires someone to write tests",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-12-15T06:18:28Z",
+  "updated_at": "2026-12-15T06:21:53Z",
+  "closed_at": null,
+  "author_association": "MEMBER",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "From Claude, checked by me:\n\n### What is the issue with the HTML Standard?\n\nSince https://github.com/whatwg/html/pull/11137, the `source` element's insertion, removing, and moving steps count a relevant mutation for every `img` child of the (old) parent `picture`: https://html.spec.whatwg.org/multipage/embedded-content.html#the-source-element. Its attribute change steps only do this for `img` elements that follow the `source`.\n\nAn `img` cannot select a `source` that follows it, but the relevant mutation is still observable. [Update the image data](https://html.spec.whatwg.org/multipage/images.html#update-the-image-data) starts a new request and fires `load` even when the selected source is unchanged, unless the maybe omit events flag is set.\n\n```html\n<picture><img src=\"image.png\"></picture>\n<script>\nonload = () => {\n  const img = document.querySelector(\"img\");\n  img.onload = () => console.log(\"load\");\n  img.parentNode.append(document.createElement(\"source\"));\n};\n</script>\n```\n\nPer the spec this logs \"load\". The \"parent is picture, following sibling source inserted\" and \"parent is picture, following sibling source removed\" subtests of https://github.com/web-platform-tests/wpt/blob/master/html/semantics/embedded-content/the-img-element/relevant-mutations.html expect no event and an unchanged `complete`. Gecko and WebKit pass them, and Chromium fails them: https://wpt.fyi/results/html/semantics/embedded-content/the-img-element/relevant-mutations.html?label=master&label=experimental&aligned&view=subtest\n\nhttps://github.com/web-platform-tests/wpt/blob/master/html/semantics/embedded-content/the-img-element/source-relevant-mutations.html, added with https://github.com/whatwg/html/pull/11137, only checks `currentSrc`, which is the same either way for an `img` before the `source`. No test covers the moving steps for an `img` before the `source`.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13445/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13445/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7738661990",
+    "html_url": "https://github.com/whatwg/html/pull/12837#issuecomment-7738661990",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/12837",
+    "id": 7738661990,
+    "node_id": "IC_kwDOALaj488AAAABzUKcZg",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-15T14:40:28Z",
+    "updated_at": "2026-12-15T14:40:28Z",
+    "body": "<details><summary>AI feedback (4 new items)</summary>\n\nDefects D1, D2, D3, D4, and D5 are open.\n\nNew in this review:\n\nD1: Setting `reservedEnvironment`'s `creation URL` to `url` causes `new Worker(blobURL)` (or `new SharedWorker(blobURL)`) from a top-level `Window` to match Fetch's `isTopLevelSelfFetch` check (`requestEnvironment`'s `creation URL` equals `request`'s `current URL`), bypassing Blob URL storage-key partitioning when the `blob:` URL came from a third-party iframe of the same origin. For non-top-level callers, Fetch also passes plain `reservedEnvironment` to File API's `obtain a blob object`, which currently expects an environment settings object. Open, no fix yet.\n\nD3: Deferring `SharedWorkerGlobalScope` creation until after the main script fetch finishes breaks `SharedWorker` deduplication and options-mismatch checks while the fetch is in-flight. Two concurrent `new SharedWorker('/slow.js')` calls (or a second call with mismatched `type: 'module'`) find no `SharedWorkerGlobalScope` in the global list yet and spawn duplicate independent shared workers. Open, no fix yet.\n\nD4: Although `owner` is now captured before fetching, deferring insertion into `worker global scope`'s `owner set` until after the fetch finishes leaks an already-destroyed `Document` into `owner set`. If an initial `about:blank` iframe (`D1`) calls `new Worker('/slow.js')` and navigates same-origin to `D2` (reusing the `Window`) before `/slow.js` finishes, `destroy a document` runs for `D1` before the worker exists; when the fetch completes, `D1` is appended to `owner set` and never removed, leaving `permissible worker` permanently true. Open, no fix yet.\n\nD5: `run a worker from a main script response` passes `performFetch` to `fetch a module worker script graph`, which does not accept or forward `performFetch` to `fetch a worklet/module worker script graph`. As a result, `new Worker('/mod.js', { type: 'module' })` fetches `/mod.js` a second time over the network and skips policy container, CSP, and COEP initialization. Open, no fix yet.\n\n<details><summary>Already raised on the thread (1 item)</summary>\n\nD2 (raised by annevk in [this comment](https://github.com/whatwg/html/pull/12837#discussion_r3888684261)): Because `request`'s `reserved client` is now a plain `environment` instead of an environment settings object, Service Workers' `Handle Fetch` skips its `is a secure context` check and falls back to checking whether `request`'s `url` is potentially trustworthy. An `https://a.com` iframe embedded in an `http://b.com` top-level page calling `new Worker(\"https://a.com/worker.js\")` would therefore be intercepted and controlled by a Service Worker despite not being a secure context. Open, no fix yet.\n</details>\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at 937d45ed131a40d31332c86f25841b8f948c3db4 on 4aa7694b585e4d551a11cfe6dece823105fdf0a8, using spec-pr-review.\n</details>\n</details>\n",
+    "author_association": "COLLABORATOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7738661990/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

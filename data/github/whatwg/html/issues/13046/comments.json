@@ -90,5 +90,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7738660233",
+    "html_url": "https://github.com/whatwg/html/pull/13046#issuecomment-7738660233",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13046",
+    "id": 7738660233,
+    "node_id": "IC_kwDOALaj488AAAABzUKViQ",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-15T14:40:25Z",
+    "updated_at": "2026-12-15T14:40:25Z",
+    "body": "<details><summary>AI feedback (6 new items)</summary>\n\nDefects D1, D2, D3, D4, web-platform-tests/wpt#63395 D1, and question Q1 are open.\n\nD1: In \"density-corrected natural width and height\" step 6.1, passing `absent` for the natural height drops `intrinsicHeight` when both `intrinsicWidth` and `intrinsicRatio` are absent. For `<img srcset=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' height='50'></svg> 200w\" sizes=\"100px\">`, the default sizing algorithm returns 100×150 instead of 100×50. Not applied: suggested fix: pass `absent` only when `intrinsicRatio` is present, and otherwise pass `intrinsicHeight`.\n\nD2: In \"density-corrected natural width and height\" step 6.2, `density` is only overridden when `intrinsicWidth` is greater than 0. For `<img srcset=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='0' height='50'></svg> 200w\" sizes=\"100px\">`, `density` stays `200 / 100 = 2` from `normalize the source densities`, so step 8 computes `naturalHeight = 25`, leaking the `w` descriptor into `naturalHeight`. Open, no fix yet.\n\nD3: Steps 4.1 and 6.2 of \"density-corrected natural width and height\" divide by `sourceSize` without guarding `sourceSize` being 0 (`sizes=\"0px\"`), and for an SVG with no `width` or `viewBox` step 6.1 returns 0×150 instead of 0×0 (contradicting the note in `normalize the source densities`). Not applied: suggested fix: handle `sourceSize` = 0 explicitly (returning 0×0).\n\nD4: `normalize the source densities` stores `source set`'s `source size` (a `<source-size-value>` such as `50vw`) directly into `image source`'s `source size` (defined as a length in CSS pixels) without explicitly resolving it to CSS pixels. That leaves ambiguous whether `50vw` re-evaluates live on resize when `react to changes in the environment` does not run. Not applied: suggested fix: explicitly resolve `source size` to a length in CSS pixels in step 1 of `normalize the source densities`.\n\nQ1: For an `unavailable` `<img>` with a `w` descriptor and no `width`/`height` attributes (e.g. `<img srcset=\"slow-100x50.png 200w\" sizes=\"100px\">`), giving the replaced element a natural width equal to `current source size` and no natural height or natural aspect ratio causes CSS's default sizing algorithm to size it to 100×150 while loading, then jump to 100×50 when loaded. Is that intended?\n- a. Keep as is: `unavailable` images with `w` descriptors and no `width`/`height` attributes use `current source size` as natural width (resolving to `sourceSize`×150 while loading).\n- b. Only apply `current source size` while `unavailable` when an aspect ratio or explicit height is available (or keep 0×0 until available).\n\nweb-platform-tests/wpt#63395 D1: In `width-descriptor-mismatch.html`, the `viewBox='0 0 100 50' height='50'` test uses `sizes=\"100px\"` (which yields `50` whether scaled via `viewBox` or taking `height='50'` directly), and SVG cases with `height='50'` only or `width='0' height='50'` are not covered. In `img-srcset-w-size-before-available.html`, using `sizes=\"100px\"` on a 100×50 PNG does not distinguish `sizes` from physical width, and pre-load height, `sizes=\"0px\"`, and 404 responses are untested. Open, no fix yet.\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at 9e7c0af59e25da7df6d77caf6483824490df68b7 on efc54f7b70858d9fcf06d1a5871ae215f448c029, with web-platform-tests/wpt#63395 at [`d6d4c37`](https://github.com/web-platform-tests/wpt/commit/d6d4c370b847fff424ad17a072441cfa0270a69b) on [`bf76bc7`](https://github.com/web-platform-tests/wpt/commit/bf76bc7e35aaa494f76b56d878265475ad709550), using spec-pr-review.\n</details>\n</details>\n",
+    "author_association": "COLLABORATOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7738660233/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
