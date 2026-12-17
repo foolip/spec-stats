@@ -1,0 +1,123 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13468",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13468/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13468/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13468/events",
+  "html_url": "https://github.com/whatwg/html/issues/13468",
+  "id": 7077947352,
+  "node_id": "I_kwDOALaj488AAAABpeDn2A",
+  "number": 13468,
+  "title": "CSP sandbox on a Content-Disposition: attachment response should not block the download",
+  "user": {
+    "login": "gmta",
+    "id": 3210731,
+    "node_id": "MDQ6VXNlcjMyMTA3MzE=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/3210731?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/gmta",
+    "html_url": "https://github.com/gmta",
+    "followers_url": "https://api.github.com/users/gmta/followers",
+    "following_url": "https://api.github.com/users/gmta/following{/other_user}",
+    "gists_url": "https://api.github.com/users/gmta/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/gmta/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/gmta/subscriptions",
+    "organizations_url": "https://api.github.com/users/gmta/orgs",
+    "repos_url": "https://api.github.com/users/gmta/repos",
+    "events_url": "https://api.github.com/users/gmta/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/gmta/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 299500548,
+      "node_id": "MDU6TGFiZWwyOTk1MDA1NDg=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/compat",
+      "name": "compat",
+      "color": "bfd4f2",
+      "default": false,
+      "description": "Standard is not web compatible or proprietary feature needs standardizing",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 370052564,
+      "node_id": "MDU6TGFiZWwzNzAwNTI1NjQ=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20navigation",
+      "name": "topic: navigation",
+      "color": "009800",
+      "default": false,
+      "description": "Navigating documents, the Location interface, window.open() and fragment navigation",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 403793168,
+      "node_id": "MDU6TGFiZWw0MDM3OTMxNjg=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20history",
+      "name": "topic: history",
+      "color": "009800",
+      "default": false,
+      "description": "Session history, the History interface, pushState(), popstate and scroll restoration",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-17T12:45:52Z",
+  "updated_at": "2026-12-17T13:02:49Z",
+  "closed_at": null,
+  "author_association": "NONE",
+  "issue_field_values": [],
+  "type": {
+    "id": 257190,
+    "node_id": "IT_kwDOACH4oM4AA-ym",
+    "name": "Bug",
+    "description": "An unexpected problem or behavior",
+    "color": "red",
+    "created_at": "2024-01-25T09:27:01Z",
+    "updated_at": "2024-07-26T10:07:25Z",
+    "is_enabled": true
+  },
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "### What is the issue with the HTML Standard?\n\n[Attempt to populate the history entry's document](https://html.spec.whatwg.org/multipage/browsing-the-web.html#attempt-to-populate-the-history-entry's-document) does this for a response with `Content-Disposition: attachment`:\n\n> Let *targetAllowsDownloading* be false if *navigationParams*'s final sandboxing flag set has the sandboxed downloads browsing context flag set; otherwise true.\n\nThe final sandboxing flag set includes the CSP-derived sandboxing flags of the response. So if an attachment is served with a `sandbox` directive that lacks `allow-downloads`, the spec blocks the download, even for a top-level navigation from a page without sandboxing:\n\n```http\nContent-Disposition: attachment; filename=example.zip\nContent-Security-Policy: sandbox\n```\n\nChrome 159 and Firefox 162 both download this response, in a top-level navigable and in an iframe without a `sandbox` attribute. Both block it in an iframe with a `sandbox` attribute that lacks `allow-downloads`. I haven't tested Safari.\n\nGitHub uses these headers for its source archives. For example, the \"Source code\" links on https://github.com/philc/vimium/releases/tag/v2.4.2 lead to responses with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`. Following the spec breaks those downloads.\n\nThis looks like an unintended change in #6315. Before that, \"allowed to download\" checked the sandboxing flags of the browsing context being navigated, which did not include the CSP of the response. That also matches [the intent described in #4293](https://github.com/whatwg/html/pull/4293#discussion_r376263150), which added the check.\n\nCould *targetAllowsDownloading* use *targetSnapshotParams*'s sandboxing flags instead? That would match Chrome and Firefox in the cases above.\n\nThe existing WPT tests for sandboxed downloads (`iframe_sandbox_*_download_*`) only use the `sandbox` attribute, so they don't cover this case.",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13468/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13468/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

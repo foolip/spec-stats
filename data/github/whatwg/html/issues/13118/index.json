@@ -65,18 +65,22 @@
       "archived_by": null
     }
   ],
-  "state": "open",
+  "state": "closed",
   "locked": false,
   "assignees": [],
   "milestone": null,
   "comments": 1,
   "created_at": "2026-10-24T07:30:30Z",
-  "updated_at": "2026-12-17T09:22:41Z",
-  "closed_at": null,
+  "updated_at": "2026-12-17T15:59:27Z",
+  "closed_at": "2026-12-17T15:59:27Z",
   "author_association": "NONE",
   "issue_field_values": [],
   "type": null,
-  "status": null,
+  "status": {
+    "id": 6,
+    "name": "Not planned",
+    "category": "not_planned"
+  },
   "active_lock_reason": null,
   "sub_issues_summary": {
     "total": 0,
@@ -90,7 +94,27 @@
     "total_blocking": 0
   },
   "body": "The [close-the-dialog algorithm](https://html.spec.whatwg.org/multipage/interactive-elements.html#close-the-dialog) restores `previously focused element` if non-null, but does nothing with focus when it is null. If focus is inside the dialog when it closes, this leaves the focused area inside a closed dialog until the [asynchronous focus fixup rule](https://html.spec.whatwg.org/multipage/webappapis.html#focus-fixup-rule) runs. In the meantime, keyboard events can be lost because the active element is no longer focusable.\n\nReproduction:\n\n```html\n<dialog><input></dialog>\n<script>\n  const dialog = document.querySelector('dialog');\n  const input = document.querySelector('input');\n  dialog.showModal();\n  input.focus();\n  dialog.close();\n  console.log(document.activeElement === input); // true\n  setTimeout(() => console.log(document.activeElement === document.body), 150); // true\n</script>\n```\n\nChromium, Firefox, and WebKit all leave the input active immediately after `close()`, then change `document.activeElement` to `body` later. A [Chromium change](https://chromium-review.googlesource.com/c/chromium/src/+/8644932) adds a synchronous regression test for this case.\n\nCould the dialog-close steps run the [focusing steps](https://html.spec.whatwg.org/multipage/interaction.html#focusing-steps) for the document's viewport when `previously focused element` is null **and** the focused area's DOM anchor is a shadow-including inclusive descendant of the dialog? This uses the existing focus model rather than introducing a separate notion of \"clearing\" focus, and preserves focus when it has already moved elsewhere.\n",
-  "closed_by": null,
+  "closed_by": {
+    "login": "hjanuschka",
+    "id": 2891702,
+    "node_id": "MDQ6VXNlcjI4OTE3MDI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/2891702?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/hjanuschka",
+    "html_url": "https://github.com/hjanuschka",
+    "followers_url": "https://api.github.com/users/hjanuschka/followers",
+    "following_url": "https://api.github.com/users/hjanuschka/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hjanuschka/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/hjanuschka/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hjanuschka/subscriptions",
+    "organizations_url": "https://api.github.com/users/hjanuschka/orgs",
+    "repos_url": "https://api.github.com/users/hjanuschka/repos",
+    "events_url": "https://api.github.com/users/hjanuschka/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/hjanuschka/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/html/issues/13118/reactions",
     "total_count": 0,
@@ -105,6 +129,6 @@
   },
   "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13118/timeline",
   "performed_via_github_app": null,
-  "state_reason": null,
+  "state_reason": "not_planned",
   "pinned_comment": null
 }
