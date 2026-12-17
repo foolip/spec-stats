@@ -45,5 +45,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7790596490",
+    "html_url": "https://github.com/whatwg/html/issues/13351#issuecomment-7790596490",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13351",
+    "id": 7790596490,
+    "node_id": "IC_kwDOALaj488AAAAB0FsRig",
+    "user": {
+      "login": "zcorpan",
+      "id": 244772,
+      "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zcorpan",
+      "html_url": "https://github.com/zcorpan",
+      "followers_url": "https://api.github.com/users/zcorpan/followers",
+      "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+      "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+      "repos_url": "https://api.github.com/users/zcorpan/repos",
+      "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-17T00:34:00Z",
+    "updated_at": "2026-12-17T00:48:21Z",
+    "body": "I looked for real-world code where the two models for script-created `CommandEvent`, `ToggleEvent` and `SubmitEvent` would differ, which needs shadow trees to be involved, and found none. I think following `FocusEvent` (the constructors set relatedTarget, the getters return it) is web compatible. The caveat is that the data can only bound rare patterns.\n\n<details>\n<summary>AI summary of the research (<a href=\"https://github.com/zcorpan/submitevent-compat-13351\">zcorpan/submitevent-compat-13351</a>)</summary>\n\nIn the HTTP Archive 2026-12-01 crawl, I scanned script and HTML bodies for the three constructors in the top-10k sample (7,042 mobile and 5,882 desktop root pages) and the mobile rank = 100000 bucket (35,710 root pages). I also scanned 3,743 npm packages and public code search, and code-reviewed the non-test calls that pass `submitter`/`source`.\n\n| | Code patterns | Case 1 (not dispatched) | Case 2 (truncated) | Case 3/4 (retargeted or null) |\n|---|---|---|---|---|\n| HTTP Archive | 11 | 0 | 0 | 0 |\n\nEvery hit is same-tree, detached, or has the value equal to the target. Custom buttons pass their host to their `closest(\"form\")`. None is composed, and no `ToggleEvent` passes `source`. The upper ends of the 95% intervals are 0.0524% of top-10k and 0.0103% of rank-bucket mobile root pages.\n\nChrome 152–154 stable shipped effectively this model for all three events, `submitter` nulling included, for six weeks. The bugs behind Chrome 155 and 156 were repros, not site reports. The reads after dispatch that do exist (e.g. `aspnet-client-validation`) are on UA-fired submit events. This issue covers those, and Chromium's `SubmitEventSubmitterReadAfterShadowDispatch` counter measures them.\n\nDetails and suggested use counters: [README](https://github.com/zcorpan/submitevent-compat-13351#readme).\n\n<details><summary>Why only the roughly top 100k sites' root pages</summary>\n\nWe didn't check the rank = 1,000,000 bucket. Every hit in the top 100k came from a shared component library or platform app (IKEA's Skapa, Shopify apps, Conform, Lit design systems), and each was same-tree, detached, or had the value equal to the target. Those libraries would also be most of what the long tail ships, and the npm scan found no case 1 or 2 in them either. A bigger slice would tighten the bound from ~0.01% to ~0.001% of root pages, but I don't think it would turn up a new pattern. What's left is code a regex can't find (init objects built elsewhere, components placed inside someone else's shadow root), and use counters measure that better than another scan would.\n</details>\n</details>\n",
+    "author_association": "MEMBER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7790596490/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
