@@ -421,5 +421,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7848562652",
+    "html_url": "https://github.com/whatwg/html/issues/13381#issuecomment-7848562652",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13381",
+    "id": 7848562652,
+    "node_id": "IC_kwDOALaj488AAAAB08-P3A",
+    "user": {
+      "login": "trusktr",
+      "id": 297678,
+      "node_id": "MDQ6VXNlcjI5NzY3OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/297678?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/trusktr",
+      "html_url": "https://github.com/trusktr",
+      "followers_url": "https://api.github.com/users/trusktr/followers",
+      "following_url": "https://api.github.com/users/trusktr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/trusktr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/trusktr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/trusktr/subscriptions",
+      "organizations_url": "https://api.github.com/users/trusktr/orgs",
+      "repos_url": "https://api.github.com/users/trusktr/repos",
+      "events_url": "https://api.github.com/users/trusktr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/trusktr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-18T17:43:06Z",
+    "updated_at": "2026-12-18T17:46:03Z",
+    "body": "\n> `myHeading.matches(':heading(4)')`\n\nThat should return what is expected. The mental model: \"if this element were rendered (if it is in the flat tree) would it be an h4?\". In this case it isn't rendered, but if the parent had no shadow root then it would be an h4. If the element gets slotted then it would be relative to the slot.\n\nWhen building a custom element, I always (so far) skip nodes that aren't in the flat tree, for example I skip those not assigned to my shadow root slots.\n\n> the [same ancestry relationship](https://dom.spec.whatwg.org/?utm_source=chatgpt.com#:~:text=A%20node%E2%80%99s%20get%20the%20parent%20algorithm) \n\nFor .matches(h4) I imagine it would do that conceptually: look up the flat parent (assigned slot or shadow root host), falling back to regular parent if no flat parent.\n\nFor a \"slot aware\" traversal downward that doesn't skip any nodes in the entire DOM (i.e. regardless if they are in the flat tree or not), it would be something like this off the top of my head:\n\n\n- for .children of node\n  - if child is assigned to a slot, skip\n  - else, call visitor, recurse to child\n- if node is a slot,\n  - for .assignedNodes of node\n    - call visitor, recurse to child\n- if node has a shadowRoot, recurse to shadowRoot\n\nDecisions would be needed: traverse the shadow before children? Or after? Traverse slot assigned nodes before children? Or after?\n",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7848562652/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

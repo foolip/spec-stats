@@ -1,0 +1,147 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4980024969",
+    "pull_request_review_id": 6413861649,
+    "id": 4980024969,
+    "node_id": "PRRC_kwDOALaj488AAAABKNUmiQ",
+    "diff_hunk": "@@ -148681,6 +148680,38 @@ dictionary <dfn dictionary>StorageEventInit</dfn> : <span>EventInit</span> {\n   </ol>\n   </div>\n \n+  <div algorithm>\n+  <p>To <dfn>limit the nesting depth</dfn> of an <span>insertion location</span>\n+  (<var>targetParent</var>, <var>referenceChild</var>):</p>\n+\n+  <ol>\n+   <li><p>If the <span>stack of open elements</span> has 512 or fewer elements, then return\n+   (<var>targetParent</var>, <var>referenceChild</var>).</p></li>\n+\n+   <li><p>Let <var>deepestParent</var> be the 512th element of the <span>stack of open\n+   elements</span>, counting from its topmost node (the <code>html</code> element).</p></li>\n+\n+   <li><p>If <var>targetParent</var> is not in the <span>stack of open elements</span>, or\n+   <var>targetParent</var> is <var>deepestParent</var> or is above <var>deepestParent</var> in the\n+   <span>stack of open elements</span>, then return (<var>targetParent</var>,\n+   <var>referenceChild</var>).</p></li>\n+\n+   <li><p><span>Parse error</span>.</p></li>\n+\n+   <li><p>Return (<var>deepestParent</var>, null).</p></li>\n+  </ol>\n+\n+  <p class=\"note\">This bounds the depth of the element tree built by the parser: an element is\n+  never inserted as a child of an element that already has 512 ancestors, so elements nest at most\n+  513 levels deep, counting the <code>html</code> element. An element that would have been deeper\n+  is instead inserted as a sibling of the element that would have been its parent, rather than\n+  being dropped. It is still pushed onto the <span>stack of open elements</span>, which this\n+  algorithm does not bound, so a later end tag still closes the element it was written for. Text\n+  and comments are not subject to the limit. The limit exists for compatibility with existing\n+  content, in particular HTML email, which can nest elements hundreds of levels deep, and matches\n+  what implementations have shipped for many years.</p>",
+    "path": "source",
+    "commit_id": "4c155bb782edbf96ea34e4e65f3d0290793d715f",
+    "original_commit_id": "4c155bb782edbf96ea34e4e65f3d0290793d715f",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "I don't think we need this note. The algorithm already explains this in fewer words.",
+    "created_at": "2026-12-18T16:14:49Z",
+    "updated_at": "2026-12-18T16:14:49Z",
+    "html_url": "https://github.com/whatwg/html/pull/13480#discussion_r4980024969",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13480",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4980024969"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13480#discussion_r4980024969"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13480"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4980024969/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": null,
+    "original_line": 148712,
+    "side": "RIGHT",
+    "author_association": "MEMBER",
+    "original_position": 51,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4980885128",
+    "pull_request_review_id": 6414984427,
+    "id": 4980885128,
+    "node_id": "PRRC_kwDOALaj488AAAABKOJGiA",
+    "diff_hunk": "@@ -148681,6 +148680,38 @@ dictionary <dfn dictionary>StorageEventInit</dfn> : <span>EventInit</span> {\n   </ol>\n   </div>\n \n+  <div algorithm>\n+  <p>To <dfn>limit the nesting depth</dfn> of an <span>insertion location</span>\n+  (<var>targetParent</var>, <var>referenceChild</var>):</p>\n+\n+  <ol>\n+   <li><p>If the <span>stack of open elements</span> has 512 or fewer elements, then return\n+   (<var>targetParent</var>, <var>referenceChild</var>).</p></li>\n+\n+   <li><p>Let <var>deepestParent</var> be the 512th element of the <span>stack of open\n+   elements</span>, counting from its topmost node (the <code>html</code> element).</p></li>\n+\n+   <li><p>If <var>targetParent</var> is not in the <span>stack of open elements</span>, or\n+   <var>targetParent</var> is <var>deepestParent</var> or is above <var>deepestParent</var> in the\n+   <span>stack of open elements</span>, then return (<var>targetParent</var>,\n+   <var>referenceChild</var>).</p></li>\n+\n+   <li><p><span>Parse error</span>.</p></li>\n+\n+   <li><p>Return (<var>deepestParent</var>, null).</p></li>\n+  </ol>\n+\n+  <p class=\"note\">This bounds the depth of the element tree built by the parser: an element is\n+  never inserted as a child of an element that already has 512 ancestors, so elements nest at most\n+  513 levels deep, counting the <code>html</code> element. An element that would have been deeper\n+  is instead inserted as a sibling of the element that would have been its parent, rather than\n+  being dropped. It is still pushed onto the <span>stack of open elements</span>, which this\n+  algorithm does not bound, so a later end tag still closes the element it was written for. Text\n+  and comments are not subject to the limit. The limit exists for compatibility with existing\n+  content, in particular HTML email, which can nest elements hundreds of levels deep, and matches\n+  what implementations have shipped for many years.</p>",
+    "path": "source",
+    "commit_id": "4c155bb782edbf96ea34e4e65f3d0290793d715f",
+    "original_commit_id": "4c155bb782edbf96ea34e4e65f3d0290793d715f",
+    "user": {
+      "login": "cathiechen",
+      "id": 16013086,
+      "node_id": "MDQ6VXNlcjE2MDEzMDg2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16013086?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/cathiechen",
+      "html_url": "https://github.com/cathiechen",
+      "followers_url": "https://api.github.com/users/cathiechen/followers",
+      "following_url": "https://api.github.com/users/cathiechen/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cathiechen/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/cathiechen/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cathiechen/subscriptions",
+      "organizations_url": "https://api.github.com/users/cathiechen/orgs",
+      "repos_url": "https://api.github.com/users/cathiechen/repos",
+      "events_url": "https://api.github.com/users/cathiechen/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/cathiechen/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Done, thanks!",
+    "created_at": "2026-12-18T17:24:22Z",
+    "updated_at": "2026-12-18T17:24:22Z",
+    "html_url": "https://github.com/whatwg/html/pull/13480#discussion_r4980885128",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13480",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4980885128"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13480#discussion_r4980885128"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13480"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4980885128/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": null,
+    "original_line": 148712,
+    "side": "RIGHT",
+    "in_reply_to_id": 4980024969,
+    "author_association": "NONE",
+    "original_position": 51,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]
