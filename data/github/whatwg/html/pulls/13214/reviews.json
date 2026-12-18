@@ -1,0 +1,86 @@
+[
+  {
+    "id": 6409802583,
+    "node_id": "PRR_kwDOALaj488AAAABfg3TVw",
+    "user": {
+      "login": "keithamus",
+      "id": 118266,
+      "node_id": "MDQ6VXNlcjExODI2Ng==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/118266?u=cb73e8b261193219f103313a1d177da743e421da&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/keithamus",
+      "html_url": "https://github.com/keithamus",
+      "followers_url": "https://api.github.com/users/keithamus/followers",
+      "following_url": "https://api.github.com/users/keithamus/following{/other_user}",
+      "gists_url": "https://api.github.com/users/keithamus/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/keithamus/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/keithamus/subscriptions",
+      "organizations_url": "https://api.github.com/users/keithamus/orgs",
+      "repos_url": "https://api.github.com/users/keithamus/repos",
+      "events_url": "https://api.github.com/users/keithamus/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/keithamus/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Yeah this LGTM. Consider Mozilla interested.",
+    "state": "APPROVED",
+    "html_url": "https://github.com/whatwg/html/pull/13214#pullrequestreview-6409802583",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13214",
+    "author_association": "MEMBER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13214#pullrequestreview-6409802583"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13214"
+      }
+    },
+    "submitted_at": "2026-12-18T11:41:20Z",
+    "commit_id": "c392a95039e24a56fa3bd0e9a941bf0e52e91d6a"
+  },
+  {
+    "id": 6410534017,
+    "node_id": "PRR_kwDOALaj488AAAABfhj8gQ",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?u=5d39bb7a31325e2905672ce29876c4c00e2a152e&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "AI found two things that need some work. For 1 I wonder if this regressed earlier and I'm also not a 100% sure on what the desired behavior is, but it does seem like it needs fixing or a follow-up.\n\n1. Upgrade the elements whose registry the [registry loop](https://github.com/whatwg/html/blob/c392a95039e24a56fa3bd0e9a941bf0e52e91d6a/source#L151592) sets, as `CustomElementRegistry`'s `initialize()` does. Insertion only tries to upgrade connected elements. With a disconnected target, a custom element rescued from under a removed non-formatting element therefore stays undefined, while one parsed directly gets an upgrade reaction. For example, `setHTMLUnsafe()` on a detached element with `removeElements: [\"span\"]` and `<b><span><p><x-foo></b>`. Main behaves the same, so this isn't a regression.\n2. The PR description is out of date. Since 397c1b52f, `newElement` is created before `lastNode` is inserted only when the action is Remove, and in that case no constructor runs. So \"Creates the new formatting element … before inserting `lastNode`\" holds only for Remove, and the sentence saying the new element's constructor now runs before `lastNode` is inserted no longer applies. The test numbers have also drifted from the WPT PR description, so naming the tests would be more robust.\n",
+    "state": "APPROVED",
+    "html_url": "https://github.com/whatwg/html/pull/13214#pullrequestreview-6410534017",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13214",
+    "author_association": "MEMBER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13214#pullrequestreview-6410534017"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13214"
+      }
+    },
+    "submitted_at": "2026-12-18T12:36:48Z",
+    "commit_id": "c392a95039e24a56fa3bd0e9a941bf0e52e91d6a"
+  }
+]
