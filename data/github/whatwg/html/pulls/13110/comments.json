@@ -1,0 +1,438 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987354252",
+    "pull_request_review_id": 6422946541,
+    "id": 4987354252,
+    "node_id": "PRRC_kwDOALaj488AAAABKUT8jA",
+    "diff_hunk": "@@ -95220,6 +95228,24 @@ dictionary <dfn dictionary>DragEventInit</dfn> : <span>MouseEventInit</span> {\n \n   <div w-nodev>\n \n+  <div algorithm>\n+  <p>To <dfn export>create an opaque origin</dfn> given <var>source</var> (an\n+  <span>origin</span> or null):</p>\n+\n+  <ol>\n+   <li><p>Let <var>precursor</var> be null.</p></li>\n+\n+   <li><p>If <var>source</var> is a <span data-x=\"concept-origin-tuple\">tuple origin</span>, then\n+   set <var>precursor</var> to <var>source</var>.</p></li>\n+\n+   <li><p>Otherwise, if <var>source</var> is non-null, then set <var>precursor</var> to\n+   <var>source</var>'s <span data-x=\"concept-origin-precursor\">precursor origin</span>.</p></li>\n+\n+   <li><p>Return a new <span data-x=\"concept-origin-opaque\">opaque origin</span> whose <span\n+   data-x=\"concept-origin-precursor\">precursor origin</span> is <var>precursor</var>.</p></li>",
+    "path": "source",
+    "commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "original_commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "I think using early returns here would be clearer, even though that means we end up creating an opaque origin twice. Because then we have only two steps with only one step branching on _source_.",
+    "created_at": "2026-12-19T10:16:58Z",
+    "updated_at": "2026-12-19T10:19:32Z",
+    "html_url": "https://github.com/whatwg/html/pull/13110#discussion_r4987354252",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13110",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4987354252"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13110#discussion_r4987354252"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13110"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987354252/reactions",
+      "total_count": 1,
+      "+1": 1,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 95245,
+    "original_line": 95245,
+    "side": "RIGHT",
+    "author_association": "MEMBER",
+    "original_position": 46,
+    "position": 46,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987361727",
+    "pull_request_review_id": 6422946541,
+    "id": 4987361727,
+    "node_id": "PRRC_kwDOALaj488AAAABKUUZvw",
+    "diff_hunk": "@@ -120002,6 +120030,33 @@ document.querySelector(\"button\").addEventListener(\"click\", bound);\n    data-x=\"concept-url-scheme\">scheme</span> is \"<code data-x=\"\">data</code>\", then return\n    false.</p></li>\n \n+   <li>\n+    <p>If <var>environment</var>'s <span>top-level creation URL</span> <span>matches\n+    <code>about:blank</code></span> and <var>environment</var>'s <span>top-level origin</span> is\n+    non-null:</p>\n+\n+    <ol>\n+     <li><p>Let <var>origin</var> be <var>environment</var>'s <span>top-level\n+     origin</span>.</p></li>\n+\n+     <li><p>If <var>origin</var> is an <span data-x=\"concept-origin-opaque\">opaque origin</span>\n+     whose <span data-x=\"concept-origin-precursor\">precursor origin</span> is non-null, then set\n+     <var>origin</var> to <var>origin</var>'s <span data-x=\"concept-origin-precursor\">precursor\n+     origin</span>.</p></li>\n+\n+     <li><p>Return true if the result of <span>Is origin potentially trustworthy?</span> given\n+     <var>origin</var> is \"<code data-x=\"\">Potentially Trustworthy</code>\"; otherwise\n+     false.</p></li>\n+    </ol>\n+\n+    <p class=\"note\">A top-level <code>about:blank</code> <code>Document</code> can inherit its <span\n+    data-x=\"concept-document-origin\">origin</span> from another <code>Document</code>, so its\n+    <span>top-level creation URL</span> alone is not enough to determine whether it is a\n+    <span>secure context</span>. For example, a popup that a page on <code\n+    data-x=\"\">http://example.com/</code> navigates to <code>about:blank</code> is not a <span>secure\n+    context</span>, even though <code>about:blank</code> is a potentially trustworthy URL.</p>",
+    "path": "source",
+    "commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "original_commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Is storing this inside the origin really the only way? Don't we have all the relevant information to determine this at navigation time?",
+    "created_at": "2026-12-19T10:19:28Z",
+    "updated_at": "2026-12-19T10:19:32Z",
+    "html_url": "https://github.com/whatwg/html/pull/13110#discussion_r4987361727",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13110",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4987361727"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13110#discussion_r4987361727"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13110"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987361727/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 120052,
+    "original_start_line": 120052,
+    "start_side": "RIGHT",
+    "line": 120057,
+    "original_line": 120057,
+    "side": "RIGHT",
+    "author_association": "MEMBER",
+    "original_position": 157,
+    "position": 157,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987430665",
+    "pull_request_review_id": 6423033524,
+    "id": 4987430665,
+    "node_id": "PRRC_kwDOALaj488AAAABKUYnCQ",
+    "diff_hunk": "@@ -120002,6 +120030,33 @@ document.querySelector(\"button\").addEventListener(\"click\", bound);\n    data-x=\"concept-url-scheme\">scheme</span> is \"<code data-x=\"\">data</code>\", then return\n    false.</p></li>\n \n+   <li>\n+    <p>If <var>environment</var>'s <span>top-level creation URL</span> <span>matches\n+    <code>about:blank</code></span> and <var>environment</var>'s <span>top-level origin</span> is\n+    non-null:</p>\n+\n+    <ol>\n+     <li><p>Let <var>origin</var> be <var>environment</var>'s <span>top-level\n+     origin</span>.</p></li>\n+\n+     <li><p>If <var>origin</var> is an <span data-x=\"concept-origin-opaque\">opaque origin</span>\n+     whose <span data-x=\"concept-origin-precursor\">precursor origin</span> is non-null, then set\n+     <var>origin</var> to <var>origin</var>'s <span data-x=\"concept-origin-precursor\">precursor\n+     origin</span>.</p></li>\n+\n+     <li><p>Return true if the result of <span>Is origin potentially trustworthy?</span> given\n+     <var>origin</var> is \"<code data-x=\"\">Potentially Trustworthy</code>\"; otherwise\n+     false.</p></li>\n+    </ol>\n+\n+    <p class=\"note\">A top-level <code>about:blank</code> <code>Document</code> can inherit its <span\n+    data-x=\"concept-document-origin\">origin</span> from another <code>Document</code>, so its\n+    <span>top-level creation URL</span> alone is not enough to determine whether it is a\n+    <span>secure context</span>. For example, a popup that a page on <code\n+    data-x=\"\">http://example.com/</code> navigates to <code>about:blank</code> is not a <span>secure\n+    context</span>, even though <code>about:blank</code> is a potentially trustworthy URL.</p>",
+    "path": "source",
+    "commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "original_commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "user": {
+      "login": "shannonbooth",
+      "id": 35911232,
+      "node_id": "MDQ6VXNlcjM1OTExMjMy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/35911232?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/shannonbooth",
+      "html_url": "https://github.com/shannonbooth",
+      "followers_url": "https://api.github.com/users/shannonbooth/followers",
+      "following_url": "https://api.github.com/users/shannonbooth/following{/other_user}",
+      "gists_url": "https://api.github.com/users/shannonbooth/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/shannonbooth/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/shannonbooth/subscriptions",
+      "organizations_url": "https://api.github.com/users/shannonbooth/orgs",
+      "repos_url": "https://api.github.com/users/shannonbooth/repos",
+      "events_url": "https://api.github.com/users/shannonbooth/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/shannonbooth/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "To match the chromium / firefox behaviour it needs to be stored _somewhere_ since otherwise sandboxing loses information. The Webkit model is much simpler to reason about in comparison. I tried looking into alternatives, but I couldn't find any other way to match their behaviour.\r\n\r\nOther place I was thinking of at one stage was if policy container made sense, but both Firefox and Chromium do indeed seem to store it on an origin representation.",
+    "created_at": "2026-12-19T10:41:31Z",
+    "updated_at": "2026-12-19T10:41:31Z",
+    "html_url": "https://github.com/whatwg/html/pull/13110#discussion_r4987430665",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13110",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4987430665"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13110#discussion_r4987430665"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13110"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987430665/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 120052,
+    "original_start_line": 120052,
+    "start_side": "RIGHT",
+    "line": 120057,
+    "original_line": 120057,
+    "side": "RIGHT",
+    "in_reply_to_id": 4987361727,
+    "author_association": "MEMBER",
+    "original_position": 157,
+    "position": 157,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987447328",
+    "pull_request_review_id": 6423053952,
+    "id": 4987447328,
+    "node_id": "PRRC_kwDOALaj488AAAABKUZoIA",
+    "diff_hunk": "@@ -120002,6 +120030,33 @@ document.querySelector(\"button\").addEventListener(\"click\", bound);\n    data-x=\"concept-url-scheme\">scheme</span> is \"<code data-x=\"\">data</code>\", then return\n    false.</p></li>\n \n+   <li>\n+    <p>If <var>environment</var>'s <span>top-level creation URL</span> <span>matches\n+    <code>about:blank</code></span> and <var>environment</var>'s <span>top-level origin</span> is\n+    non-null:</p>\n+\n+    <ol>\n+     <li><p>Let <var>origin</var> be <var>environment</var>'s <span>top-level\n+     origin</span>.</p></li>\n+\n+     <li><p>If <var>origin</var> is an <span data-x=\"concept-origin-opaque\">opaque origin</span>\n+     whose <span data-x=\"concept-origin-precursor\">precursor origin</span> is non-null, then set\n+     <var>origin</var> to <var>origin</var>'s <span data-x=\"concept-origin-precursor\">precursor\n+     origin</span>.</p></li>\n+\n+     <li><p>Return true if the result of <span>Is origin potentially trustworthy?</span> given\n+     <var>origin</var> is \"<code data-x=\"\">Potentially Trustworthy</code>\"; otherwise\n+     false.</p></li>\n+    </ol>\n+\n+    <p class=\"note\">A top-level <code>about:blank</code> <code>Document</code> can inherit its <span\n+    data-x=\"concept-document-origin\">origin</span> from another <code>Document</code>, so its\n+    <span>top-level creation URL</span> alone is not enough to determine whether it is a\n+    <span>secure context</span>. For example, a popup that a page on <code\n+    data-x=\"\">http://example.com/</code> navigates to <code>about:blank</code> is not a <span>secure\n+    context</span>, even though <code>about:blank</code> is a potentially trustworthy URL.</p>",
+    "path": "source",
+    "commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "original_commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Why can't we store a secure context bit upon creation? It seems fragile to derive it in this way because that means that if we have other state that ends up still getting lost in the same way.\r\n\r\n(I have often thought that we need something slightly larger than origin that also encompasses partitioning and maybe some other bits.)",
+    "created_at": "2026-12-19T10:46:26Z",
+    "updated_at": "2026-12-19T10:46:27Z",
+    "html_url": "https://github.com/whatwg/html/pull/13110#discussion_r4987447328",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13110",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4987447328"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13110#discussion_r4987447328"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13110"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987447328/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 120052,
+    "original_start_line": 120052,
+    "start_side": "RIGHT",
+    "line": 120057,
+    "original_line": 120057,
+    "side": "RIGHT",
+    "in_reply_to_id": 4987361727,
+    "author_association": "MEMBER",
+    "original_position": 157,
+    "position": 157,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987712459",
+    "pull_request_review_id": 6423384190,
+    "id": 4987712459,
+    "node_id": "PRRC_kwDOALaj488AAAABKUpzyw",
+    "diff_hunk": "@@ -120002,6 +120030,33 @@ document.querySelector(\"button\").addEventListener(\"click\", bound);\n    data-x=\"concept-url-scheme\">scheme</span> is \"<code data-x=\"\">data</code>\", then return\n    false.</p></li>\n \n+   <li>\n+    <p>If <var>environment</var>'s <span>top-level creation URL</span> <span>matches\n+    <code>about:blank</code></span> and <var>environment</var>'s <span>top-level origin</span> is\n+    non-null:</p>\n+\n+    <ol>\n+     <li><p>Let <var>origin</var> be <var>environment</var>'s <span>top-level\n+     origin</span>.</p></li>\n+\n+     <li><p>If <var>origin</var> is an <span data-x=\"concept-origin-opaque\">opaque origin</span>\n+     whose <span data-x=\"concept-origin-precursor\">precursor origin</span> is non-null, then set\n+     <var>origin</var> to <var>origin</var>'s <span data-x=\"concept-origin-precursor\">precursor\n+     origin</span>.</p></li>\n+\n+     <li><p>Return true if the result of <span>Is origin potentially trustworthy?</span> given\n+     <var>origin</var> is \"<code data-x=\"\">Potentially Trustworthy</code>\"; otherwise\n+     false.</p></li>\n+    </ol>\n+\n+    <p class=\"note\">A top-level <code>about:blank</code> <code>Document</code> can inherit its <span\n+    data-x=\"concept-document-origin\">origin</span> from another <code>Document</code>, so its\n+    <span>top-level creation URL</span> alone is not enough to determine whether it is a\n+    <span>secure context</span>. For example, a popup that a page on <code\n+    data-x=\"\">http://example.com/</code> navigates to <code>about:blank</code> is not a <span>secure\n+    context</span>, even though <code>about:blank</code> is a potentially trustworthy URL.</p>",
+    "path": "source",
+    "commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "original_commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "user": {
+      "login": "shannonbooth",
+      "id": 35911232,
+      "node_id": "MDQ6VXNlcjM1OTExMjMy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/35911232?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/shannonbooth",
+      "html_url": "https://github.com/shannonbooth",
+      "followers_url": "https://api.github.com/users/shannonbooth/followers",
+      "following_url": "https://api.github.com/users/shannonbooth/following{/other_user}",
+      "gists_url": "https://api.github.com/users/shannonbooth/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/shannonbooth/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/shannonbooth/subscriptions",
+      "organizations_url": "https://api.github.com/users/shannonbooth/orgs",
+      "repos_url": "https://api.github.com/users/shannonbooth/repos",
+      "events_url": "https://api.github.com/users/shannonbooth/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/shannonbooth/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "> Why can't we store a secure context bit upon creation\r\n\r\nStore this bit on what sorry? But yeah, we do only need a \"is secure\" bit technically for what this achieves, the full precursor does include more information than is needed than to determine \"is secure context\", but I did think the full precursor was a nice concept, since the realisation I came to working on this is that the precursor can be helpful for things like process selection for site isolation, though maybe I am being too implementer brained there since it's not observable.",
+    "created_at": "2026-12-19T11:58:53Z",
+    "updated_at": "2026-12-19T11:58:53Z",
+    "html_url": "https://github.com/whatwg/html/pull/13110#discussion_r4987712459",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13110",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4987712459"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13110#discussion_r4987712459"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13110"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987712459/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 120052,
+    "original_start_line": 120052,
+    "start_side": "RIGHT",
+    "line": 120057,
+    "original_line": 120057,
+    "side": "RIGHT",
+    "in_reply_to_id": 4987361727,
+    "author_association": "MEMBER",
+    "original_position": 157,
+    "position": 157,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987788255",
+    "pull_request_review_id": 6423478616,
+    "id": 4987788255,
+    "node_id": "PRRC_kwDOALaj488AAAABKUub3w",
+    "diff_hunk": "@@ -120002,6 +120030,33 @@ document.querySelector(\"button\").addEventListener(\"click\", bound);\n    data-x=\"concept-url-scheme\">scheme</span> is \"<code data-x=\"\">data</code>\", then return\n    false.</p></li>\n \n+   <li>\n+    <p>If <var>environment</var>'s <span>top-level creation URL</span> <span>matches\n+    <code>about:blank</code></span> and <var>environment</var>'s <span>top-level origin</span> is\n+    non-null:</p>\n+\n+    <ol>\n+     <li><p>Let <var>origin</var> be <var>environment</var>'s <span>top-level\n+     origin</span>.</p></li>\n+\n+     <li><p>If <var>origin</var> is an <span data-x=\"concept-origin-opaque\">opaque origin</span>\n+     whose <span data-x=\"concept-origin-precursor\">precursor origin</span> is non-null, then set\n+     <var>origin</var> to <var>origin</var>'s <span data-x=\"concept-origin-precursor\">precursor\n+     origin</span>.</p></li>\n+\n+     <li><p>Return true if the result of <span>Is origin potentially trustworthy?</span> given\n+     <var>origin</var> is \"<code data-x=\"\">Potentially Trustworthy</code>\"; otherwise\n+     false.</p></li>\n+    </ol>\n+\n+    <p class=\"note\">A top-level <code>about:blank</code> <code>Document</code> can inherit its <span\n+    data-x=\"concept-document-origin\">origin</span> from another <code>Document</code>, so its\n+    <span>top-level creation URL</span> alone is not enough to determine whether it is a\n+    <span>secure context</span>. For example, a popup that a page on <code\n+    data-x=\"\">http://example.com/</code> navigates to <code>about:blank</code> is not a <span>secure\n+    context</span>, even though <code>about:blank</code> is a potentially trustworthy URL.</p>",
+    "path": "source",
+    "commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "original_commit_id": "0e56c8bd5e24c3a203763e10730d109769a73846",
+    "user": {
+      "login": "annevk",
+      "id": 1544111,
+      "node_id": "MDQ6VXNlcjE1NDQxMTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/annevk",
+      "html_url": "https://github.com/annevk",
+      "followers_url": "https://api.github.com/users/annevk/followers",
+      "following_url": "https://api.github.com/users/annevk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/annevk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/annevk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/annevk/subscriptions",
+      "organizations_url": "https://api.github.com/users/annevk/orgs",
+      "repos_url": "https://api.github.com/users/annevk/repos",
+      "events_url": "https://api.github.com/users/annevk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/annevk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "On the new document.\r\n\r\nIt's not clear to me that using origin to carry that bit is the right solution, because we might have other things in the future that we can't derive from the origin alone. So it seems better to fix the overall setup.\r\n\r\nIt does sound like there is potentially a hole here for agent clusters as well, not sure.",
+    "created_at": "2026-12-19T12:18:03Z",
+    "updated_at": "2026-12-19T12:18:03Z",
+    "html_url": "https://github.com/whatwg/html/pull/13110#discussion_r4987788255",
+    "pull_request_url": "https://api.github.com/repos/whatwg/html/pulls/13110",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/comments/4987788255"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/html/pull/13110#discussion_r4987788255"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/html/pulls/13110"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/pulls/comments/4987788255/reactions",
+      "total_count": 1,
+      "+1": 1,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 120052,
+    "original_start_line": 120052,
+    "start_side": "RIGHT",
+    "line": 120057,
+    "original_line": 120057,
+    "side": "RIGHT",
+    "in_reply_to_id": 4987361727,
+    "author_association": "MEMBER",
+    "original_position": 157,
+    "position": 157,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]
