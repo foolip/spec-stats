@@ -1831,5 +1831,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7911316706",
+    "html_url": "https://github.com/whatwg/html/issues/1349#issuecomment-7911316706",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/1349",
+    "id": 7911316706,
+    "node_id": "IC_kwDOALaj488AAAAB140c4g",
+    "user": {
+      "login": "noamr",
+      "id": 88566,
+      "node_id": "MDQ6VXNlcjg4NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/noamr",
+      "html_url": "https://github.com/noamr",
+      "followers_url": "https://api.github.com/users/noamr/followers",
+      "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+      "organizations_url": "https://api.github.com/users/noamr/orgs",
+      "repos_url": "https://api.github.com/users/noamr/repos",
+      "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/noamr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-21T12:01:19Z",
+    "updated_at": "2026-12-21T12:01:19Z",
+    "body": "@annevk @anttijk Taking a closer look at WebKit/WebKit#54627, I think the benchmark regressions there might not be measuring in-body stylesheet blocking:\n\n`HTMLDocumentParser::shouldWaitForBodyStylesheets()` checks `document->body() && !document->haveStylesheetsLoaded()`, and `haveStylesheetsLoaded()` checks `styleScope().hasPendingSheets()` (which includes `hasPendingSheetsBeforeBody()`). As a result, the patch pauses the parser at `<body>` whenever any `<head>` stylesheet is still loading—even on pages with no in-body stylesheets at all. (It also looks like script-inserted stylesheets in `<body>` get included in `m_elementsInBodyWithPendingSheets`.)\n\nBy contrast, Chromium only pauses the parser for parser-inserted in-body stylesheets (`!is_render_blocking` in `StyleEngine::AddPendingBlockingSheet`), leaving `<head>` stylesheets render-blocking without stalling `<body>` parsing.\nWould it be worth re-running the WebKit benchmarks with parser-blocking scoped to parser-inserted in-body stylesheets only?",
+    "author_association": "COLLABORATOR",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7911316706/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

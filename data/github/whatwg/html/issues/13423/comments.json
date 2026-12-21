@@ -45,5 +45,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7920639854",
+    "html_url": "https://github.com/whatwg/html/issues/13423#issuecomment-7920639854",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13423",
+    "id": 7920639854,
+    "node_id": "IC_kwDOALaj488AAAAB2Btfbg",
+    "user": {
+      "login": "steimelchrome",
+      "id": 78613055,
+      "node_id": "MDQ6VXNlcjc4NjEzMDU1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/78613055?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/steimelchrome",
+      "html_url": "https://github.com/steimelchrome",
+      "followers_url": "https://api.github.com/users/steimelchrome/followers",
+      "following_url": "https://api.github.com/users/steimelchrome/following{/other_user}",
+      "gists_url": "https://api.github.com/users/steimelchrome/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/steimelchrome/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/steimelchrome/subscriptions",
+      "organizations_url": "https://api.github.com/users/steimelchrome/orgs",
+      "repos_url": "https://api.github.com/users/steimelchrome/repos",
+      "events_url": "https://api.github.com/users/steimelchrome/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/steimelchrome/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-21T17:25:33Z",
+    "updated_at": "2026-12-21T17:25:33Z",
+    "body": "Thanks for the feedback, @smaug----! Two key distinctions from Document Picture-in-Picture:\n\n### 1. Security model vs. Document PiP\n\nDocument PiP is intentionally unpermissioned (any site can open one on a user gesture), which is why it relies heavily on opener lifecycle coupling and `about:blank` to limit abuse. This proposal does not allow arbitrary windows to become always-on-top:\n\n* **Explicit permission bar:** Elevation requires an explicit, revocable `window-management` permission (plus Permissions Policy, blocking third-party iframes by default) and transient user activation. Without permission, `alwaysOnTop=true` silently falls back to a regular popup.\n* **Matching floating-window mitigations:** Even with permission, the popup carries the same anti-spoofing and clickjacking safeguards as Document PiP: always-visible non-spoofable origin chrome (updated across navigations), clamped min/max size bounds, disabled `moveTo`/`moveBy`, activation-gated `resizeTo`/`resizeBy`, no maximize or fullscreen, occlusion protections, an always-visible close control, and UA discretion for limits (e.g., per-origin concurrency caps) or un-pin controls.\n\n### 2. Opener lifecycle coupling\n\nAgreed that an opener is still needed to launch the window initially. The friction with Document PiP is that the opener tab has to stay open and un-navigated for the entire duration of the floating window:\n\n* In workflows like taking notes alongside a separate desktop meeting app, monitoring live logs while working in an IDE, or keeping a timer/scratchpad pinned, users naturally close or reuse the launching tab (or close the main browser window) once the companion window is open. With Document PiP, closing or navigating that opener tab immediately destroys the floating window.\n* Being restricted to `about:blank` also means Document PiP cannot natively host standalone navigations (such as multi-page tools or SSO/OAuth flows) without awkward iframe workarounds.\n\nWe also have a Mozilla standards-positions issue open at https://github.com/mozilla/standards-positions/issues/1478 if it is helpful to continue the broader discussion there.",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7920639854/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

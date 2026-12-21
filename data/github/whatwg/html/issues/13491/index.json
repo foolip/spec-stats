@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13491",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13491/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13491/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13491/events",
+  "html_url": "https://github.com/whatwg/html/issues/13491",
+  "id": 7154423434,
+  "node_id": "I_kwDOALaj488AAAABqm_Wig",
+  "number": 13491,
+  "title": "Adoption agency: registry fix-up for disconnected targets and declarative shadow roots",
+  "user": {
+    "login": "noamr",
+    "id": 88566,
+    "node_id": "MDQ6VXNlcjg4NTY2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/noamr",
+    "html_url": "https://github.com/noamr",
+    "followers_url": "https://api.github.com/users/noamr/followers",
+    "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+    "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+    "organizations_url": "https://api.github.com/users/noamr/orgs",
+    "repos_url": "https://api.github.com/users/noamr/repos",
+    "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/noamr/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 377109529,
+      "node_id": "MDU6TGFiZWwzNzcxMDk1Mjk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20parser",
+      "name": "topic: parser",
+      "color": "009800",
+      "default": false,
+      "description": "The HTML parser and serializer, including fragment parsing and character references",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-21T11:03:33Z",
+  "updated_at": "2026-12-21T12:38:40Z",
+  "closed_at": null,
+  "author_association": "COLLABORATOR",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "In the [adoption agency algorithm](https://html.spec.whatwg.org/multipage/parsing.html#adoptionAgency) (as updated by #13214), before inserting *lastNode* into *target*, elements in *lastNode*'s subtree whose custom element registry is null have their registry set to *registry*.\n\nThere are two related follow-up questions about this registry fix-up loop (both found in #13214):\n\n### 1. Upgrading elements for disconnected targets\n\nBecause insertion only tries to upgrade connected elements, with a disconnected target a custom element rescued from under a removed non-formatting element stays undefined (its registry is set to the target's registry, yet it does not match `:defined`), whereas an element parsed directly into a detached element is constructed. For example, calling `setHTMLUnsafe()` on a detached element with `{ removeElements: [\"span\"] }` and `<b><span><p><x-foo></b>`.\n\nChrome Canary and Firefox Nightly both leave the rescued `<x-foo>` undefined in this case while constructing `<p><x-foo>` parsed directly into a detached element (Safari TP does not apply `removeElements`).\n\nShould the registry fix-up loop also try to upgrade each element whose registry it sets (matching `CustomElementRegistry`'s `initialize()`), either unconditionally or when *lastNode* is not connected after insertion?\n\n### 2. Declarative shadow roots in *lastNode*'s subtree\n\nA declarative shadow root gets its host's node document's custom element registry. If the host is below a removed formatting element, its node document is the inert document, so the shadow root's registry is null. The registry fix-up loop gives the rescued host *target*'s registry, but it only walks inclusive descendants, so it doesn't reach the shadow tree—leaving custom elements inside it without a registry even when *target* is connected (whereas without the sanitizer they would get the document's registry). For example, `setHTMLUnsafe()` with `{ removeElements: [\"b\"] }` and `<b><div><template shadowrootmode=\"open\"><x-foo></x-foo></template></b></div>`.\n\nShould the registry fix-up loop also give each shadow root in the subtree (whose registry is null and not marked to keep it null) *target*'s node document's registry, and walk its shadow-including descendants too?",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13491/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13491/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

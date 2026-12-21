@@ -1,0 +1,92 @@
+{
+  "url": "https://api.github.com/repos/whatwg/html/issues/13492",
+  "repository_url": "https://api.github.com/repos/whatwg/html",
+  "labels_url": "https://api.github.com/repos/whatwg/html/issues/13492/labels{/name}",
+  "comments_url": "https://api.github.com/repos/whatwg/html/issues/13492/comments",
+  "events_url": "https://api.github.com/repos/whatwg/html/issues/13492/events",
+  "html_url": "https://github.com/whatwg/html/issues/13492",
+  "id": 7154424015,
+  "node_id": "I_kwDOALaj488AAAABqm_Yzw",
+  "number": 13492,
+  "title": "Increment throw-on-dynamic-markup-insertion counter when invoking custom element reactions during tree construction",
+  "user": {
+    "login": "noamr",
+    "id": 88566,
+    "node_id": "MDQ6VXNlcjg4NTY2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/88566?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/noamr",
+    "html_url": "https://github.com/noamr",
+    "followers_url": "https://api.github.com/users/noamr/followers",
+    "following_url": "https://api.github.com/users/noamr/following{/other_user}",
+    "gists_url": "https://api.github.com/users/noamr/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/noamr/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/noamr/subscriptions",
+    "organizations_url": "https://api.github.com/users/noamr/orgs",
+    "repos_url": "https://api.github.com/users/noamr/repos",
+    "events_url": "https://api.github.com/users/noamr/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/noamr/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 377109529,
+      "node_id": "MDU6TGFiZWwzNzcxMDk1Mjk=",
+      "url": "https://api.github.com/repos/whatwg/html/labels/topic:%20parser",
+      "name": "topic: parser",
+      "color": "009800",
+      "default": false,
+      "description": "The HTML parser and serializer, including fragment parsing and character references",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-21T11:03:35Z",
+  "updated_at": "2026-12-21T11:03:35Z",
+  "closed_at": null,
+  "author_association": "COLLABORATOR",
+  "issue_field_values": [],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "https://html.spec.whatwg.org/multipage/parsing.html#insert-an-element-at-the-adjusted-insertion-location pushes a custom element reactions element queue before inserting the element and pops/invokes it afterward, and #13215 does the same around the [adoption agency algorithm](https://html.spec.whatwg.org/multipage/parsing.html#adoptionAgency).\n\nUnlike [create an element for a token](https://html.spec.whatwg.org/multipage/parsing.html#create-an-element-for-the-token), neither increments the document's throw-on-dynamic-markup-insertion counter while invoking those reactions. For the `a` and `nobr` start tags (where further steps of the same token follow the adoption agency algorithm), or during element insertion, a `document.write()` call from a custom element callback during `document.write()`-driven parsing can therefore re-enter the tokenizer mid-token.\n\nWebKit throws an `InvalidStateError` for `document.write()` inside `connectedCallback` of a parser-created custom element. Consider incrementing the throw-on-dynamic-markup-insertion counter while invoking custom element reactions in both algorithms. (Found in #13215.)",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/whatwg/html/issues/13492/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/whatwg/html/issues/13492/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
