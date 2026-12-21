@@ -550,5 +550,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7906976476",
+    "html_url": "https://github.com/whatwg/html/pull/12846#issuecomment-7906976476",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/12846",
+    "id": 7906976476,
+    "node_id": "IC_kwDOALaj488AAAAB10ri3A",
+    "user": {
+      "login": "zcorpan",
+      "id": 244772,
+      "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zcorpan",
+      "html_url": "https://github.com/zcorpan",
+      "followers_url": "https://api.github.com/users/zcorpan/followers",
+      "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+      "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+      "repos_url": "https://api.github.com/users/zcorpan/repos",
+      "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-21T09:01:42Z",
+    "updated_at": "2026-12-21T09:01:42Z",
+    "body": "<details><summary>AI feedback (4 new items)</summary>\n\nReviewed using spec-pr-review ([docs](https://github.com/whatwg/spec-ai/blob/main/docs/spec-pr-review.md#if-a-review-lands-on-your-pr)).\n\n**Todo for contributor**\n\nQ2: In a multi-frame traversal, the pushing frame's `pushState()` prunes forward entries for the whole traversable, not just its own. Example: `history.go(2)` changes child1 (step 1) and child2 (step 2), then `child2.history.pushState()` runs before child2's continuation. \"Finalize a same-document navigation\" jumps the queue and runs \"clear the forward session history\" relative to the old current step. That removes child1's target entry too, and the pushed entry gets step 1. Child2 now aborts. But child1's continuation still activates its target entry, which is no longer in session history. Since `anyChangingNavigableApplied` is true, \"apply the history step\" then sets the traversable's current session history step to 2, which no longer exists. This existed before the change for the frame that isn't pruned, but the new tests \"A multi-frame traversal where one child frame's target entry is pruned…\" and \"…where a child frame aborts still applies the top-level traversal\" now expect that outcome. Which should it be?\n- a. Abort the whole traversal if any changing navigable's destination was disposed (no frame applies, return \"`canceled-by-navigate`\"). It's simple and leaves session history consistent, but in the example child1 doesn't move. Firefox Nightly and Safari TP behave this way.\n- b. Keep per-frame aborts, and make the rest of \"apply the history step\" cope with entries removed by queue-jumping synchronous navigations, e.g. skip continuations whose target entry was removed, and don't set the current step to a step that no longer exists. That's closer to the per-frame model the tests assume, and to what Chrome Canary does, but it's more spec surgery.\n- c. Keep as is and file a follow-up issue for the multi-frame case, dropping or marking those two subtests until it's resolved.\n\n<details><summary>Browser behavior</summary>\n\nWith the example above, Firefox Nightly and Safari TP don't move child1 (no `navigate` or `popstate` in child1); `history.back()` then takes child2 back to its first entry, and `history.length` is consistent throughout. With the top-level frame in place of child1, Firefox Nightly also doesn't move it.\n\nChrome Canary aborts only child2 (blink's `NavigationApi::DispatchNavigateEvent` aborts a same-document traversal whose key is gone, per frame), and child1 commits to `#1`. Afterwards, `history.back()` takes child2 back but leaves child1 on `#1`. With the top-level frame in place of child1, the top-level frame commits, `history.length` drops at `pushState()` and grows back by one when it commits, and `history.back()` then moves only the child. T2 tests this.\n</details>\n\nQ3: The disposed check runs for the top-level traversable only in \"checking if unloading is canceled\", and for descendants in the continuation's first part. If a top-level `pushState()` prunes the target (a forward entry, e.g. from `navigation.forward()`) after the traverse `navigate` event has fired but before the traversable's continuation task runs (e.g. from a task that runs in between), nothing aborts. The continuation then activates the pruned entry, and \"update the navigation API entries for a same-document navigation\" hits its assertion again. Should the first-part check also run when `navigable` is `traversable`, not just for descendants?\n- a. Run \"check if a traversal destination was disposed\" for every changing navigable in the first part, keeping the earlier check to avoid firing `navigate` for a destination that's already gone. This matches Chromium.\n- b. Keep as is: the window is narrow, and it's left to a follow-up.\n\n<details><summary>Chromium</summary>\n\nWithout `precommitHandler`, Chromium fires `navigate` for a same-document traversal at commit time, after checking that the target key still exists, so there's no gap. With `precommitHandler`, https://github.com/chromium/chromium/commit/09e5adf6140e8df739f270f58f40f0edc9c7ab64 aborts the pending traversal when its target entry is disposed.\n</details>\n\n**Test issues**\n\nT1: Two subtests in `traverseTo-to-pruned-entry.html` (\"A multi-frame traversal where one child frame's target entry is pruned aborts that frame while applying the other child frame\" and \"A multi-frame traversal where a child frame aborts still applies the top-level traversal\") assert outcomes where the frame that isn't pruned lands on an entry that's no longer in session history (see Q2). Waiting on Q2.\n\nT2: Nothing checks that session history stays consistent after a multi-frame traversal whose targets are pruned: `history.back()` should take every frame back to its earlier entry, and the pruned steps shouldn't come back in `history.length`. That holds under Q2 a and b. Firefox Nightly and Safari TP pass; Chrome Canary fails both cases. Not applied: [proposed test](https://github.com/zcorpan/wpt/commit/caaee9e7fc2bea946cc0afe8af5c75ff09ee28ea).\n\n**Todo for reviewer**\n\nEditorial review (waiting on Q2 and Q3).\n\n**What has been done**\n\n- zcorpan's [review](https://github.com/whatwg/html/pull/12846#issuecomment-5492456945): dispose-time rejections dropped, assertion kept, descendant aborts honored through the continuation's `aborted` flag.\n- shannonbooth's [points](https://github.com/whatwg/html/pull/12846#issuecomment-6063827250): entries-and-events-disabled check added; displayed-entry restore dropped in d52615ab9646c6953a8086b57de6666b5ee64934.\n- Rejecting an iframe's `traverseTo()` when another navigable cancels (d95b0e9d6bf94e9f79308282229555bb6a9507cf) matches the existing `navigate-event/navigation-traverseTo-in-iframe-same-document-preventDefault.html`.\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at d95b0e9d6bf94e9f79308282229555bb6a9507cf on 29c0250f039c956376be19d1bd62310935c1cec5, with web-platform-tests/wpt#62214 at [`4222118`](https://github.com/web-platform-tests/wpt/commit/422211826b9b56d892d5dc9d78b493f4b65cc8b0) on [`a790641`](https://github.com/web-platform-tests/wpt/commit/a79064192af7b1a0adf17e09de7f253beb7c3c85), using spec-pr-review.\n</details>\n\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7906976476/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

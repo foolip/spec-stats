@@ -274,5 +274,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/7907609115",
+    "html_url": "https://github.com/whatwg/html/pull/13214#issuecomment-7907609115",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/13214",
+    "id": 7907609115,
+    "node_id": "IC_kwDOALaj488AAAAB11SKGw",
+    "user": {
+      "login": "zcorpan",
+      "id": 244772,
+      "node_id": "MDQ6VXNlcjI0NDc3Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/244772?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zcorpan",
+      "html_url": "https://github.com/zcorpan",
+      "followers_url": "https://api.github.com/users/zcorpan/followers",
+      "following_url": "https://api.github.com/users/zcorpan/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zcorpan/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zcorpan/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zcorpan/subscriptions",
+      "organizations_url": "https://api.github.com/users/zcorpan/orgs",
+      "repos_url": "https://api.github.com/users/zcorpan/repos",
+      "events_url": "https://api.github.com/users/zcorpan/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zcorpan/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-21T09:27:08Z",
+    "updated_at": "2026-12-21T09:27:08Z",
+    "body": "<details><summary>AI feedback (no new items)</summary>\n\nReviewed using spec-pr-review ([docs](https://github.com/whatwg/spec-ai/blob/main/docs/spec-pr-review.md#if-a-review-lands-on-your-pr)).\n\n**Todo for reviewer**\n\nQ1: Should the registry fix-up before inserting *lastNode* also try to upgrade each element whose registry it sets, as `CustomElementRegistry`'s `initialize()` does? Insertion only tries to upgrade connected elements, so with a disconnected target, a custom element rescued from under a removed non-formatting element stays undefined, while one parsed directly is constructed. Example: `setHTMLUnsafe()` on a detached element with `removeElements: [\"span\"]` and `<b><span><p><x-foo></b>`. Main behaves the same. Raised by annevk in his [approving review](https://github.com/whatwg/html/pull/13214#pullrequestreview-6410534017), point 1.\n- a. Try to upgrade each element whose registry is set. For a connected target, insertion then enqueues a second upgrade reaction, which does nothing. Together with #13215, the constructors run when the algorithm finishes, mid-parse, also for fragment parsing.\n- b. As a, but only if *lastNode* isn't connected after insertion.\n- c. Keep as is and file a follow-up issue. This is what Chrome Canary and Firefox Nightly do.\n\n<details><summary>Browser behavior</summary>\n\nWith the example above, Chrome Canary and Firefox Nightly leave the rescued `x-foo` undefined (its registry is the global one, but it doesn't match `:defined`), while `<p><x-foo>` parsed directly into a detached element is constructed. With a connected target, the rescued `x-foo` is constructed on insertion. Safari TP doesn't apply `removeElements`, so it doesn't show the case.\n</details>\n\nEditorial review (waiting on Q1).\n\n**Test issues**\n\nIn web-platform-tests/wpt#64909, all raised by annevk in his [review](https://github.com/web-platform-tests/wpt/pull/64909#issuecomment-7840493695):\n\n- T1: The \"newElement uses furthestBlock as intendedParent instead of formattingElement\" subtest used `q`, which isn't a formatting element, so the adoption agency algorithm never ran. Fixed in https://github.com/web-platform-tests/wpt/commit/5c24941bf6b407f4f1610890a75f769e5ca81c6f: it now uses `<b><div customelementregistry><p>text</b></p></div>` and checks that each `b` inside the `div` has a null registry.\n- T2: The \"Non-Element target falls back to insertionLocation's target parent\" subtest listed `html` in `replaceWithChildrenElements`, which makes the configuration invalid. Fixed in https://github.com/web-platform-tests/wpt/commit/5c24941bf6b407f4f1610890a75f769e5ca81c6f by dropping it: the earlier `setHTMLUnsafe()` subtests already take that fallback.\n- T3: Nothing covered the `Element` or `ShadowRoot` target branch of the registry lookup. Fixed in https://github.com/web-platform-tests/wpt/commit/5c24941bf6b407f4f1610890a75f769e5ca81c6f with `streamHTMLUnsafe()` subtests on an element and on a shadow root. Chrome Canary fails them the same way as the existing scoped-registry subtests; Firefox Nightly and Safari TP don't have `streamHTMLUnsafe()`.\n- T4: Nothing covered #13093 item 3 (an inner-loop clone below a removed element). Fixed in https://github.com/web-platform-tests/wpt/commit/5c24941bf6b407f4f1610890a75f769e5ca81c6f with `<b><i><u><p></b></p><x-foo></x-foo>` and `removeElements: [\"i\"]`: `x-foo` lands in an orphaned clone with a null registry and isn't constructed. Chrome Canary passes; Firefox Nightly constructs it, as the current spec says.\n\n<details><summary>Reviewed commits</summary>\n\nReviewed at cf5022901bb99c7d1c849e73c167274dcf167396 on 29c0250f039c956376be19d1bd62310935c1cec5, with web-platform-tests/wpt#64909 at [`50786fd`](https://github.com/web-platform-tests/wpt/commit/50786fdffc84ad2baebd1b8cf16cb1907e811835) on [`47e5ee6`](https://github.com/web-platform-tests/wpt/commit/47e5ee64428961afe91810f15d7c0ae9776b350c), together with #13215 at 25e44ddff17f87702f98105812982cccd6a7c90c, using spec-pr-review.\n</details>\n\n</details>\n",
+    "author_association": "MEMBER",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/7907609115/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
