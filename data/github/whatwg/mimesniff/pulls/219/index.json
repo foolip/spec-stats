@@ -10,7 +10,7 @@
   "review_comments_url": "https://api.github.com/repos/whatwg/mimesniff/pulls/219/comments",
   "review_comment_url": "https://api.github.com/repos/whatwg/mimesniff/pulls/comments{/number}",
   "comments_url": "https://api.github.com/repos/whatwg/mimesniff/issues/219/comments",
-  "statuses_url": "https://api.github.com/repos/whatwg/mimesniff/statuses/d66e8dd812a39548dbe902f678578cc3cbea4d82",
+  "statuses_url": "https://api.github.com/repos/whatwg/mimesniff/statuses/8e3b99092a1eb7a14c5bc60e3cb67eb80b9cd7c8",
   "number": 219,
   "state": "open",
   "locked": false,
@@ -36,12 +36,12 @@
     "user_view_type": "public",
     "site_admin": false
   },
-  "body": "Add signatures for FLAC, HLS playlists, Matroska, AAC in ADTS, and MPEG-TS, and recognize more MP4 brands, matching Gecko. The Canon CR3 brand is excluded so CR3 files aren't sniffed as MP4.\n\nTests: https://github.com/web-platform-tests/wpt/pull/64714.\n\nFixes #149.\n\n***\n\nThis is needed for opaque-response blocking (whatwg/fetch#1755), which blocks unlabeled responses to media requests unless they sniff as audio or video. Differences from Gecko's `nsMediaSniffer.cpp`: a `crx` major brand returns false (Gecko returns `application/octet-stream`, which ORB treats as a match), ADTS requires a frame length of at least 7, and `avif` isn't included as it's an image. ADTS with large frames can need more than 1445 bytes, see #218.\n\n- [ ] At least two implementers are interested (and none opposed):\n   * Gecko\n   * …\n- [ ] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * https://github.com/web-platform-tests/wpt/pull/64714 (`fetch/orb/tentative/media.sub.html`, `fetch/orb/tentative/hls.html`)\n- [ ] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: https://issues.chromium.org/issues/581932194\n   * Gecko: already matches\n   * WebKit: …\n- [ ] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: …\n- [x] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use.\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/mimesniff/219.html\" title=\"Last updated on Nov 5, 2026, 11:40 AM UTC (d66e8dd)\">Preview</a> | <a href=\"https://whatpr.org/mimesniff/219/ba4b3c3...d66e8dd.html\" title=\"Last updated on Nov 5, 2026, 11:40 AM UTC (d66e8dd)\">Diff</a>",
+  "body": "Add signatures for FLAC, HLS playlists, Matroska, AAC in ADTS, and MPEG-TS, and recognize more MP4 brands, matching Gecko. The Canon CR3 brand is excluded so CR3 files aren't sniffed as MP4. Sniffing audio and video reads up to 8193 bytes, enough for the largest ADTS frame and the next frame's sync word.\n\nTests: https://github.com/web-platform-tests/wpt/pull/64714.\n\nFixes #149, fixes #218.\n\n***\n\nThis is needed for opaque-response blocking (whatwg/fetch#1755), which blocks unlabeled responses to media requests unless they sniff as audio or video. Differences from Gecko's `nsMediaSniffer.cpp`: a `crx` major brand returns false (Gecko returns `application/octet-stream`, which ORB treats as a match), ADTS requires a frame length of at least 7, and `avif` isn't included as it's an image. Gecko reads up to 8096 bytes for ADTS, so it misses first frames over 8094 bytes.\n\n- [ ] At least two implementers are interested (and none opposed):\n   * Gecko\n   * …\n- [ ] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * https://github.com/web-platform-tests/wpt/pull/64714 (`fetch/orb/tentative/media.sub.html`, `fetch/orb/tentative/hls.html`)\n- [ ] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: https://issues.chromium.org/issues/581932194\n   * Gecko: https://bugzilla.mozilla.org/show_bug.cgi?id=2108785\n   * WebKit: …\n- [ ] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: …\n- [x] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use.\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/mimesniff/219.html\" title=\"Last updated on Dec 22, 2026, 11:23 AM UTC (8e3b990)\">Preview</a> | <a href=\"https://whatpr.org/mimesniff/219/37f1785...8e3b990.html\" title=\"Last updated on Dec 22, 2026, 11:23 AM UTC (8e3b990)\">Diff</a>",
   "labels": [],
   "milestone": null,
   "active_lock_reason": null,
   "created_at": "2026-11-05T11:31:49Z",
-  "updated_at": "2026-12-08T13:40:59Z",
+  "updated_at": "2026-12-22T11:25:25Z",
   "closed_at": null,
   "merged_at": null,
   "assignees": [],
@@ -93,7 +93,7 @@
       "watchers": 0,
       "open_issues_count": 0,
       "open_issues": 0,
-      "size": 1659,
+      "size": 1697,
       "default_branch": "main",
       "has_issues": false,
       "has_projects": true,
@@ -101,7 +101,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-11-05T11:31:32Z",
+      "pushed_at": "2026-12-22T11:23:36Z",
       "created_at": "2026-11-05T11:31:23Z",
       "updated_at": "2026-11-05T11:31:23Z",
       "allow_forking": true,
@@ -158,7 +158,7 @@
       "hooks_url": "https://api.github.com/repos/zcorpan/mimesniff/hooks",
       "svn_url": "https://github.com/zcorpan/mimesniff"
     },
-    "sha": "d66e8dd812a39548dbe902f678578cc3cbea4d82",
+    "sha": "8e3b99092a1eb7a14c5bc60e3cb67eb80b9cd7c8",
     "user": {
       "login": "zcorpan",
       "id": 244772,
@@ -233,7 +233,7 @@
       "watchers": 126,
       "open_issues_count": 62,
       "open_issues": 62,
-      "size": 1657,
+      "size": 1677,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -241,7 +241,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-02T18:44:30Z",
+      "pushed_at": "2026-12-21T07:35:19Z",
       "created_at": "2012-09-28T12:42:51Z",
       "updated_at": "2026-12-07T17:39:17Z",
       "allow_forking": true,
@@ -298,7 +298,7 @@
       "hooks_url": "https://api.github.com/repos/whatwg/mimesniff/hooks",
       "svn_url": "https://github.com/whatwg/mimesniff"
     },
-    "sha": "ba4b3c385b9765ddfe4a994e2bb89e0ab96068e2",
+    "sha": "37f1785352a8f981965f7e027ead1193b9ec4b18",
     "user": {
       "login": "whatwg",
       "id": 2226336,
@@ -329,7 +329,7 @@
       "href": "https://api.github.com/repos/whatwg/mimesniff/pulls/219/commits"
     },
     "statuses": {
-      "href": "https://api.github.com/repos/whatwg/mimesniff/statuses/d66e8dd812a39548dbe902f678578cc3cbea4d82"
+      "href": "https://api.github.com/repos/whatwg/mimesniff/statuses/8e3b99092a1eb7a14c5bc60e3cb67eb80b9cd7c8"
     },
     "html": {
       "href": "https://github.com/whatwg/mimesniff/pull/219"
@@ -355,11 +355,11 @@
   "rebaseable": true,
   "mergeable_state": "blocked",
   "merged_by": null,
-  "comments": 1,
+  "comments": 2,
   "review_comments": 0,
   "maintainer_can_modify": true,
-  "commits": 1,
-  "additions": 126,
-  "deletions": 14,
+  "commits": 2,
+  "additions": 132,
+  "deletions": 19,
   "changed_files": 1
 }

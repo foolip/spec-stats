@@ -35,13 +35,14 @@
   "locked": false,
   "assignees": [],
   "milestone": null,
-  "comments": 1,
+  "comments": 2,
   "created_at": "2026-11-05T10:28:29Z",
-  "updated_at": "2026-11-06T13:56:18Z",
+  "updated_at": "2026-12-22T10:59:04Z",
   "closed_at": null,
   "author_association": "MEMBER",
   "issue_field_values": [],
   "type": null,
+  "status": null,
   "active_lock_reason": null,
   "sub_issues_summary": {
     "total": 0,
@@ -54,7 +55,7 @@
     "blocking": 0,
     "total_blocking": 0
   },
-  "body": "### What is the issue with the MIME Sniffing Standard?\n\nThe [resource header](https://mimesniff.spec.whatwg.org/#reading-the-resource-header) is 1445 bytes, enough for an MP3 frame at 320 kbps. Sniffing AAC in ADTS (#114) needs the sync word of the next frame, and multi-channel, low-sample-rate AAC frames can be larger than that. Gecko reads up to 8096 bytes for ADTS ([bug 1787159](https://bugzilla.mozilla.org/show_bug.cgi?id=1787159), [`nsMediaSniffer.cpp`](https://searchfox.org/firefox-main/rev/cac25a6fa321b0051932359b84c4e2fe3caabdc5/toolkit/components/mediasniffer/nsMediaSniffer.cpp#36-38)).\n\nORB (whatwg/fetch#1755) runs the audio or video type pattern matching algorithm on the first 1024 bytes, so it's affected too.\n\nMaybe the audio or video type pattern matching algorithm could read up to 8096 bytes for ADTS, as Gecko does?",
+  "body": "### What is the issue with the MIME Sniffing Standard?\n\nThe [resource header](https://mimesniff.spec.whatwg.org/#reading-the-resource-header) is 1445 bytes, enough for an MP3 frame at 320 kbps. Sniffing AAC in ADTS (#114) needs the sync word of the next frame, and multi-channel, low-sample-rate AAC frames can be larger than that. Gecko reads up to 8096 bytes for ADTS ([bug 1787159](https://bugzilla.mozilla.org/show_bug.cgi?id=1787159), [`nsMediaSniffer.cpp`](https://searchfox.org/firefox-main/rev/cac25a6fa321b0051932359b84c4e2fe3caabdc5/toolkit/components/mediasniffer/nsMediaSniffer.cpp#36-38)).\n\nORB (whatwg/fetch#1755) runs the audio or video type pattern matching algorithm on the first 1024 bytes, so it's affected too.\n\nMaybe the audio or video type pattern matching algorithm could read up to 8096 bytes for ADTS, as Gecko does? Edit: or 8193 bytes, see [comment below](https://github.com/whatwg/mimesniff/issues/218#issuecomment-7947900125).",
   "closed_by": null,
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/mimesniff/issues/218/reactions",
