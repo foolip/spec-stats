@@ -44,5 +44,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/8028640881",
+    "html_url": "https://github.com/whatwg/fetch/pull/1923#issuecomment-8028640881",
+    "issue_url": "https://api.github.com/repos/whatwg/fetch/issues/1923",
+    "id": 8028640881,
+    "node_id": "IC_kwDOAFgnJc8AAAAB3otWcQ",
+    "user": {
+      "login": "suirindo",
+      "id": 45725946,
+      "node_id": "MDQ6VXNlcjQ1NzI1OTQ2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/45725946?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/suirindo",
+      "html_url": "https://github.com/suirindo",
+      "followers_url": "https://api.github.com/users/suirindo/followers",
+      "following_url": "https://api.github.com/users/suirindo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/suirindo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/suirindo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/suirindo/subscriptions",
+      "organizations_url": "https://api.github.com/users/suirindo/orgs",
+      "repos_url": "https://api.github.com/users/suirindo/repos",
+      "events_url": "https://api.github.com/users/suirindo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/suirindo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-24T09:46:07Z",
+    "updated_at": "2026-12-24T09:46:07Z",
+    "body": "I compared `retryOnlyIfServerUnreached` in this draft with the explainer. I think the draft still allows a retry after the server already has the request.\n\nThe [explainer](https://github.com/explainers-by-googlers/fetch-retry/blob/ce676185bceaeee440ec48114ca8ebfca2a5bfbb/README.md?plain=1#L98) says to retry only when \"a connection hasn't been established yet with the server\", for servers without deduplication. In the draft, \"allow post-connection errors\" is only checked [after the first byte of the response](https://github.com/whatwg/fetch/blob/8ab21f77dcf677087af5ee2e3e7e1786ef75f85e/fetch.bs#L6691-L6706).\n\nExample: a `POST` with `retryNonIdempotent: true` and `retryOnlyIfServerUnreached: true`. The connection is obtained, the whole request is sent, the server acts on it, and the connection is reset before any response byte. \"retry params\" is still non-null then. If that reset is meant to give a \"potentially transient\" network error, the `POST` is sent again.\n\nMoving that step earlier would not be enough. HTTP-network-or-cache fetch normally passes on a [clone of the request](https://github.com/whatwg/fetch/blob/8ab21f77dcf677087af5ee2e3e7e1786ef75f85e/fetch.bs#L6107-L6118), so setting \"retry params\" to null there does not change the request that \"retry or process response\" looks at.\n\nChromium decides from the error instead: [a list of errors where the server was not reached](https://github.com/chromium/chromium/blob/0b72a998d5602299fb68c0f76d5c896cb73eb8d9/content/browser/loader/keep_alive_url_loader.cc#L253-L261), and [never after a redirect](https://github.com/chromium/chromium/blob/0b72a998d5602299fb68c0f76d5c896cb73eb8d9/content/browser/loader/keep_alive_url_loader.cc#L1076-L1082).\n\nIs a retry after the request was sent intended here, or should the draft match the explainer?\n\nI only read the draft, the explainer and the Chromium source. I have not run anything. An AI tool (Claude) helped with the reading and with this text.",
+    "author_association": "NONE",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/fetch/issues/comments/8028640881/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
