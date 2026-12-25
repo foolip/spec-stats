@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/8078392629",
+    "html_url": "https://github.com/whatwg/html/pull/12167#issuecomment-8078392629",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/12167",
+    "id": 8078392629,
+    "node_id": "IC_kwDOALaj488AAAAB4YJ9NQ",
+    "user": {
+      "login": "bcardarella",
+      "id": 18524,
+      "node_id": "MDQ6VXNlcjE4NTI0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18524?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bcardarella",
+      "html_url": "https://github.com/bcardarella",
+      "followers_url": "https://api.github.com/users/bcardarella/followers",
+      "following_url": "https://api.github.com/users/bcardarella/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bcardarella/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bcardarella/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bcardarella/subscriptions",
+      "organizations_url": "https://api.github.com/users/bcardarella/orgs",
+      "repos_url": "https://api.github.com/users/bcardarella/repos",
+      "events_url": "https://api.github.com/users/bcardarella/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bcardarella/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-25T22:53:24Z",
+    "updated_at": "2026-12-25T22:53:24Z",
+    "body": "One thing that the repaired step should keep from step 4.1.1.1.1, which does the same for the scopes: that the name is a folder's.\n\nWith \"If record's specifier starts with specifier\" an entry is lost whose name only shares its first letters with a resolved one:\n\n```html\n<script type=\"importmap\">{ \"imports\": { \"lodash\": \"/lodash.js\" } }</script>\n<script type=\"module\">\nimport \"lodash\";\n</script>\n<!-- later -->\n<script type=\"importmap\">{ \"imports\": { \"lod\": \"/lod.js\", \"/app/hel\": \"/hel.js\" } }</script>\n<script type=\"module\">\nimport.meta.resolve(\"lod\");\n</script>\n```\n\n`lod` has nothing to do with `lodash`: no entry `lod` could ever have changed what `lodash` stands for, since only a name that ends with \"/\" stands for more than itself. Step 4.1.1.1.1 has it right: \"If specifierKey is record's specifier, or if all of the following conditions are true: specifierKey ends with U+002F (/); specifierKey is a code unit prefix of record's specifier; either record's specifier as a URL is null or is special\".\n\nThe two browsers differ here (asked on December 25, 2026):\n\n| after `lodash` and `/app/helper` were resolved, the second map's entry for | Chrome 160 | Firefox 162 |\n|---|---|---|\n| `lod` | kept | dropped, `import.meta.resolve(\"lod\")` throws a TypeError |\n| `/app/hel` | kept | dropped |\n| `/app/` | dropped | dropped |\n| `lodash2`, `/app/helper2`, `lodash/`, `/app/helper/` | kept | kept |\n\nChrome looks for the new map's names in a set of the resolved ones and their folders (`ImportMap::MergeExistingAndNewImportMaps`); Firefox does what this pull request says (`js/loader/ImportMap.cpp`, with a note that names #11875).\n\nSo: \"If specifier is record's specifier, or if all of the following conditions are true: ...\" with the same three conditions, or one algorithm for both steps.\n\nNo web test asks for it; the three that ask for the order of the two names are import-maps/multiple-import-maps/already-resolved-dropped.html, import-maps/not-overridden/dynamic.html and import-maps/not-overridden/prefix.html.\n",
+    "author_association": "NONE",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/8078392629/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]
