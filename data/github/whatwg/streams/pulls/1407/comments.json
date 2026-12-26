@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/streams/pulls/comments/5061561599",
+    "pull_request_review_id": 6515670791,
+    "id": 5061561599,
+    "node_id": "PRRC_kwDOANUOW88AAAABLbFM_w",
+    "diff_hunk": "",
+    "path": "index.bs",
+    "commit_id": "36565ca9728e4c04f787786273be444b18c7b4ea",
+    "original_commit_id": "36565ca9728e4c04f787786273be444b18c7b4ea",
+    "user": {
+      "login": "MattiasBuelens",
+      "id": 649348,
+      "node_id": "MDQ6VXNlcjY0OTM0OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/649348?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/MattiasBuelens",
+      "html_url": "https://github.com/MattiasBuelens",
+      "followers_url": "https://api.github.com/users/MattiasBuelens/followers",
+      "following_url": "https://api.github.com/users/MattiasBuelens/following{/other_user}",
+      "gists_url": "https://api.github.com/users/MattiasBuelens/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/MattiasBuelens/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/MattiasBuelens/subscriptions",
+      "organizations_url": "https://api.github.com/users/MattiasBuelens/orgs",
+      "repos_url": "https://api.github.com/users/MattiasBuelens/repos",
+      "events_url": "https://api.github.com/users/MattiasBuelens/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/MattiasBuelens/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Looking back at this code, I think we can vastly simplify this by *first* finding the incomplete template, and *then* performing the replacements.\n\n\n```suggestion\n    // Hold back an incomplete tag at the end of the chunk until the rest of it arrives.\n    const partialIndex = chunk.search(/\\{(\\{([a-zA-Z0-9_-]+\\}?)?)?$/);\n    if (partialIndex !== -1) {\n      this.partialChunk = chunk.substring(partialIndex);\n      chunk = chunk.substring(0, partialIndex);\n    }\n    chunk = chunk.replace(/\\{\\{([a-zA-Z0-9_-]+)\\}\\}/g, this.replaceTag.bind(this));\n    controller.enqueue(chunk);\n```\n\nWe can then also remove `this.lastIndex`, and drop the `offset` parameter in `replaceTag`. 😉\n\nSee https://github.com/MattiasBuelens/streams/commit/5023169d99aac505c84cee10243785ba50d34769 for the complete code.",
+    "created_at": "2026-12-26T16:16:57Z",
+    "updated_at": "2026-12-26T16:21:32Z",
+    "html_url": "https://github.com/whatwg/streams/pull/1407#discussion_r5061561599",
+    "pull_request_url": "https://api.github.com/repos/whatwg/streams/pulls/1407",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/streams/pulls/comments/5061561599"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/streams/pull/1407#discussion_r5061561599"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/streams/pulls/1407"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/streams/pulls/comments/5061561599/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 8176,
+    "original_start_line": 8176,
+    "start_side": "RIGHT",
+    "line": 8190,
+    "original_line": 8190,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 1,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

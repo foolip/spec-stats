@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/streams/pulls/comments/5060591307",
+    "pull_request_review_id": 6514535259,
+    "id": 5060591307,
+    "node_id": "PRRC_kwDOANUOW88AAAABLaJ-yw",
+    "diff_hunk": "@@ -2216,12 +2216,15 @@ The following abstract operations operate on {{ReadableStream}} instances at a h\n      1. If |dest|.[=WritableStream/[[state]]=] is \"`writable`\", return !\n         [$WritableStreamAbort$](|dest|, |error|).\n      1. Otherwise, return [=a promise resolved with=] undefined.\n-   1. If |preventCancel| is false, [=set/append=] the following action action to |actions|:\n+   1. If |preventCancel| is false, [=set/append=] the following action to |actions|:\n      1. If |source|.[=ReadableStream/[[state]]=] is \"`readable`\", return !\n         [$ReadableStreamCancel$](|source|, |error|).\n      1. Otherwise, return [=a promise resolved with=] undefined.\n-   1. [=Shutdown with an action=] consisting of [=getting a promise to wait for all=] of the actions\n-      in |actions|, and with |error|.\n+   1. [=Shutdown with an action=] consisting of the following steps, and with |error|:\n+     1. Let |promises| be an empty [=list=].\n+     1. [=set/For each=] |action| of |actions|, [=list/append=] the result of performing |action|\n+        to |promises|.\n+     1. Return the result of [=getting a promise to wait for all=] with |promises| and any [=realm=].",
+    "path": "index.bs",
+    "commit_id": "cdca7500e1e375b03741cba2ee3a208a508d70d0",
+    "original_commit_id": "cdca7500e1e375b03741cba2ee3a208a508d70d0",
+    "user": {
+      "login": "MattiasBuelens",
+      "id": 649348,
+      "node_id": "MDQ6VXNlcjY0OTM0OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/649348?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/MattiasBuelens",
+      "html_url": "https://github.com/MattiasBuelens",
+      "followers_url": "https://api.github.com/users/MattiasBuelens/followers",
+      "following_url": "https://api.github.com/users/MattiasBuelens/following{/other_user}",
+      "gists_url": "https://api.github.com/users/MattiasBuelens/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/MattiasBuelens/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/MattiasBuelens/subscriptions",
+      "organizations_url": "https://api.github.com/users/MattiasBuelens/orgs",
+      "repos_url": "https://api.github.com/users/MattiasBuelens/repos",
+      "events_url": "https://api.github.com/users/MattiasBuelens/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/MattiasBuelens/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "I think it might be simpler to remove the \"actions\" altogether, and just move everything inside the steps we pass to \"shutdown with an action\"? That also removes the need to return `undefined` inside these actions.\n\n[Apparently Chromium already does this in their implementation.](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/streams/pipe_to_engine.cc;l=289;drc=e43b8a46b3fb16b35be469898467b4fe1dc85ef9) 👀  \n\n```suggestion\n   1. [=Shutdown with an action=] consisting of the following steps, and with |error|:\n    1. Let |promises| be an empty [=list=].\n    1. If |preventAbort| is false and |dest|.[=WritableStream/[[state]]=] is \"`writable`\",\n       [=list/append=] ! [$WritableStreamAbort$](|dest|, |error|) to |promises|.\n    1. If |preventCancel| is false and |source|.[=ReadableStream/[[state]]=] is \"`readable`\",\n       [=list/append=] ! [$ReadableStreamCancel$](|source|, |error|) to |promises|.\n    1. Return the result of [=getting a promise to wait for all=] of |promises|.\n```\n\nI've implemented that here: https://github.com/whatwg/streams/compare/main...MattiasBuelens:streams:refactor-pipe-abort-actions. We can land your spec-only fix first and then refactor afterward, or we combine both into this PR. Either way works for me. 😉",
+    "created_at": "2026-12-26T12:51:42Z",
+    "updated_at": "2026-12-26T13:07:41Z",
+    "html_url": "https://github.com/whatwg/streams/pull/1412#discussion_r5060591307",
+    "pull_request_url": "https://api.github.com/repos/whatwg/streams/pulls/1412",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/streams/pulls/comments/5060591307"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/streams/pull/1412#discussion_r5060591307"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/streams/pulls/1412"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/streams/pulls/comments/5060591307/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": 2214,
+    "original_start_line": 2214,
+    "start_side": "RIGHT",
+    "line": 2227,
+    "original_line": 2227,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 15,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]
