@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://api.github.com/repos/whatwg/streams/pulls/comments/5061662765",
+    "pull_request_review_id": 6515787953,
+    "id": 5061662765,
+    "node_id": "PRRC_kwDOANUOW88AAAABLbLYLQ",
+    "diff_hunk": "@@ -8069,14 +8069,17 @@ class WebSocketSource {\n \n   start(controller) {\n     this._ws.onmessage = event => controller.enqueue(event.data);\n-    this._ws.onclose = () => controller.close();\n+    this._onClose = () => controller.close();",
+    "path": "index.bs",
+    "commit_id": "5a1036f05f0adbe7ae49e9ee94050899b0097602",
+    "original_commit_id": "5a1036f05f0adbe7ae49e9ee94050899b0097602",
+    "user": {
+      "login": "MattiasBuelens",
+      "id": 649348,
+      "node_id": "MDQ6VXNlcjY0OTM0OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/649348?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/MattiasBuelens",
+      "html_url": "https://github.com/MattiasBuelens",
+      "followers_url": "https://api.github.com/users/MattiasBuelens/followers",
+      "following_url": "https://api.github.com/users/MattiasBuelens/following{/other_user}",
+      "gists_url": "https://api.github.com/users/MattiasBuelens/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/MattiasBuelens/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/MattiasBuelens/subscriptions",
+      "organizations_url": "https://api.github.com/users/MattiasBuelens/orgs",
+      "repos_url": "https://api.github.com/users/MattiasBuelens/repos",
+      "events_url": "https://api.github.com/users/MattiasBuelens/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/MattiasBuelens/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "A *dropped* connection also ends up here, and would look like a normal end of the stream to the reader. We should check `event.wasClean` first, like the sink does in `_closeWS()`:\n\n```suggestion\n    this._onClose = event => {\n      if (event.wasClean) {\n        controller.close();\n      } else {\n        controller.error(new Error(\"The connection was not closed cleanly\"));\n      }\n    };\n```",
+    "created_at": "2026-12-26T16:41:33Z",
+    "updated_at": "2026-12-26T16:46:16Z",
+    "html_url": "https://github.com/whatwg/streams/pull/1408#discussion_r5061662765",
+    "pull_request_url": "https://api.github.com/repos/whatwg/streams/pulls/1408",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/whatwg/streams/pulls/comments/5061662765"
+      },
+      "html": {
+        "href": "https://github.com/whatwg/streams/pull/1408#discussion_r5061662765"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/whatwg/streams/pulls/1408"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/streams/pulls/comments/5061662765/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 8072,
+    "original_line": 8072,
+    "side": "RIGHT",
+    "author_association": "COLLABORATOR",
+    "original_position": 5,
+    "position": 5,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]
