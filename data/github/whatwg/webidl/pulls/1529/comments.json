@@ -68,6 +68,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -139,6 +140,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -210,6 +212,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -281,6 +284,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -352,6 +356,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -423,6 +428,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -494,6 +500,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -565,6 +572,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -636,6 +644,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -707,6 +716,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -778,6 +788,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -849,6 +860,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -920,6 +932,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -991,6 +1004,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1062,6 +1076,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1133,6 +1148,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1204,6 +1220,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1213,7 +1230,7 @@
     "node_id": "PRRC_kwDOANeiys6evQk5",
     "diff_hunk": "@@ -9316,15 +9312,38 @@ a reference to the same object that the IDL value represents.\n     1.  Return |bytes|.\n </div>\n \n+<div algorithm>\n+    The <dfn export for=\"ArrayBufferView\">byte offset</dfn> of an {{ArrayBufferView}}\n+    |view| is the value returned by the following steps:\n+\n+    1.  Let |jsView| be the result of [=converted to a JavaScript value|converting=] |view| to\n+        a JavaScript value.\n+    1.  If [$IsArrayBufferViewOutOfBounds$](|jsView|) is true, then throw a {{TypeError}} exception.\n+    1.  Return |jsView|.\\[[ByteOffset]].\n+</div>\n+\n <div algorithm>\n     The <dfn export for=\"BufferSource\">byte length</dfn> of a [=buffer source type=] instance\n     |bufferSource| is the value returned by the following steps:\n \n     1.  Let |jsBufferSource| be the result of [=converted to a JavaScript value|converting=]\n         |bufferSource| to a JavaScript value.\n-    1.  If |jsBufferSource| has a \\[[ViewedArrayBuffer]] internal slot, then return\n-        |jsBufferSource|.\\[[ByteLength]].\n-    1.  Return |jsBufferSource|.\\[[ArrayBufferByteLength]].\n+    1.  If |jsBufferSource| has a \\[[ViewedArrayBuffer]] [=/internal slot=]:\n+        1.  If |jsBufferSource| has a \\[[TypedArrayName]] [=/internal slot=]:\n+            1.  [=/Assert=]: |jsBufferSource| is a [=typed array type=] instance.\n+            1.  Let |taRecord| be [$MakeTypedArrayWithBufferWitnessRecord$](|jsBufferSource|,\n+                Seq-Cst).\n+            1.  If [$IsTypedArrayOutOfBounds$](|taRecord|) is true, then return 0.\n+            1.  Return [$TypedArrayByteLength$](|taRecord|).\n+        1.  Otherwise:\n+            1.  [=/Assert=]: |jsBufferSource| is a {{DataView}}.\n+            1.  Let |viewRecord| be [$MakeDataViewWithBufferWitnessRecord$](|jsBufferSource|,\n+                Seq-Cst).\n+            1.  If [$IsViewOutOfBounds$](|viewRecord|) is true, then return 0.\n+            1.  Return [$GetViewByteLength$](|viewRecord|).\n+    1.  Otherwise:\n+        1.  [=/Assert=]: |jsBufferSource| is an {{ArrayBuffer}} or a {{SharedArrayBuffer}}.\n+        1.  Return [$ArrayBufferByteLength$](|jsBufferSource|, Seq-Cst).",
     "path": "index.bs",
-    "commit_id": "bfe01731587fffaa7b33787a9d87b2f72e0770f1",
+    "commit_id": "09deee98587de88e5aee60605d6a07e3aa1db6a6",
     "original_commit_id": "ca6f78f8b24f0bcd4db4bfffdaa35912060fe27b",
     "user": {
       "login": "bakkot",
@@ -1267,14 +1284,15 @@
     "start_line": null,
     "original_start_line": null,
     "start_side": null,
-    "line": 9380,
+    "line": 9402,
     "original_line": 9346,
     "side": "RIGHT",
     "author_association": "CONTRIBUTOR",
     "original_position": 66,
-    "position": 86,
+    "position": 85,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1346,6 +1364,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1418,6 +1437,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1490,6 +1510,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1499,7 +1520,7 @@
     "node_id": "PRRC_kwDOANeiys6ezl_B",
     "diff_hunk": "@@ -9316,15 +9312,38 @@ a reference to the same object that the IDL value represents.\n     1.  Return |bytes|.\n </div>\n \n+<div algorithm>\n+    The <dfn export for=\"ArrayBufferView\">byte offset</dfn> of an {{ArrayBufferView}}\n+    |view| is the value returned by the following steps:\n+\n+    1.  Let |jsView| be the result of [=converted to a JavaScript value|converting=] |view| to\n+        a JavaScript value.\n+    1.  If [$IsArrayBufferViewOutOfBounds$](|jsView|) is true, then throw a {{TypeError}} exception.\n+    1.  Return |jsView|.\\[[ByteOffset]].\n+</div>\n+\n <div algorithm>\n     The <dfn export for=\"BufferSource\">byte length</dfn> of a [=buffer source type=] instance\n     |bufferSource| is the value returned by the following steps:\n \n     1.  Let |jsBufferSource| be the result of [=converted to a JavaScript value|converting=]\n         |bufferSource| to a JavaScript value.\n-    1.  If |jsBufferSource| has a \\[[ViewedArrayBuffer]] internal slot, then return\n-        |jsBufferSource|.\\[[ByteLength]].\n-    1.  Return |jsBufferSource|.\\[[ArrayBufferByteLength]].\n+    1.  If |jsBufferSource| has a \\[[ViewedArrayBuffer]] [=/internal slot=]:\n+        1.  If |jsBufferSource| has a \\[[TypedArrayName]] [=/internal slot=]:\n+            1.  [=/Assert=]: |jsBufferSource| is a [=typed array type=] instance.\n+            1.  Let |taRecord| be [$MakeTypedArrayWithBufferWitnessRecord$](|jsBufferSource|,\n+                Seq-Cst).\n+            1.  If [$IsTypedArrayOutOfBounds$](|taRecord|) is true, then return 0.\n+            1.  Return [$TypedArrayByteLength$](|taRecord|).\n+        1.  Otherwise:\n+            1.  [=/Assert=]: |jsBufferSource| is a {{DataView}}.\n+            1.  Let |viewRecord| be [$MakeDataViewWithBufferWitnessRecord$](|jsBufferSource|,\n+                Seq-Cst).\n+            1.  If [$IsViewOutOfBounds$](|viewRecord|) is true, then return 0.\n+            1.  Return [$GetViewByteLength$](|viewRecord|).\n+    1.  Otherwise:\n+        1.  [=/Assert=]: |jsBufferSource| is an {{ArrayBuffer}} or a {{SharedArrayBuffer}}.\n+        1.  Return [$ArrayBufferByteLength$](|jsBufferSource|, Seq-Cst).",
     "path": "index.bs",
-    "commit_id": "bfe01731587fffaa7b33787a9d87b2f72e0770f1",
+    "commit_id": "09deee98587de88e5aee60605d6a07e3aa1db6a6",
     "original_commit_id": "ca6f78f8b24f0bcd4db4bfffdaa35912060fe27b",
     "user": {
       "login": "MattiasBuelens",
@@ -1553,15 +1574,16 @@
     "start_line": null,
     "original_start_line": null,
     "start_side": null,
-    "line": 9380,
+    "line": 9402,
     "original_line": 9346,
     "side": "RIGHT",
     "in_reply_to_id": 2663188793,
     "author_association": "CONTRIBUTOR",
     "original_position": 66,
-    "position": 86,
+    "position": 85,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1634,6 +1656,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1706,6 +1729,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1769,14 +1793,15 @@
     "start_line": null,
     "original_start_line": null,
     "start_side": null,
-    "line": 9516,
+    "line": null,
     "original_line": 9533,
     "side": "RIGHT",
     "author_association": "CONTRIBUTOR",
     "original_position": 198,
-    "position": 181,
+    "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1848,6 +1873,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1919,6 +1945,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -1928,7 +1955,7 @@
     "node_id": "PRRC_kwDOANeiys7nqxvo",
     "diff_hunk": "@@ -9380,17 +9440,15 @@ a reference to the same object that the IDL value represents.\n     {{ArrayBufferView}} |view|, optionally given a\n     <dfn export for=\"ArrayBufferView/write\">|startingOffset|</dfn> (default 0):\n \n-    1.  Let |jsView| be the result of [=converted to a JavaScript value|converting=] |view| to\n-        a JavaScript value.\n-    1.  Assert: |bytes|'s [=byte sequence/length=] ≤ |jsView|.\\[[ByteLength]] &minus;\n-        |startingOffset|.\n+    1.  Assert: |view| is not [=ArrayBufferView/out of bounds=].\n+        <p class=\"note\">This implies that |view| is not [=BufferSource/detached=].",
     "path": "index.bs",
-    "commit_id": "bfe01731587fffaa7b33787a9d87b2f72e0770f1",
+    "commit_id": "09deee98587de88e5aee60605d6a07e3aa1db6a6",
     "original_commit_id": "46916de56c929e00fc4636415a730c01bf28af80",
     "user": {
       "login": "annevk",
@@ -1982,14 +2009,15 @@
     "start_line": null,
     "original_start_line": null,
     "start_side": null,
-    "line": 9431,
+    "line": 9451,
     "original_line": 9444,
     "side": "RIGHT",
     "author_association": "MEMBER",
     "original_position": 139,
-    "position": 126,
+    "position": 135,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -2062,6 +2090,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -2133,6 +2162,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   },
   {
@@ -2205,6 +2235,7 @@
     "position": 1,
     "subject_type": "line",
     "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
     "copilot_code_review_sources": []
   }
 ]
