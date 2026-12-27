@@ -320,5 +320,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/streams/issues/comments/8106826432",
+    "html_url": "https://github.com/whatwg/streams/pull/1388#issuecomment-8106826432",
+    "issue_url": "https://api.github.com/repos/whatwg/streams/issues/1388",
+    "id": 8106826432,
+    "node_id": "IC_kwDOANUOW88AAAAB4zRawA",
+    "user": {
+      "login": "MattiasBuelens",
+      "id": 649348,
+      "node_id": "MDQ6VXNlcjY0OTM0OA==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/649348?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/MattiasBuelens",
+      "html_url": "https://github.com/MattiasBuelens",
+      "followers_url": "https://api.github.com/users/MattiasBuelens/followers",
+      "following_url": "https://api.github.com/users/MattiasBuelens/following{/other_user}",
+      "gists_url": "https://api.github.com/users/MattiasBuelens/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/MattiasBuelens/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/MattiasBuelens/subscriptions",
+      "organizations_url": "https://api.github.com/users/MattiasBuelens/orgs",
+      "repos_url": "https://api.github.com/users/MattiasBuelens/repos",
+      "events_url": "https://api.github.com/users/MattiasBuelens/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/MattiasBuelens/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-26T23:53:36Z",
+    "updated_at": "2026-12-27T00:08:54Z",
+    "body": "Spec LGTM. Tests also look okay, but I suggest we add a few more cases, see https://github.com/web-platform-tests/wpt/pull/64154#pullrequestreview-6518044841.\r\n\r\nFor implementation bugs, I did some digging:\r\n* Chromium: this crash was already independently reported as https://issues.chromium.org/issues/591919096. [I've asked if they can align with our proposed spec change on that issue](https://issues.chromium.org/issues/591919096#comment3), then we don't have to open a new one.\r\n* Gecko: nothing yet, so we should open an issue.\r\n* WebKit: already reported as https://bugs.webkit.org/show_bug.cgi?id=303380, and mostly fixed already in https://github.com/WebKit/WebKit/commit/4b673b1515cc84f04b5c6c1d1957fb1fe0dee417 and https://github.com/WebKit/WebKit/commit/b7516bee73066d5798581e69c381fbe25aeab58c. But if one `tee()` branch errors on a partial element, a pending BYOB `read(view)` or `cancel()` on the other branch never settles. We should still open a new issue to align with our \"proper\" fix.\r\n\r\nNon-browser implementations:\r\n* Node.js: has the same problem with `tee()`, so we should open an issue there too.\r\n* workerd: https://github.com/cloudflare/workerd/pull/7473 fixes the same problem with `tee()` in their experimental TypeScript streams. Like this PR, it only errors the branch with the partial element. https://github.com/cloudflare/workerd/pull/7770 follows up for partial BYOB reads on both branches.",
+    "author_association": "COLLABORATOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/streams/issues/comments/8106826432/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
