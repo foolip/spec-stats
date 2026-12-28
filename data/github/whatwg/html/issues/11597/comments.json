@@ -366,5 +366,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/whatwg/html/issues/comments/8164215964",
+    "html_url": "https://github.com/whatwg/html/pull/11597#issuecomment-8164215964",
+    "issue_url": "https://api.github.com/repos/whatwg/html/issues/11597",
+    "id": 8164215964,
+    "node_id": "IC_kwDOALaj488AAAAB5qAMnA",
+    "user": {
+      "login": "ccameron-chromium",
+      "id": 32557109,
+      "node_id": "MDQ6VXNlcjMyNTU3MTA5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/32557109?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ccameron-chromium",
+      "html_url": "https://github.com/ccameron-chromium",
+      "followers_url": "https://api.github.com/users/ccameron-chromium/followers",
+      "following_url": "https://api.github.com/users/ccameron-chromium/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ccameron-chromium/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ccameron-chromium/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ccameron-chromium/subscriptions",
+      "organizations_url": "https://api.github.com/users/ccameron-chromium/orgs",
+      "repos_url": "https://api.github.com/users/ccameron-chromium/repos",
+      "events_url": "https://api.github.com/users/ccameron-chromium/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ccameron-chromium/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-28T21:02:59Z",
+    "updated_at": "2026-12-28T21:25:47Z",
+    "body": "> [sic] was intentional because of the capitalization of HDR. It's also not without precedent, https://url.spec.whatwg.org uses it a number of times.\r\n\r\nOK, sounds good (I didn't search the sibling specs).\r\n\r\nThe number of times that [sic] showed up started bothering me, so I decided not to take the step of \"frame standard and extended in terms of 2094-50 metadata\" that I had added. Instead, I've addressed \"standard\" and \"extended\" as cases in the \"tone map an image\" algorithm.\r\n\r\nI also changed \"tone map an image\" to return an explicit result HDR headroom which is then fed into the subsequent projection step. I want to draw out that I think it would be a good idea for a future change to fold the [the HDR part of the projection](https://github.com/ccameron-chromium/webgl-examples/blob/main/oklab-macv/macv.md) into the \"tone map an image\" algorithm. This would (1) minimize the scope of the perforce implementation-dependent part (2) also allow us to squash some of the harder outlier-pixel-edge-cases and (3) unify with how the CSS spec wants far-out-of-gamut colors to be handled. I'll discuss this topic more in the ColorWeb-CG group and the ISO 21496-1 and SMPTE 2094-50 experts before further pursuing it.\r\n\r\nAdditionally, this change still skirts around the tone mapping and color space as a property of the bitmap -- we've deferred that to https://github.com/whatwg/html/issues/13235\r\n\r\n> \"Agent talking to agent\" To be clear, I do review what my agent came up with and adjust before submitting. This makes it sound like you haven't?\r\n\r\nI really liked your approach of putting the verbose AI details in a `details` section, so I stole it. I'm aiming for the things in that section to explicitly address points in the AI review, that I don't spell out in the human comments. (It also may be that some of the explicit details to AI feedback aren't worth including -- below I say [edit: used to say, tried this new approach] \"I changed X in this patch to address feedback Y\", but the model will see that on its own ... and in fact it's better to have the AI re-verify it anyway, so I'm still groping at what exactly what to include versus not include. It's an odd and surreal time we're navigating, sorry if my comments felt flippant!)\r\n\r\n<details>\r\n<summary>Rationale on review items (divergences and deferrals)</summary>\r\n\r\n- **Why `\"standard\"` / `\"extended\"` moved out of ST 2094-50 metadata:**\r\n  - Framing `\"extended\"` as ST 2094-50 metadata imposed a 6-stop cap (`BaselineHdrHeadroom` max of 6) that wasn't in #11734 and pulled `HdrReferenceWhite` / `AlternateHdrHeadroom` `[sic]` boilerplate into the canvas mode definitions.\r\n  - Handling `\"standard\"` and `\"extended\"` directly in `tone map an image`—and having it return a `(image, linear HDR headroom)` tuple—keeps `\"extended\"` unlimited as in #11734, closes the display-rendering link via `CanvasSettings` + tuple destructuring, and makes the mandatory-`HdrReferenceWhite` nit on those modes moot.\r\n- **Why step 6 (`\"standard\"`) and step 7 (untagged fallback) both return `(image, 1)`:** Intentional—step 6 exhaustively handles `CanvasToneMappingMode`, while step 7 explicitly treats images without HDR metadata or a `canvas tone mapping` as SDR (`1`) rather than `\"extended\"`.\r\n- **Why `tone map an image` doesn't project/clamp yet, and returns `targetLinearHDRHeadroom` for ST 2094-50 & ISO 21496-1:**\r\n  - Neither ST 2094-50 nor ISO 21496-1 normatively bounds output pixel values to a stated headroom ceiling so a display targeting that headroom can rely on pixels not exceeding it—which is starting to look like a deficiency in those specs.\r\n  - Rather than inventing ad-hoc RGB clipping here, out-of-range values are left unprojected at draw time (Drawing model step 1 ignores the returned headroom for now), and gamut projection happens at display time using the returned headroom.\r\n  - Both whether to fold an explicit projection (such as [MACV](https://github.com/ccameron-chromium/webgl-examples/blob/main/oklab-macv/macv.md)) into `tone map an image` and whether ST 2094-50 / ISO 21496-1 outputs should also be bounded by the metadata's maximum headroom (e.g., from `BaselineHdrHeadroom` / `AlternateHdrHeadroom`) rather than only `targetLinearHDRHeadroom` are things to work through with ColorWeb-CG and the ISO 21496-1 / SMPTE ST 2094-50 experts in a follow-up. Returning an explicit result headroom from `tone map an image` puts the right hook in place for that.\r\n- **Why headroom-dependent CSS colors were removed instead of wired up:** CSS Color HDR does not yet define a hook to keep `hdr-color()` unresolved across `parse a CSS <color> value` (and is still specified in stops rather than linear headroom, with `hdr-color()` / `color-hdr()` syntax still settling). Deferring CSS colors to a follow-up PR keeps this PR self-contained and testable.\r\n- **Why container metadata sources (`cLLI`/`mDCV`, ISO BMFF `clli`/`mdcv`, ST 2086, ISO 22028-5) were not made normative:** Carriage and precedence within a container format (e.g., ICC profile vs. chunks/boxes) are intentionally left to the respective format specs, matching how HTML already treats image color spaces without enumerating container encodings. Removed the earlier informative note as well rather than keeping a non-exhaustive list.\r\n- **Why `createImageBitmap()`, patterns, and video metadata preservation are deferred:** Tracked in #13235 to avoid coupling a full `bitmap` struct refactor into this PR. In my mental model for #13235, `createImageBitmap()` should preserve everything (including gain maps, ST 2094-50 metadata, and tone mapping metadata).\r\n- **Additional WPTs:** Plan to add follow-up tests for the cases testable in WPT (ST 2094-50 metadata and precedence vs. gain maps, HLG without gain map, `HdrReferenceWhite`/diffuse-white overrides, patterns, `ImageBitmap`, video) and drop `.tentative` before/upon merge.\r\n- **Other items:** Updated `[SMPTEST2094-50]` to the published standard (`https://smpte.io/doc/st2094-50/`), bounded `white` in steps 5.2–5.3 to `(0, 10000]` cd/m² per ST 2094-50 Clause 6.1.2, and referenced `w3c-cg/ColorWeb-CG#129` and `#9112`.\r\n\r\n</details>",
+    "author_association": "CONTRIBUTOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/whatwg/html/issues/comments/8164215964/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]
