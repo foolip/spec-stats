@@ -10,7 +10,7 @@
   "review_comments_url": "https://api.github.com/repos/whatwg/html/pulls/11697/comments",
   "review_comment_url": "https://api.github.com/repos/whatwg/html/pulls/comments{/number}",
   "comments_url": "https://api.github.com/repos/whatwg/html/issues/11697/comments",
-  "statuses_url": "https://api.github.com/repos/whatwg/html/statuses/5229ba5de0f039ade79b8a070b3b931e995896b5",
+  "statuses_url": "https://api.github.com/repos/whatwg/html/statuses/c5c0df5645031e2677d69316676d00b49887b299",
   "number": 11697,
   "state": "open",
   "locked": false,
@@ -36,7 +36,7 @@
     "user_view_type": "public",
     "site_admin": true
   },
-  "body": "Add support for external `<script type=\"speculationrules\">`\n\nAllow `<script type=\"speculationrules\" src=\"...\">` so multiple documents can reuse the same rule set. External speculation rules use the asynchronous script processing path without needing an `async` attribute, and don't delay the document's load event. The attribute table distinguishes inline and external speculation rules; external scripts can also specify `crossorigin`, `integrity`, `referrerpolicy`, and `fetchpriority`.\n\nIf an external speculation rules script finishes fetching but is disconnected when it executes, it does not register its rules. The element's `load` and `error` events and window-level parse-error reporting are unchanged.\n\nUse a shared fetch algorithm for external scripts and the `Speculation-Rules` header. Both use the document's settings object and policy container; the script passes its fetch options, including nonce and parser metadata, while the header sets the `speculation-rules-header` initiator. The helper returns UTF-8 text and the final response URL for successful `application/speculationrules+json` responses, or reports failure for fetch, status, or MIME type errors. External scripts resolve rule URLs against the document base URL; header rules use the final response URL after redirects and are not added if parsing throws.\n\nDescribe how Content Security Policy applies to each delivery mechanism: `speculation-rules-src` for inline and external script elements, with the script directive fallbacks, and `speculation-rules-header-src` for header fetches, with `default-src` as the fallback. External scripts use script request matching; header fetches use URL-only matching.\n\nDiscussion: https://github.com/WICG/nav-speculation/issues/348\n\nCompanion changes: [whatwg/fetch#1952](https://github.com/whatwg/fetch/pull/1952) and [w3c/webappsec-csp#808](https://github.com/w3c/webappsec-csp/pull/808).\n\n----------------------------------------------------------\n\n<!--\nThank you for contributing to the HTML Standard! Please describe the change you are making and complete the checklist below if your change is not editorial.\n\nWhen you submit this PR, and each time you edit this comment (including checking a checkbox through the UI!), PR Preview will run and update it. As such make any edits in one go and only after PR Preview has run.\n\nIf you think your PR is ready to land, please double-check that the build is passing and the checklist is complete before pinging.\n-->\n\n- [X] At least two implementers are interested (and none opposed):\n   * Chromium: https://issues.chromium.org/issues/40170951\n   * Mozilla: https://github.com/whatwg/html/pull/11697#issuecomment-5776902093\n- [X] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * Chromium CL with the new tests `speculation-rules/external-speculation-rules.html` and `speculation-rules/external-speculation-rules-parse-error.html` (exported to WPT when it lands): https://chromium-review.googlesource.com/c/chromium/src/+/7034064 <!-- If these tests are tentative, link a PR to make them non-tentative. -->\n- [X] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: https://issues.chromium.org/issues/40170951\n   * Gecko: https://bugzilla.mozilla.org/show_bug.cgi?id=2008350\n   * WebKit: https://bugs.webkit.org/show_bug.cgi?id=305428\n   * Deno (only for timers, structured clone, base64 utils, channel messaging, module resolution, web workers, and web storage): …\n   * Node.js (only for timers, structured clone, base64 utils, channel messaging, and module resolution): …\n- [ ] Corresponding [HTML AAM](https://w3c.github.io/html-aam/) & [ARIA in HTML](https://w3c.github.io/html-aria/) issues & PRs:\n- [X] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: https://github.com/mdn/mdn/issues/789\n- [X] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use. <!-- If you created this PR from a single commit, Github copied its message. Otherwise, you need to add a commit message yourself. -->\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n<a href=\"https://whatpr.org/html/11697/scripting.html\" title=\"Last updated on Dec 18, 2026, 7:23 PM UTC (5229ba5)\">/scripting.html</a>  ( <a href=\"https://whatpr.org/html/11697/29c0250...5229ba5/scripting.html\" title=\"Last updated on Dec 18, 2026, 7:23 PM UTC (5229ba5)\">diff</a> )\n<a href=\"https://whatpr.org/html/11697/speculative-loading.html\" title=\"Last updated on Dec 18, 2026, 7:23 PM UTC (5229ba5)\">/speculative-loading.html</a>  ( <a href=\"https://whatpr.org/html/11697/29c0250...5229ba5/speculative-loading.html\" title=\"Last updated on Dec 18, 2026, 7:23 PM UTC (5229ba5)\">diff</a> )\n<a href=\"https://whatpr.org/html/11697/webappapis.html\" title=\"Last updated on Dec 18, 2026, 7:23 PM UTC (5229ba5)\">/webappapis.html</a>  ( <a href=\"https://whatpr.org/html/11697/29c0250...5229ba5/webappapis.html\" title=\"Last updated on Dec 18, 2026, 7:23 PM UTC (5229ba5)\">diff</a> )",
+  "body": "Add support for external `<script type=\"speculationrules\">`\n\nAllow `<script type=\"speculationrules\" src=\"...\">` so multiple documents can reuse the same rule set. External speculation rules use the asynchronous script processing path without needing an `async` attribute, and don't block rendering or delay the document's load event. The attribute table distinguishes inline and external speculation rules; external scripts can also specify `crossorigin`, `integrity`, `referrerpolicy`, and `fetchpriority`.\n\nIf an external speculation rules script finishes fetching but is disconnected when it executes, it does not register its rules. The element's `load` and `error` events and window-level parse-error reporting are unchanged.\n\nUse a shared fetch algorithm for external scripts and the `Speculation-Rules` header. Both use the document's settings object and policy container; the script passes its fetch options, including nonce and parser metadata, while the header sets the `speculation-rules-header` initiator. The helper returns UTF-8 text and the final response URL for successful `application/speculationrules+json` responses, or reports failure for fetch, status, or MIME type errors. External scripts resolve rule URLs against the document base URL; header rules use the final response URL after redirects and are not added if parsing throws.\n\nDescribe how Content Security Policy applies to each delivery mechanism: `speculation-rules-src` for inline and external script elements, with the script directive fallbacks, and `speculation-rules-header-src` for header fetches, with `default-src` as the fallback. External scripts use script request matching; header fetches use URL-only matching.\n\nDiscussion: https://github.com/WICG/nav-speculation/issues/348\n\nCompanion changes: [whatwg/fetch#1952](https://github.com/whatwg/fetch/pull/1952) and [w3c/webappsec-csp#808](https://github.com/w3c/webappsec-csp/pull/808).\n\n----------------------------------------------------------\n\n<!--\nThank you for contributing to the HTML Standard! Please describe the change you are making and complete the checklist below if your change is not editorial.\n\nWhen you submit this PR, and each time you edit this comment (including checking a checkbox through the UI!), PR Preview will run and update it. As such make any edits in one go and only after PR Preview has run.\n\nIf you think your PR is ready to land, please double-check that the build is passing and the checklist is complete before pinging.\n-->\n\n- [X] At least two implementers are interested (and none opposed):\n   * Chromium: https://issues.chromium.org/issues/40170951\n   * Mozilla: https://github.com/whatwg/html/pull/11697#issuecomment-5776902093\n- [X] [Tests](https://github.com/web-platform-tests/wpt) are written and can be reviewed and commented upon at:\n   * Chromium CL with the new tests `speculation-rules/external-speculation-rules.html` and `speculation-rules/external-speculation-rules-parse-error.html` (exported to WPT when it lands): https://chromium-review.googlesource.com/c/chromium/src/+/7034064 <!-- If these tests are tentative, link a PR to make them non-tentative. -->\n- [X] [Implementation bugs](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) are filed:\n   * Chromium: https://issues.chromium.org/issues/40170951\n   * Gecko: https://bugzilla.mozilla.org/show_bug.cgi?id=2008350\n   * WebKit: https://bugs.webkit.org/show_bug.cgi?id=305428\n   * Deno (only for timers, structured clone, base64 utils, channel messaging, module resolution, web workers, and web storage): …\n   * Node.js (only for timers, structured clone, base64 utils, channel messaging, and module resolution): …\n- [ ] Corresponding [HTML AAM](https://w3c.github.io/html-aam/) & [ARIA in HTML](https://w3c.github.io/html-aria/) issues & PRs:\n- [X] [MDN issue](https://github.com/whatwg/meta/blob/main/MAINTAINERS.md#handling-pull-requests) is filed: https://github.com/mdn/mdn/issues/789\n- [X] The top of this comment includes a [clear commit message](https://github.com/whatwg/meta/blob/main/COMMITTING.md) to use. <!-- If you created this PR from a single commit, Github copied its message. Otherwise, you need to add a commit message yourself. -->\n\n(See [WHATWG Working Mode: Changes](https://whatwg.org/working-mode#changes) for more details.)\n\n\n<!--\n    This comment and the below content is programmatically generated.\n    You may add a comma-separated list of anchors you'd like a\n    direct link to below (e.g. #idl-serializers, #idl-sequence):\n\n    Don't remove this comment or modify anything below this line.\n    If you don't want a preview generated for this pull request,\n    just replace the whole of this comment's content by \"no preview\"\n    and remove what's below.\n-->\n***\n\n### :boom: Error: 403 Forbidden :boom: ###\n\n[PR Preview](https://github.com/specinfra/pr-preview#pr-preview) failed to build. _(Last tried on Dec 28, 2026, 10:04 AM UTC)_.\n\n<details>\n<summary>More</summary>\n\n\nPR Preview relies on a number of web services to run. There seems to be an issue with the following one:\n\n:rotating_light: [HTML Diff Service](http://services.w3.org/htmldiff) - The HTML Diff Service is used to create HTML diffs of the spec changes suggested in a pull request.\n\n:link: [Related URL](https://services.w3.org/htmldiff?doc1=https%3A%2F%2Fwhatpr.org%2Fhtml%2F11697%2F29c0250%2Fwebappapis.html&doc2=https%3A%2F%2Fwhatpr.org%2Fhtml%2F11697%2Fwebappapis.html)\n\n**Error output:**\n\n```\n<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" />\n<!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]-->\n<style>body{margin:0;padding:0}</style>\n\n\n<!--[if gte IE 10]><!-->\n<script>\n  if (!navigator.cookieEnabled) {\n    window.addEventListener('DOMContentLoaded', function () {\n      var cookieEl = document.getElementById('cookie-alert');\n      cookieEl.style.display = 'block';\n    })\n  }\n</script>\n<!--<![endif]-->\n\n</head>\n<body>\n  <div id=\"cf-wrapper\">\n    <div class=\"cf-alert cf-alert-error cf-cookie-error\" id=\"cookie-alert\" data-translate=\"enable_cookies\">Please enable cookies.</div>\n    <div id=\"cf-error-details\" class=\"cf-error-details-wrapper\">\n      <div class=\"cf-wrapper cf-header cf-error-overview\">\n        <h1 data-translate=\"block_headline\">Sorry, you have been blocked</h1>\n        <h2 class=\"cf-subheadline\"><span data-translate=\"unable_to_access\">You are unable to access</span> w3.org</h2>\n      </div><!-- /.header -->\n\n      <div class=\"cf-section cf-highlight\">\n        <div class=\"cf-wrapper\">\n          <div class=\"cf-screenshot-container cf-screenshot-full\">\n            \n              <span class=\"cf-no-screenshot error\"></span>\n            \n          </div>\n        </div>\n      </div><!-- /.captcha-container -->\n\n      <div class=\"cf-section cf-wrapper\">\n        <div class=\"cf-columns two\">\n          <div class=\"cf-column\">\n            <h2 data-translate=\"blocked_why_headline\">Why have I been blocked?</h2>\n\n            <p data-translate=\"blocked_why_detail\">This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.</p>\n          </div>\n\n          <div class=\"cf-column\">\n            <h2 data-translate=\"blocked_resolve_headline\">What can I do to resolve this?</h2>\n\n            <p data-translate=\"blocked_resolve_detail\">You can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.</p>\n          </div>\n        </div>\n      </div><!-- /.section -->\n\n      <div class=\"cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300\">\n    <p class=\"text-13\">\n      <span class=\"cf-footer-item sm:block sm:mb-1\">Cloudflare Ray ID: <strong class=\"font-semibold\">a70fbda85e5f65f1</strong></span>\n      <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n      <span id=\"cf-footer-item-ip\" class=\"cf-footer-item hidden sm:block sm:mb-1\">\n        Your IP:\n        <button type=\"button\" id=\"cf-footer-ip-reveal\" class=\"cf-footer-ip-reveal-btn\">Click to reveal</button>\n        <span class=\"hidden\" id=\"cf-footer-ip\">185.133.119.40</span>\n        <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n      </span>\n      <span class=\"cf-footer-item sm:block sm:mb-1\"><span>Performance &amp; security by</span> <a rel=\"noopener noreferrer\" href=\"https://www.cloudflare.com/5xx-error-landing\" id=\"brand_link\" target=\"_blank\">Cloudflare</a></span>\n      \n    </p>\n    <script>(function(){function d(){var b=a.getElementById(\"cf-footer-item-ip\"),c=a.getElementById(\"cf-footer-ip-reveal\");b&&\"classList\"in b&&(b.classList.remove(\"hidden\"),c.addEventListener(\"click\",function(){c.classList.add(\"hidden\");a.getElementById(\"cf-footer-ip\").classList.remove(\"hidden\")}))}var a=document;document.addEventListener&&a.addEventListener(\"DOMContentLoaded\",d)})();</script>\n  </div><!-- /.error-footer -->\n\n    </div><!-- /#cf-error-details -->\n  </div><!-- /#cf-wrapper -->\n\n  <script>\n    window._cf_translation = {};\n    \n    \n  </script>\n</body>\n</html>\n```\n\n_This seems to be an issue with the [HTML Diff Service](http://services.w3.org/htmldiff) service. PR Preview doesn't manage this service and so has no control over it. If you've identified an issue with it, you can [report the issue to the maintainers of HTML Diff Service](https://github.com/w3c/htmldiff-ui/issues/new) directly. Please be courteous. Thank you!_\n\n_If you don't have enough information above to solve the error by yourself or if the issue doesn't seem related to HTML Diff Service, you can [file an issue with PR Preview](https://github.com/specinfra/pr-preview/issues/new?title=Unidentified%20Error&body=See%20whatwg/html%2311697.)._\n\n</details>\n",
   "labels": [
     {
       "id": 570174935,
@@ -53,7 +53,7 @@
   "milestone": null,
   "active_lock_reason": null,
   "created_at": "2025-09-24T21:26:17Z",
-  "updated_at": "2026-12-18T19:23:55Z",
+  "updated_at": "2026-12-28T10:04:26Z",
   "closed_at": null,
   "merged_at": null,
   "assignees": [],
@@ -105,7 +105,7 @@
       "watchers": 0,
       "open_issues_count": 0,
       "open_issues": 0,
-      "size": 1130617,
+      "size": 1130621,
       "default_branch": "main",
       "has_issues": false,
       "has_projects": true,
@@ -113,7 +113,7 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-18T19:18:32Z",
+      "pushed_at": "2026-12-28T09:00:09Z",
       "created_at": "2025-09-24T20:53:46Z",
       "updated_at": "2025-12-10T12:46:54Z",
       "allow_forking": true,
@@ -170,7 +170,7 @@
       "hooks_url": "https://api.github.com/repos/vickiez/html/hooks",
       "svn_url": "https://github.com/vickiez/html"
     },
-    "sha": "5229ba5de0f039ade79b8a070b3b931e995896b5",
+    "sha": "c5c0df5645031e2677d69316676d00b49887b299",
     "user": {
       "login": "vickiez",
       "id": 8353720,
@@ -241,14 +241,14 @@
         "whatwg",
         "workers"
       ],
-      "forks_count": 3250,
-      "forks": 3250,
-      "stargazers_count": 9480,
-      "watchers_count": 9480,
-      "watchers": 9480,
-      "open_issues_count": 2794,
-      "open_issues": 2794,
-      "size": 1344559,
+      "forks_count": 3252,
+      "forks": 3252,
+      "stargazers_count": 9487,
+      "watchers_count": 9487,
+      "watchers": 9487,
+      "open_issues_count": 2846,
+      "open_issues": 2846,
+      "size": 1346490,
       "default_branch": "main",
       "has_issues": true,
       "has_projects": false,
@@ -256,9 +256,9 @@
       "has_pages": false,
       "has_discussions": false,
       "has_pull_requests": true,
-      "pushed_at": "2026-12-18T17:16:59Z",
+      "pushed_at": "2026-12-21T19:22:30Z",
       "created_at": "2013-08-08T06:26:07Z",
-      "updated_at": "2026-12-18T20:54:41Z",
+      "updated_at": "2026-12-28T04:48:14Z",
       "allow_forking": true,
       "web_commit_signoff_required": false,
       "pull_request_creation_policy": "all",
@@ -344,7 +344,7 @@
       "href": "https://api.github.com/repos/whatwg/html/pulls/11697/commits"
     },
     "statuses": {
-      "href": "https://api.github.com/repos/whatwg/html/statuses/5229ba5de0f039ade79b8a070b3b931e995896b5"
+      "href": "https://api.github.com/repos/whatwg/html/statuses/c5c0df5645031e2677d69316676d00b49887b299"
     },
     "html": {
       "href": "https://github.com/whatwg/html/pull/11697"
@@ -367,14 +367,14 @@
   "draft": false,
   "merged": false,
   "mergeable": true,
-  "rebaseable": true,
+  "rebaseable": false,
   "mergeable_state": "blocked",
   "merged_by": null,
   "comments": 7,
   "review_comments": 20,
   "maintainer_can_modify": true,
-  "commits": 19,
-  "additions": 190,
-  "deletions": 64,
+  "commits": 20,
+  "additions": 193,
+  "deletions": 66,
   "changed_files": 1
 }
