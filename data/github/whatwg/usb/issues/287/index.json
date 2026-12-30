@@ -31,7 +31,7 @@
     "site_admin": false
   },
   "labels": [],
-  "state": "open",
+  "state": "closed",
   "locked": false,
   "assignees": [
     {
@@ -59,15 +59,15 @@
   "milestone": null,
   "comments": 1,
   "created_at": "2026-12-24T06:33:31Z",
-  "updated_at": "2026-12-28T18:29:14Z",
-  "closed_at": null,
+  "updated_at": "2026-12-29T23:33:24Z",
+  "closed_at": "2026-12-29T23:33:24Z",
   "author_association": "NONE",
   "issue_field_values": [],
   "type": null,
   "status": {
-    "id": 3,
-    "name": "Todo",
-    "category": "planned"
+    "id": 5,
+    "name": "Done",
+    "category": "completed"
   },
   "active_lock_reason": null,
   "sub_issues_summary": {
@@ -82,7 +82,27 @@
     "total_blocking": 0
   },
   "body": "Hello, I think I found an access control bypass ([CWE-863](https://cwe.mitre.org/data/definitions/863.html)).\n\nWhen a `\"class\"` control transfer has the recipient `\"device\"` or `\"other\"`, [check the validity of the control transfer parameters](https://usb.spec.whatwg.org/#check-the-validity-of-the-control-transfer-parameters) only looks at the interface number in `setup.index` ([steps](https://github.com/whatwg/usb/blob/02d02806ea4bedfc08ff04bfee44c18de774c507/index.bs#L1820-L1831)). A page can set that number to a non-protected (or invalid) interface and pass the check, so the browser forwards the request even when the device has a protected interface such as a keyboard.\n\nFor example, a malicious site could ask users to connect their keyboard to configure its lighting. Once allowed, it could keep sending HID `GET_REPORT` requests to read the pressed keys, basically a keylogger. This only works if the keyboard's firmware answers requests that aren't addressed to its HID interface. I tried it on two real keyboards with libusb, and both refused it (they STALLed the `device` and `other` requests), so neither was exploitable, but the spec's check still forwards the request.\n\nChromium [blocks this case](https://github.com/chromium/chromium/blob/e6668aead2682a57d24e09bff56ac66ad55c3f2b/services/device/usb/mojo/device_impl.cc#L349-L355); its comment says this \"prevents bypassing the blocklist by specifying a non-protected interface number ... on a device that ignores the wIndex field.\" Should the spec match it?",
-  "closed_by": null,
+  "closed_by": {
+    "login": "reillyeon",
+    "id": 152137,
+    "node_id": "MDQ6VXNlcjE1MjEzNw==",
+    "avatar_url": "https://avatars.githubusercontent.com/u/152137?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/reillyeon",
+    "html_url": "https://github.com/reillyeon",
+    "followers_url": "https://api.github.com/users/reillyeon/followers",
+    "following_url": "https://api.github.com/users/reillyeon/following{/other_user}",
+    "gists_url": "https://api.github.com/users/reillyeon/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/reillyeon/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/reillyeon/subscriptions",
+    "organizations_url": "https://api.github.com/users/reillyeon/orgs",
+    "repos_url": "https://api.github.com/users/reillyeon/repos",
+    "events_url": "https://api.github.com/users/reillyeon/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/reillyeon/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
   "reactions": {
     "url": "https://api.github.com/repos/whatwg/usb/issues/287/reactions",
     "total_count": 0,
@@ -97,6 +117,6 @@
   },
   "timeline_url": "https://api.github.com/repos/whatwg/usb/issues/287/timeline",
   "performed_via_github_app": null,
-  "state_reason": null,
+  "state_reason": "completed",
   "pinned_comment": null
 }
